@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle fill="#67757F" cx="13" cy="33" r="3"/><circle fill="#67757F" cx="32" cy="33" r="3"/><path fill="#67757F" d="M13 32h19v2H13z"/><path fill="#9AAAB4" d="M20 15.502c0-1.381 1.119-1.5 2.5-1.5s2.5.119 2.5 1.5V33.5c0 1.381-1.119 2.5-2.5 2.5S20 34.881 20 33.5V15.502z"/><path fill="#67757F" d="M27 15.002c0 1.104-.896 2-2 2h-5c-1.104 0-2-.896-2-2 0-1.105.896-1 2-1h5c1.104 0 2-.104 2 1z"/><path fill="#DA2F47" d="M28 27c0 1.104-.896 2-2 2h-7c-1.104 0-2-.896-2-2v-5c0-1.104.896-2 2-2h7c1.104 0 2 .896 2 2v5zm0-22c0 1.104-.896 2-2 2h-7c-1.104 0-2-.896-2-2V4c0-1.105.896-2 2-2h7c1.104 0 2 .895 2 2v1z"/><path fill="#DA2F47" d="M13 22c-1.104 0-2-.896-2-2V7c0-1.104.896-2 2-2h15V4c0-2.209-1.791-4-4-4H7C4.791 0 3 1.791 3 4v19c0 2.209 1.791 4 4 4h14c2.209 0 4-1.791 4-4v-1H13z"/><path fill="#E75A70" d="M9 20c0 1.104-.896 2-2 2s-2-.896-2-2V7c0-1.104.896-2 2-2s2 .896 2 2v13z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M30 14H94Q102 14 102 22V36H42V92H102V106Q102 114 94 114H30Q22 114 22 106V22Q22 14 30 14Z" fill="#2a50a8" transform="translate(3.5 3.5)"/>
+  <path d="M30 14H94Q102 14 102 22V36H42V92H102V106Q102 114 94 114H30Q22 114 22 106V22Q22 14 30 14Z" fill="#3d6fd6"/>
+  <rect x="85.5" y="33.5" width="10" height="76" rx="3" fill="#6f7a8a"/>
+  <rect x="82" y="30" width="10" height="76" rx="3" fill="#9aa5b4"/>
+  <rect x="75.5" y="79.5" width="30" height="12" rx="4" fill="#9aa5b4"/>
+  <rect x="72" y="76" width="30" height="12" rx="4" fill="#cfd7e2"/>
+  <rect x="71.5" y="107.5" width="38" height="10" rx="5" fill="#2f3540"/>
+  <rect x="68" y="104" width="38" height="10" rx="5" fill="#4a5260"/>
+  <rect x="82" y="40" width="10" height="2.5" rx="1" fill="#6f7a8a"/>
+  <rect x="82" y="47" width="10" height="2.5" rx="1" fill="#6f7a8a"/>
+  <rect x="82" y="54" width="10" height="2.5" rx="1" fill="#6f7a8a"/>
+  <rect x="82" y="61" width="10" height="2.5" rx="1" fill="#6f7a8a"/>
+  <rect x="82" y="68" width="10" height="2.5" rx="1" fill="#6f7a8a"/>
+  <ellipse cx="30" cy="30" rx="3" ry="10" fill="#ffffff" fill-opacity="0.4"/>
+</svg>

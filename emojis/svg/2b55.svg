@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#DD2E44" d="M18 0C8.059 0 0 8.059 0 18s8.059 18 18 18 18-8.059 18-18S27.941 0 18 0zm0 30c-6.627 0-12-5.373-12-12S11.373 6 18 6s12 5.373 12 12-5.373 12-12 12z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M9 64A55 55 0 1 1 119 64A55 55 0 1 1 9 64ZM31 64A33 33 0 1 0 97 64A33 33 0 1 0 31 64Z" fill="#c72a43" transform="translate(3.5 3.5)"/>
+  <path d="M9 64A55 55 0 1 1 119 64A55 55 0 1 1 9 64ZM31 64A33 33 0 1 0 97 64A33 33 0 1 0 31 64Z" fill="#f2445f"/>
+  <ellipse cx="36" cy="34" rx="9" ry="4.5" fill="#ffffff" fill-opacity="0.5" transform="rotate(-40 36 34)"/>
+</svg>

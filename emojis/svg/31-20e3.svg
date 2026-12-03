@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#3B88C3" d="M36 32c0 2.209-1.791 4-4 4H4c-2.209 0-4-1.791-4-4V4c0-2.209 1.791-4 4-4h28c2.209 0 4 1.791 4 4v28z"/><path fill="#FFF" d="M16.462 11.175h-1.829c-1.488 0-2.108-1.085-2.108-2.139 0-1.085.775-2.14 2.108-2.14h4.402c1.334 0 2.078.961 2.078 2.201V26.74c0 1.551-.992 2.418-2.326 2.418-1.333 0-2.325-.867-2.325-2.418V11.175z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="#4c5c80"/>
+  <rect x="7" y="7" width="108" height="108" rx="23" fill="#6f82a8"/>
+  <ellipse cx="36" cy="24" rx="21" ry="8" fill="#ffffff" fill-opacity="0.45" transform="rotate(-24 36 24)"/>
+  <circle cx="18" cy="42" r="3.2" fill="#ffffff" fill-opacity="0.35"/>
+  <rect x="17" y="15" width="88" height="88" rx="18" fill="#4c5c80" fill-opacity="0.45"/>
+  <rect x="16" y="14" width="86" height="86" rx="18" fill="#8a9bc0"/>
+  <path d="M48.4 40.5L61.3 31.1A5.5 5.5 0 0 1 67.8 39.9L54.9 49.4A5.5 5.5 0 0 1 48.4 40.5ZM70.1 35.5L70.1 78.5A5.5 5.5 0 0 1 59.1 78.5L59.1 35.5A5.5 5.5 0 0 1 70.1 35.5Z" fill="#4c5c80" transform="translate(2.5 2.5)"/>
+  <path d="M48.4 40.5L61.3 31.1A5.5 5.5 0 0 1 67.8 39.9L54.9 49.4A5.5 5.5 0 0 1 48.4 40.5ZM70.1 35.5L70.1 78.5A5.5 5.5 0 0 1 59.1 78.5L59.1 35.5A5.5 5.5 0 0 1 70.1 35.5Z" fill="#ffffff"/>
+</svg>

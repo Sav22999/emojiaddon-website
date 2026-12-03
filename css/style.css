@@ -50,6 +50,16 @@
     font-display: swap;
 }
 
+/* SavEmojis Color: the emoji font of the add-on, for emojis written as text (fields, titles): pictures are used elsewhere */
+@font-face {
+    font-family: 'SavEmojis Color';
+    src: url('fonts/savemojis-color.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0023, U+002A, U+0030-0039, U+00A9, U+00AE, U+200D, U+203C, U+2049, U+20E3, U+2122, U+2139, U+2194-21AA,
+                   U+231A-23FF, U+24C2, U+25AA-27BF, U+2934-2935, U+2B05-2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F,
+                   U+1F000-1FAFF, U+E0020-E007F;
+}
+
 /* ---------- Tokens ---------- */
 
 :root {
@@ -59,10 +69,10 @@
     --ea-pink: #e8596e;
     --ea-red: #dd2f45;
 
-    --ea-display: 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
+    --ea-display: 'Fredoka', ui-rounded, 'Nunito', 'SavEmojis Color', system-ui, sans-serif;
     --ea-wrap: 72rem;
     --ea-gutter: clamp(1rem, 4vw, 2rem);
-    --ea-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
+    --ea-emoji: 'SavEmojis Color', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla', sans-serif;
 }
 
 /* Light (also what "auto" shows on a light system) */
@@ -78,7 +88,7 @@ html.sav-style-glass {
     --sav-color-border-strong: rgb(102 71 27 / .55);
     --sav-color-tooltip-bg: rgb(51 35 10 / .88);
     --sav-color-overlay: rgb(51 35 10 / .4);
-    --sav-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --sav-font: 'Nunito', 'SavEmojis Color', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --sav-font-size-md: 1rem;
     --sav-shadow-sm: 0 2px 10px rgb(102 71 27 / .08), inset 0 1px 0 rgb(255 255 255 / .6);
     --sav-shadow: 0 10px 30px rgb(102 71 27 / .12), inset 0 1px 0 rgb(255 255 255 / .6);
@@ -252,7 +262,7 @@ kbd {
 
 .emoji { font-family: var(--ea-emoji); font-style: normal; }
 
-/* Emojis are Twemoji pictures (SVG): the same on every system, like the default style of the add-on */
+/* Emojis are SavEmojis Color pictures (SVG): the same on every system, like the default style of the add-on */
 img.tw {
     display: inline-block;
     width: 1em;

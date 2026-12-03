@@ -74,7 +74,7 @@
         "id": "custom",
         "emoji": "🎨",
         "title": "Make it yours",
-        "text": "Change the <strong>emoji style</strong>, the size, the theme and more: Twemoji, Noto Color Emoji, OpenMoji or the emojis of your system."
+        "text": "Change the <strong>emoji style</strong>, the size, the theme and more: SavEmojis Color (made for the add-on), Twemoji, Noto Color Emoji, OpenMoji or the emojis of your system."
       },
       {
         "id": "safe",
@@ -255,7 +255,7 @@
       },
       {
         "q": "Can I change how the emojis look?",
-        "a": "Yes: in the settings, under “Emoji style”, choose between Twemoji, Noto Color Emoji, OpenMoji (colour or black) and the emoji font of your operating system. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>."
+        "a": "Yes: in the settings, under “Emoji style”, choose between SavEmojis Color (the default, made for the add-on), Twemoji, Noto Color Emoji, OpenMoji (colour or black) and the emoji font of your operating system. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>."
       },
       {
         "q": "How do I search by colour or by gender?",
@@ -398,7 +398,7 @@
     "love": "love",
     "by": "by",
     "no_cookies": "This website does not track you and does not use cookies to profile you.",
-    "icon_credit": "Emojis are drawn with Twemoji, licensed under CC-BY 4.0.",
+    "icon_credit": "Emojis: SavEmojis Color, the emoji style of the add-on (CC BY 4.0).",
     "version": "Version {version}"
   },
   "emojis": {

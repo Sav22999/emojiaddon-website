@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#31373D" d="M36 23c0 2.209-1.791 4-4 4H4c-2.209 0-4-1.791-4-4V13c0-2.209 1.791-4 4-4h28c2.209 0 4 1.791 4 4v10z"/><circle fill="#77B255" cx="7" cy="18" r="4"/><circle fill="#FFCC4D" cx="18" cy="18" r="4"/><circle fill="#DD2E44" cx="29" cy="18" r="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="6" y="34" width="116" height="56" rx="18" fill="#272c37"/>
+  <rect x="6" y="34" width="113" height="52.5" rx="17" fill="#3c4250"/>
+  <circle cx="26" cy="61" r="14" fill="#1d2028"/>
+  <circle cx="26" cy="61" r="12" fill="#f2445f" fill-opacity="0.35"/>
+  <circle cx="63" cy="61" r="14" fill="#1d2028"/>
+  <circle cx="63" cy="61" r="12" fill="#ffc83a" fill-opacity="0.35"/>
+  <circle cx="100" cy="61" r="14" fill="#1d2028"/>
+  <circle cx="100" cy="61" r="12" fill="#5ccb6a" fill-opacity="1"/>
+  <circle cx="96" cy="56" r="4" fill="#ffffff" fill-opacity="0.6"/>
+  <ellipse cx="28" cy="40" rx="12" ry="2.5" fill="#ffffff" fill-opacity="0.35"/>
+</svg>

@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#9AAAB4" d="M27.388 24.642L24.56 27.47l-4.95-4.95 2.828-2.828z"/><path fill="#66757F" d="M34.683 29.11l-5.879-5.879c-.781-.781-2.047-.781-2.828 0l-2.828 2.828c-.781.781-.781 2.047 0 2.828l5.879 5.879c1.562 1.563 4.096 1.563 5.658 0 1.56-1.561 1.559-4.094-.002-5.656z"/><circle fill="#8899A6" cx="13.586" cy="13.669" r="13.5"/><circle fill="#BBDDF5" cx="13.586" cy="13.669" r="9.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="76.8" y="76.8" width="61.25" height="16" rx="8" fill="#2f3540" transform="rotate(45 84.8 84.8)"/>
+  <rect x="74" y="74" width="61.25" height="16" rx="8" fill="#4a5260" transform="rotate(45 82 82)"/>
+  <rect x="72.8" y="72.8" width="28.97" height="12" rx="6" fill="#6f7a8a" transform="rotate(45 78.8 78.8)"/>
+  <rect x="70" y="70" width="28.97" height="12" rx="6" fill="#9aa5b4" transform="rotate(45 76 76)"/>
+  <circle cx="52" cy="52" r="40" fill="#2a50a8"/>
+  <circle cx="49" cy="49" r="40" fill="#3d6fd6"/>
+  <circle cx="49" cy="49" r="31" fill="#bfe6ff"/>
+  <circle cx="49" cy="49" r="31" fill="#ffffff" fill-opacity="0.3"/>
+  <ellipse cx="36" cy="36" rx="11" ry="6" fill="#ffffff" fill-opacity="0.75" transform="rotate(-40 36 36)"/>
+</svg>

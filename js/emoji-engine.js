@@ -13,7 +13,7 @@
     const SVG_BASE = '/emojis/svg/';
     let loading = null;
     let dataset = null;
-    let fe0f = {};   // Twemoji files that keep the variation selector, by their name without it
+    let fe0f = {};   // files that keep the variation selector (Twemoji; SavEmojis Color has none), by their name without it
     let entries = [];
     let byEmoji = new Map();
 
@@ -47,7 +47,7 @@
                             section: section.id,
                             sectionTitle: section.title,
                             tones: template.includes(TONE_MARK),
-                            // every emoji is drawn with Twemoji, so even flags show on systems that have none
+                            // every emoji is a picture (SavEmojis Color), so even flags show on systems that have none
                             drawable: true,
                         };
                         section.entries.push(entry);
@@ -120,7 +120,7 @@
         return Array.from(emoji).map((char) => 'U+' + char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
     }
 
-    /** The name of the Twemoji file of an emoji: its code points in hex, without fe0f unless the file keeps it. */
+    /** The name of the picture of an emoji: its code points in hex, without fe0f unless the file keeps it. */
     function svgName(emoji) {
         const name = Array.from(emoji).map((char) => char.codePointAt(0)).filter((code) => code !== 0xFE0F)
             .map((code) => code.toString(16)).join('-');
@@ -128,7 +128,7 @@
     }
 
     /**
-     * An emoji as a Twemoji picture. The emoji is its text alternative (copied and read aloud as usual); when there is
+     * An emoji as a picture. The emoji is its text alternative (copied and read aloud as usual); when there is
      * no picture for it the emoji comes back as text.
      */
     function img(emoji, className = '', lazy = true) {

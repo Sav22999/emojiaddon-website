@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill="#DD2E44" d="M35.885 11.833c0-5.45-4.418-9.868-9.867-9.868-3.308 0-6.227 1.633-8.018 4.129-1.791-2.496-4.71-4.129-8.017-4.129-5.45 0-9.868 4.417-9.868 9.868 0 .772.098 1.52.266 2.241C1.751 22.587 11.216 31.568 18 34.034c6.783-2.466 16.249-11.447 17.617-19.959.17-.721.268-1.469.268-2.242z"/><path fill="#FDD888" d="M36 15c-1 5-4 8-4 8H4s-3-3-4-8h36z"/><path fill="#FDD888" d="M14 18v18l-5-5-5 5V18z"/><path fill="#FDCB58" d="M16.802 9.194l-7.879 5.515-7.878-5.515C.47 8.792 0 9.036 0 9.738v14.658c0 .703.48.965 1.069.582l7.854-5.106 7.854 5.106c.588.383 1.069.121 1.069-.582V9.738c.001-.702-.47-.946-1.044-.544z"/><circle fill="#FDD888" cx="9" cy="17" r="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <path d="M0 .95C-.16 .8-1 .26-1-.3C-1-.76-.62-.96-.33-.96C-.15-.96-.04-.86 0-.7C.04-.86 .15-.96 .33-.96C.62-.96 1-.76 1-.3C1 .26 .16 .8 0 .95Z" fill="#d6407f" transform="translate(66 69) rotate(0) scale(56)"/>
+  <path d="M0 .95C-.16 .8-1 .26-1-.3C-1-.76-.62-.96-.33-.96C-.15-.96-.04-.86 0-.7C.04-.86 .15-.96 .33-.96C.62-.96 1-.76 1-.3C1 .26 .16 .8 0 .95Z" fill="#ff6fa8" transform="translate(62 65) rotate(0) scale(54)"/>
+  <ellipse cx="38" cy="40" rx="13" ry="7" fill="#ffffff" fill-opacity="0.55" transform="rotate(-38 38 40)"/>
+  <circle cx="26" cy="56" r="3.5" fill="#ffffff" fill-opacity="0.4"/>
+  <rect x="56" y="30" width="13" height="84" rx="4" fill="#d99a10"/>
+  <rect x="54" y="28" width="13" height="84" rx="4" fill="#ffd23a"/>
+  <rect x="10" y="54" width="106" height="13" rx="6" fill="#d99a10"/>
+  <rect x="8" y="52" width="106" height="13" rx="6" fill="#ffd23a"/>
+  <ellipse cx="47.5" cy="24" rx="15" ry="9" fill="#d99a10" transform="rotate(-30 47.5 24)"/>
+  <ellipse cx="46" cy="22" rx="15" ry="9" fill="#ffd23a" transform="rotate(-30 46 22)"/>
+  <ellipse cx="77.5" cy="24" rx="15" ry="9" fill="#d99a10" transform="rotate(30 77.5 24)"/>
+  <ellipse cx="76" cy="22" rx="15" ry="9" fill="#ffd23a" transform="rotate(30 76 22)"/>
+  <circle cx="62" cy="25" r="7" fill="#d99a10"/>
+  <circle cx="61" cy="24" r="6" fill="#ffd23a"/>
+  <ellipse cx="40" cy="18" rx="5" ry="2.5" fill="#ffffff" fill-opacity="0.6" transform="rotate(-30 40 18)"/>
+</svg>

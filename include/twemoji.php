@@ -1,6 +1,6 @@
 <?php
 /**
- * Emojis are drawn with Twemoji (SVG files in emojis/svg/, see setup/build-twemoji.php), so they look the same on every
+ * Emojis are drawn with SavEmojis Color (SVG files in emojis/svg/, see setup/build-emoji-svg.php), so they look the same on every
  * system and match the default style of the add-on. When a file is missing the emoji stays as text.
  */
 
@@ -18,7 +18,7 @@ function twemoji_index(): array
     return $index;
 }
 
-/** The SVG of an emoji (/emojis/svg/1f600.svg), or '' when Twemoji does not have it. */
+/** The SVG of an emoji (/emojis/svg/1f600.svg), or '' when the set does not have it. */
 function twemoji_url(string $emoji): string
 {
     static $cache = [];
@@ -37,7 +37,7 @@ function twemoji_url(string $emoji): string
     return $cache[$emoji] = ($name !== '' && is_file(EA_ROOT . '/emojis/svg/' . $name . '.svg')) ? '/emojis/svg/' . $name . '.svg' : '';
 }
 
-/** An emoji as a Twemoji picture (the emoji itself is its text alternative, so it is copied and read aloud as usual). */
+/** An emoji as a picture (the emoji itself is its text alternative, so it is copied and read aloud as usual). */
 function emoji_img(string $emoji, string $class = '', bool $lazy = true): string
 {
     $emoji = trim($emoji);
@@ -52,7 +52,7 @@ function emoji_img(string $emoji, string $class = '', bool $lazy = true): string
 }
 
 /**
- * Turns the emojis inside a piece of HTML (an article, a title already escaped) into Twemoji pictures.
+ * Turns the emojis inside a piece of HTML (an article, a title already escaped) into pictures.
  * Tags are left alone: only the text between them changes.
  */
 function twemojify(string $html): string

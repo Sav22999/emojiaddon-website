@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle fill="#F4900C" cx="18" cy="18" r="18"/><circle fill="#FFD983" cx="18" cy="18" r="14.5"/><circle fill="#F5F8FA" cx="18" cy="18" r="13"/><path fill="#CCD6DD" d="M18 8l1.531 6.304 5.54-3.375-3.375 5.54L28 18l-6.304 1.531 3.375 5.54-5.54-3.375L18 28l-1.531-6.304-5.54 3.375 3.375-5.54L8 18l6.304-1.531-3.375-5.54 5.54 3.375z"/><path fill="#292F33" d="M17.343 20.748l8.777 5.381-5.379-8.778z"/><path fill="#DD2E44" d="M18.657 15.267L9.879 9.886l5.38 8.779z"/><circle fill="#8899A6" cx="18" cy="18.008" r="3.055"/><circle fill="#F5F8FA" cx="18" cy="18.008" r="1.648"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <circle cx="64" cy="66" r="56" fill="#c9861a"/>
+  <circle cx="61.5" cy="63" r="53.5" fill="#ffc83a"/>
+  <rect x="56" y="2" width="16" height="12" rx="6" fill="#c9861a"/>
+  <circle cx="61.5" cy="63" r="44" fill="#c9861a"/>
+  <circle cx="61.5" cy="63" r="42" fill="#fffaf0"/>
+  <rect x="98" y="61.5" width="9" height="3" rx="1.5" fill="#8792a2" transform="rotate(180 99.5 63)"/>
+  <rect x="86.87" y="88.37" width="6" height="3" rx="1.5" fill="#8792a2" transform="rotate(-135 88.37 89.87)"/>
+  <rect x="60" y="99.5" width="9" height="3" rx="1.5" fill="#8792a2" transform="rotate(-90 61.5 101)"/>
+  <rect x="33.13" y="88.37" width="6" height="3" rx="1.5" fill="#8792a2" transform="rotate(-45 34.63 89.87)"/>
+  <rect x="22" y="61.5" width="9" height="3" rx="1.5" fill="#8792a2" transform="rotate(0 23.5 63)"/>
+  <rect x="33.13" y="34.63" width="6" height="3" rx="1.5" fill="#8792a2" transform="rotate(45 34.63 36.13)"/>
+  <rect x="60" y="23.5" width="9" height="3" rx="1.5" fill="#8792a2" transform="rotate(90 61.5 25)"/>
+  <rect x="86.87" y="34.63" width="6" height="3" rx="1.5" fill="#8792a2" transform="rotate(135 88.37 36.13)"/>
+  <path d="M61.5 25L71 63H52Z" fill="#f2445f" transform="rotate(30 61.5 63)"/>
+  <path d="M61.5 101L71 63H52Z" fill="#9aa5b4" transform="rotate(30 61.5 63)"/>
+  <path d="M61.5 25L61.5 63H52Z" fill="#c72a43" transform="rotate(30 61.5 63)"/>
+  <circle cx="61.5" cy="63" r="5" fill="#45516a"/>
+  <ellipse cx="36" cy="30" rx="12" ry="5" fill="#ffffff" fill-opacity="0.5" transform="rotate(-35 36 30)"/>
+</svg>

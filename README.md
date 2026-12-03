@@ -12,7 +12,7 @@ The interface is made with [SavComponents](https://www.savcomponents.com) (Glass
 | `index.php`, `install/`, `help/`, `news/`, `release-notes/`, `donate/`, `newsletter/`, `privacy/` | The pages: one folder each |
 | `emojis/` | "All the emojis" (the add-on's emojis, with its search) and `emojis/events/` ("Emojis by event") |
 | `emojis/data/<lang>.json` | The emojis, built from the add-on (see below) |
-| `emojis/svg/` | Twemoji pictures of every emoji, used everywhere on the site (`php setup/build-twemoji.php <twemoji folder>`) |
+| `emojis/svg/` | SavEmojis Color pictures of every emoji, used everywhere on the site (`php setup/build-emoji-svg.php ../emoji-savemojis/savemojis/svg 1.0`, from the add-on repository, branch `savemojis-color`) |
 | `admin/` | The admin portal: release notes, news, help articles, media, events, suggestions, emoji data, settings |
 | `api/` | `releases/` (release notes as JSON), `suggest/` and `challenge/` (the suggestion form) |
 | `include/` | Shared code: database, settings, posts, events, suggestions, mail, header and footer |
@@ -98,7 +98,7 @@ See `.maintenance-sample`.
 ## Licence and credits
 
 The code is released under the [Mozilla Public License 2.0](LICENSE), like the add-on.
-Third-party fonts, Twemoji and the other credits are in [NOTICE.md](NOTICE.md).
+Third-party fonts, SavEmojis Color and the other credits are in [NOTICE.md](NOTICE.md).
 
 Emoji add-on and this website are by [Saverio Morelli](https://www.saveriomorelli.com).
 
