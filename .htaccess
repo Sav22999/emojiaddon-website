@@ -21,11 +21,15 @@ ErrorDocument 503 /errors/503/
     RewriteRule ^ https://www.emojiaddon.com%{REQUEST_URI} [R=301,L]
 
     # Private: configuration, data, tools, the old WordPress, hidden files
+    # (also as RedirectMatch below: a folder with its own .htaccess, like the old WordPress, ignores these rules)
     RewriteRule ^(include|data|setup|lang|admin/include|_wordpress-old)(/|$) - [R=404,L]
     RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteRule (^|/)\. - [R=404,L]
     RewriteRule \.(md|sql|sqlite|log|sample)$ - [R=404,L]
-    RewriteRule ^(router|route)\.php$ - [R=404,L]
+    # route.php only through the rule at the end: asked for by name it does not exist. THE_REQUEST is the address the
+    # visitor asked for; after the internal rewrite to route.php the rules run again and must let it through.
+    RewriteCond %{THE_REQUEST} \s/+(router|route)\.php [NC]
+    RewriteRule ^ - [R=404,L]
 
     # Nothing in the uploads folder is ever run
     RewriteRule ^uploads/.*\.(php\d?|phtml|phar|cgi|pl|py|sh)$ - [R=404,L,NC]
@@ -33,7 +37,12 @@ ErrorDocument 503 /errors/503/
     # Everything that is not a file or a folder: posts, events, the feed, old addresses
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ route.php [L]
+    RewriteRule ^ route.php [END]
+</IfModule>
+
+# Private folders, whatever .htaccess they contain
+<IfModule mod_alias.c>
+    RedirectMatch 404 ^/(include|data|setup|lang|admin/include|_wordpress-old)(/.*)?$
 </IfModule>
 
 <IfModule mod_headers.c>
