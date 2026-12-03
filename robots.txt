@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /errors/
+
+Sitemap: https://www.emojiaddon.com/sitemap.xml

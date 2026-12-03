@@ -1,0 +1,491 @@
+{
+  "name": "English",
+  "dir": "ltr",
+  "meta": {
+    "title": "Emoji add-on — every emoji, one click away in your browser",
+    "description": "Emoji is the free, open-source add-on for Firefox, Chrome and Edge: search every emoji by keyword, colour or gender and copy or insert it with one click. No data collected.",
+    "suffix": "Emoji add-on"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "emojis": "Emojis",
+    "events": "Emojis by event",
+    "install": "Install",
+    "help": "Help",
+    "news": "News",
+    "releases": "Release notes",
+    "donate": "Donate",
+    "newsletter": "Newsletter",
+    "get": "Get Emoji",
+    "language": "Language",
+    "theme": "Theme",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "add_to": "Add to {browser}",
+    "all_browsers": "All browsers",
+    "users": "{users} users",
+    "rating": "{rating}/5 stars",
+    "read_more": "Read more",
+    "english_only": "This content is available in English only.",
+    "footnote_users": "*Sum of the installs in all the add-on stores.",
+    "recommended_firefox": "Recommended by Firefox",
+    "latest": "Latest",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "back_home": "Back to the home page",
+    "maintenance_banner": "Maintenance mode is active: visitors see the maintenance page."
+  },
+  "home": {
+    "eyebrow": "Free · Open source · Since 2019",
+    "title": "Every emoji,<br><mark>one click</mark> away.",
+    "lead": "<strong>Emoji</strong> is the free add-on that lets you use emojis in your web browser. Search, click, done: copied to the clipboard or typed right where you are writing.",
+    "trust": "Trusted by <strong>{users}</strong> users* · <strong>{rating}</strong>/5 stars",
+    "stats": {
+      "users": "users*",
+      "rating": "average rating",
+      "emojis": "emojis",
+      "languages": "languages"
+    },
+    "features_eyebrow": "Main features",
+    "features_title": "Small add-on, big vocabulary",
+    "features_lead": "Everything you need to find the right emoji fast — and nothing that follows you around.",
+    "features": [
+      {
+        "id": "search",
+        "emoji": "🔎",
+        "title": "Search that gets you",
+        "text": "Find emojis by <strong>keyword</strong>, by <strong>colour</strong> (<code>:red:</code>, <code>:blue:</code>, <code>:yellow:</code>…) or by <strong>gender</strong> (<code>:person:</code>, <code>:man:</code>, <code>:woman:</code>)."
+      },
+      {
+        "id": "insert",
+        "emoji": "✍️",
+        "title": "Auto-insert",
+        "text": "Turn it on and the emoji you click is <strong>typed straight into the text field</strong> you were writing in. No copy and paste."
+      },
+      {
+        "id": "copy",
+        "emoji": "📋",
+        "title": "Auto-copy",
+        "text": "Every emoji you click is <strong>copied to the clipboard</strong>. With Multi-copy you can pick several in a row."
+      },
+      {
+        "id": "custom",
+        "emoji": "🎨",
+        "title": "Make it yours",
+        "text": "Change the <strong>emoji style</strong>, the size, the theme and more: Twemoji, Noto Color Emoji, OpenMoji or the emojis of your system."
+      },
+      {
+        "id": "safe",
+        "emoji": "🔒",
+        "title": "Private by design",
+        "text": "Emoji collects <strong>no data</strong>. Everything is saved only on your device."
+      },
+      {
+        "id": "most",
+        "emoji": "🕒",
+        "title": "Your favourites first",
+        "text": "A dedicated section keeps <strong>the emojis you use most</strong> always at hand."
+      },
+      {
+        "id": "keys",
+        "emoji": "⌨️",
+        "title": "Keyboard shortcut",
+        "text": "Open Emoji with <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>A</kbd> (<kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>A</kbd> on Mac) and change the shortcut whenever you want.**"
+      },
+      {
+        "id": "sync",
+        "emoji": "🔄",
+        "title": "Sync",
+        "text": "Settings and most used emojis <strong>follow you</strong> through your Mozilla or Google account. Still nothing reaches us."
+      },
+      {
+        "id": "langs",
+        "emoji": "🌍",
+        "title": "In your language",
+        "text": "Search emojis in <strong>your own language</strong>: {languages} so far. Yours is missing? <a href=\"{crowdin}\" target=\"_blank\" rel=\"noopener\">Help translate it</a>."
+      },
+      {
+        "id": "fresh",
+        "emoji": "✨",
+        "title": "Always up to date",
+        "text": "Constantly updated with <strong>the latest emojis</strong>: currently Emoji {standard}."
+      },
+      {
+        "id": "tones",
+        "emoji": "🖐🏽",
+        "title": "Skin tones",
+        "text": "Pick the <strong>skin tone</strong> you prefer for people and hands emojis."
+      },
+      {
+        "id": "open",
+        "emoji": "💛",
+        "title": "Open source, made with love",
+        "text": "Free and <strong>open source</strong>: the code is on <a href=\"{github}\" target=\"_blank\" rel=\"noopener\">GitHub</a>. Developed by Saverio Morelli, who listens to what users ask for."
+      }
+    ],
+    "features_note": "**The keyboard shortcut is available only in the Firefox version.",
+    "shots_eyebrow": "A closer look",
+    "shots_title": "Light, dark, your way",
+    "shots_lead": "A clean popup that opens from the toolbar of your browser and gets out of the way as soon as you are done.",
+    "shots": [
+      "The Emoji popup: the search box, the sections and the most used emojis",
+      "The Emoji popup with the dark theme",
+      "Skin tones available for a Santa Claus emoji",
+      "The settings: theme, language, columns, rows and emoji size"
+    ],
+    "shots_label": "Screenshots of the add-on",
+    "news_eyebrow": "What's new",
+    "news_title": "Fresh from the workshop",
+    "latest_release": "Latest release",
+    "all_releases": "All release notes",
+    "all_news": "All news",
+    "newsletter_title": "Stay in the loop",
+    "newsletter_text": "A few emails a year about new features and releases. No spam: newsletters shouldn't be.",
+    "newsletter_cta": "Subscribe to the newsletter",
+    "donate_title": "Buy me a coffee",
+    "donate_text": "Emoji is free and open source, without ads. If it makes your day a bit easier, you can support the project.",
+    "donate_cta": "Support Emoji",
+    "browse": "Browse all emojis"
+  },
+  "demo": {
+    "label": "Live demo of the Emoji add-on",
+    "placeholder": "Search by keyword, colour or gender",
+    "hint": "A live demo: type a search, click an emoji to copy it.",
+    "copied": "Copied {emoji} to the clipboard",
+    "copy_failed": "Your browser did not allow copying — but the add-on can.",
+    "no_results": "Nothing here in the demo. The add-on knows more than {count} emojis.",
+    "clear": "Clear the most used emojis",
+    "settings": "Settings",
+    "settings_toast": "In the add-on this opens the settings: theme, emoji style, size and more.",
+    "try": "Try",
+    "words": [
+      "Happy",
+      "Face",
+      "Sad",
+      "Blood",
+      "Tree",
+      "Toilet",
+      "Wheelchair",
+      "Bird",
+      "Octopus",
+      "Cat",
+      "Monkey",
+      "Tiger",
+      "Lion",
+      "Butterfly",
+      "Victory",
+      "Hand",
+      "World",
+      "Italy",
+      "Spain",
+      "France",
+      "Germany",
+      "Pizza",
+      "Party",
+      "Love",
+      ":person:",
+      ":man:",
+      ":woman:",
+      ":blue:",
+      ":green:",
+      ":red:",
+      ":yellow:",
+      ":brown:",
+      ":pink:",
+      ":black:",
+      ":white:",
+      ":purple:",
+      ":gray:"
+    ],
+    "try_words": [
+      "happy",
+      ":red:",
+      ":woman:",
+      "cat",
+      "pizza"
+    ],
+    "sections": "Sections",
+    "error": "The demo could not load the emojis. Reload the page to try again."
+  },
+  "install": {
+    "title": "Install Emoji",
+    "description": "Install the Emoji add-on on Firefox, Chrome, Edge, Opera or Thunderbird: free and open source.",
+    "lead": "Choose your browser: it takes two clicks, and it is free.",
+    "your_browser": "Your browser",
+    "store_firefox": "Firefox Add-ons",
+    "store_chrome": "Chrome Web Store",
+    "store_edge": "Microsoft Edge Add-ons",
+    "also_title": "Also available for",
+    "also_text": "Emoji works on other browsers too, and the source code is open.",
+    "opera": "Opera",
+    "thunderbird": "Thunderbird",
+    "github": "Source code on GitHub",
+    "steps_title": "Up and running in a minute",
+    "steps": [
+      {
+        "title": "Add it",
+        "text": "Open the store of your browser and press the button to add Emoji."
+      },
+      {
+        "title": "Pin it",
+        "text": "Pin the Emoji icon to the toolbar, so it is always one click away."
+      },
+      {
+        "title": "Use it",
+        "text": "Click the icon, search or browse, and click the emoji you want."
+      }
+    ],
+    "numbers_title": "Some numbers"
+  },
+  "help": {
+    "title": "Help",
+    "description": "Guides and answers about the Emoji add-on: auto-insert, emoji styles, keyboard shortcuts, translations and more.",
+    "lead": "Guides to get the most out of Emoji, and answers to the questions people ask most.",
+    "guides_title": "Getting started",
+    "faq_title": "Frequent questions",
+    "faq": [
+      {
+        "q": "How do I insert an emoji directly, without copy and paste?",
+        "a": "Open the settings of the add-on and turn on “Also insert directly the emoji”. On Firefox the browser asks for a new permission, needed to write into web pages. <a href=\"/help/how-to-enable-the-auto-insert-feature/\">Read the guide</a>."
+      },
+      {
+        "q": "Can I change how the emojis look?",
+        "a": "Yes: in the settings, under “Emoji style”, choose between Twemoji, Noto Color Emoji, OpenMoji (colour or black) and the emoji font of your operating system. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>."
+      },
+      {
+        "q": "How do I search by colour or by gender?",
+        "a": "Type a filter between colons: <code>:red:</code>, <code>:blue:</code>, <code>:yellow:</code>, <code>:green:</code> and the other colours, or <code>:person:</code>, <code>:man:</code> and <code>:woman:</code>. Plain keywords such as <code>happy</code> or <code>cat</code> work too."
+      },
+      {
+        "q": "Is there a keyboard shortcut to open Emoji?",
+        "a": "On Firefox, yes: <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>A</kbd> on Windows and Linux, <kbd>⌘</kbd> <kbd>⌥</kbd> <kbd>A</kbd> on Mac. You can change it in the settings."
+      },
+      {
+        "q": "Does Emoji collect my data?",
+        "a": "No. The add-on collects nothing: settings and most used emojis stay on your device, and can be synced between your browsers only through your own Mozilla or Google account."
+      },
+      {
+        "q": "My language is missing. Can I help?",
+        "a": "Yes, and thank you! Emoji is translated by volunteers on Crowdin. <a href=\"/help/how-to-translate-the-add-on/\">Read how to translate the add-on</a>."
+      }
+    ],
+    "contact_title": "Haven't found your answer?",
+    "contact_text": "Write to me: I read everything, and many features of Emoji were born from a message like yours.",
+    "contact_telegram": "Telegram group",
+    "contact_page": "Contact me",
+    "contact_email": "Email",
+    "contact_issue": "Open an issue on GitHub"
+  },
+  "news": {
+    "title": "News",
+    "description": "News and announcements from the Emoji add-on project.",
+    "lead": "Announcements and stories from the Emoji add-on project.",
+    "tab_all": "Everything",
+    "tab_news": "News",
+    "tab_release": "Release notes",
+    "tab_help": "Guides",
+    "empty_title": "Nothing here yet",
+    "empty_text": "New posts will show up here.",
+    "pages": "Pages",
+    "feed": "RSS feed"
+  },
+  "releases": {
+    "title": "Release notes",
+    "description": "Everything that changed in the Emoji add-on, release after release, since the first version in 2019.",
+    "lead": "Everything that changed in Emoji, release after release, since {year}.",
+    "count": "{count} releases",
+    "count_one": "1 release",
+    "jump": "Jump to a year",
+    "permalink": "Link to this release",
+    "empty_title": "No release notes yet",
+    "empty_text": "They will show up here as soon as they are published.",
+    "current": "Current version: {version}"
+  },
+  "post": {
+    "type_release": "Release notes",
+    "type_news": "News",
+    "type_help": "Getting started",
+    "published": "Published on {date}",
+    "newer": "Newer",
+    "older": "Older",
+    "back_release": "All release notes",
+    "back_news": "All news",
+    "back_help": "All guides",
+    "install_cta": "Don't have Emoji yet?"
+  },
+  "donate": {
+    "title": "Support Emoji",
+    "description": "Emoji is free and open source. Support the project with a donation on Liberapay or PayPal.",
+    "lead": "Emoji is <strong>free, open source and without ads</strong>. If you like it, buy me a coffee: it keeps the project alive.",
+    "recommended": "Recommended",
+    "liberapay_text": "An open-source, non-profit platform that takes no fees. Pay by card, Google Pay or Apple Pay.",
+    "liberapay_cta": "Donate with Liberapay",
+    "paypal_text": "The quickest way if you already have a PayPal account.",
+    "paypal_cta": "Donate with PayPal",
+    "other_title": "Other ways to help",
+    "other": [
+      {
+        "icon": "star",
+        "title": "Leave a review",
+        "text": "A few stars in the store of your browser help other people find Emoji.",
+        "link": "install"
+      },
+      {
+        "icon": "languages",
+        "title": "Translate",
+        "text": "Bring Emoji to your language on Crowdin.",
+        "link": "crowdin"
+      },
+      {
+        "icon": "code-xml",
+        "title": "Contribute",
+        "text": "Report a bug, suggest a keyword or send a pull request on GitHub.",
+        "link": "github"
+      },
+      {
+        "icon": "megaphone",
+        "title": "Spread the word",
+        "text": "Tell a friend, or tag @emojiaddon on Instagram.",
+        "link": "instagram"
+      }
+    ],
+    "projects_title": "Discover my other projects"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "description": "Subscribe to the Emoji add-on newsletter: a few emails a year about new features and releases.",
+    "lead": "A few emails a year, only when there is something worth telling.",
+    "points": [
+      "New features and releases, explained",
+      "Tips to get more out of Emoji",
+      "No spam, no tracking, unsubscribe with one click"
+    ],
+    "soon_title": "Subscriptions open soon",
+    "soon_text": "The newsletter is moving to a new home. Come back in a little while — in the meantime you can follow the project on the channels below.",
+    "privacy_note": "The form is provided by SavNewsletters, a service by the same developer hosted on illerom.eu: the address you type goes straight there, you confirm it by email and you can unsubscribe at any time. <a href=\"/privacy/\">Privacy policy</a>.",
+    "follow": "Follow the project"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "How the Emoji add-on and its website treat your data: no tracking, no cookies, no personal data collected."
+  },
+  "errors": {
+    "404_title": "Page not found",
+    "404_text": "This page took a wrong turn. It may have moved with the new website, or it never existed.",
+    "403_title": "No entry",
+    "403_text": "You cannot open this page.",
+    "500_title": "Something went wrong",
+    "500_text": "An error on our side. Please try again in a moment.",
+    "503_title": "Back soon",
+    "503_text": "The website is under maintenance. It will be back in a little while.",
+    "home": "Go to the home page",
+    "help": "Get help"
+  },
+  "footer": {
+    "tagline": "The free add-on that lets you use emojis in your web browser.",
+    "addon": "Add-on",
+    "community": "Community",
+    "project": "Project",
+    "translate": "Translate",
+    "privacy": "Privacy policy",
+    "feed": "RSS feed",
+    "developed_with": "Developed with",
+    "love": "love",
+    "by": "by",
+    "no_cookies": "This website does not track you and does not use cookies to profile you.",
+    "icon_credit": "The icon is an emoji from Twemoji, licensed under CC-BY 4.0.",
+    "version": "Version {version}"
+  },
+  "emojis": {
+    "title": "All the emojis",
+    "description": "Browse and search the {count} emojis of the Emoji add-on: names, keywords, colour and gender filters, skin tones.",
+    "lead": "Every emoji you find in the add-on, with the names and the keywords it understands. Search here like you would in the popup.",
+    "facts": "{count} emojis · Emoji {standard} · add-on {version}",
+    "tab_all": "All emojis",
+    "tab_events": "By event",
+    "search_label": "Search the emojis",
+    "sections_label": "Sections",
+    "results": "{count} results",
+    "no_results_title": "No emoji found",
+    "no_results_text": "Nothing matches your search. Is an emoji or a keyword missing? Tell me.",
+    "tone_label": "Skin tone",
+    "tones": [
+      "Default",
+      "Light",
+      "Medium-light",
+      "Medium",
+      "Medium-dark",
+      "Dark"
+    ],
+    "style_label": "Emoji style",
+    "style_system": "Your system",
+    "style_twemoji": "Twemoji",
+    "flags_note": "Your system has no flag emojis, so the Twemoji style was switched on to show them.",
+    "loading": "Loading the emojis…",
+    "error": "The emojis could not be loaded. Reload the page to try again.",
+    "noscript": "This page needs JavaScript to search the emojis.",
+    "detail_names": "Names and keywords",
+    "detail_filters": "Filters",
+    "detail_codepoints": "Code points",
+    "detail_tones": "Skin tones",
+    "detail_copy": "Copy",
+    "detail_hint": "Click a keyword to search it.",
+    "suggest_keyword": "Suggest a keyword",
+    "report": "Report a problem",
+    "cta_title": "Is an emoji missing?",
+    "cta_text": "Tell me which emoji or keyword you would add. Suggestions are anonymous and go straight to the developer.",
+    "cta": "Suggest an emoji"
+  },
+  "suggest": {
+    "title": "Send a suggestion",
+    "kind_label": "What is it about?",
+    "kind_new": "A new emoji",
+    "kind_keyword": "A new keyword",
+    "kind_problem": "A problem",
+    "emoji_label": "Emoji",
+    "emoji_help": "Paste the emoji, if your device has it.",
+    "detail_new": "Name or description",
+    "detail_keyword": "Keyword to add",
+    "detail_keyword_help": "The word you would type to find this emoji.",
+    "note_optional": "Anything to add? (optional)",
+    "note_problem": "What is wrong?",
+    "privacy": "Anonymous: no name and no email are asked. Links are not accepted.",
+    "send": "Send",
+    "cancel": "Cancel",
+    "ok": "Thank you! Your suggestion reached the developer.",
+    "closed_text": "Suggestions are closed at the moment.",
+    "errors": {
+      "emoji": "Add the emoji, or at least its name.",
+      "detail": "Write the keyword you would add.",
+      "note": "Describe the problem in a few words.",
+      "links": "Links are not accepted: please describe it in words.",
+      "kind": "Choose what the suggestion is about.",
+      "rate_limited": "Too many suggestions for now. Try again later.",
+      "closed": "Suggestions are closed at the moment.",
+      "generic": "Something went wrong. Reload the page and try again."
+    }
+  },
+  "events": {
+    "title": "Emojis by event",
+    "description": "The right emojis for every occasion: Christmas, Halloween, Easter, World Emoji Day and many more holidays and world days.",
+    "lead": "The right emojis for every occasion — holidays, world days and celebrations — picked from the ones the add-on has.",
+    "now": "On now",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "in_days": "In {days} days",
+    "banner_text": "The emojis for the occasion: click one to copy it.",
+    "see_all": "See them all",
+    "on_now": "Happening now",
+    "coming": "Coming up",
+    "copy_all": "Copy them all",
+    "copied_all": "Copied {count} emojis",
+    "back": "All events",
+    "empty_title": "No events yet",
+    "empty_text": "They will show up here soon.",
+    "page_description": "The emojis for {event}, all available in the Emoji add-on: click to copy.",
+    "more": "More events",
+    "click_hint": "Click an emoji to copy it."
+  }
+}

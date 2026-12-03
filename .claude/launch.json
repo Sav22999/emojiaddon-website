@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "emojiaddon",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "localhost:8094", "router.php"],
+      "port": 8094
+    }
+  ]
+}

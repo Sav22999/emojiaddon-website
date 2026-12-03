@@ -1,0 +1,58 @@
+# Emoji add-on website
+
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+ErrorDocument 403 /errors/403/
+ErrorDocument 404 /errors/404/
+ErrorDocument 500 /errors/500/
+ErrorDocument 503 /errors/503/
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # HTTPS and www (comment these out on a test domain)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} !^localhost [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    RewriteCond %{HTTP_HOST} ^emojiaddon\.com$ [NC]
+    RewriteRule ^ https://www.emojiaddon.com%{REQUEST_URI} [R=301,L]
+
+    # Private: configuration, data, tools, the old WordPress, hidden files
+    RewriteRule ^(include|data|setup|lang|admin/include|_wordpress-old)(/|$) - [R=404,L]
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule (^|/)\. - [R=404,L]
+    RewriteRule \.(md|sql|sqlite|log|sample)$ - [R=404,L]
+    RewriteRule ^(router|route)\.php$ - [R=404,L]
+
+    # Nothing in the uploads folder is ever run
+    RewriteRule ^uploads/.*\.(php\d?|phtml|phar|cgi|pl|py|sh)$ - [R=404,L,NC]
+
+    # Everything that is not a file or a folder: posts, events, the feed, old addresses
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ route.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(woff2|ttf|png|jpg|jpeg|gif|svg|webp|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    # styles, scripts and the emoji data carry ?v=<time of the last change>
+    <FilesMatch "\.(css|js|json)$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml application/rss+xml image/svg+xml font/ttf
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType application/manifest+json .webmanifest
+</IfModule>

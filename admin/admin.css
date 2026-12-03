@@ -1,0 +1,181 @@
+/*
+ * Emoji add-on — admin portal. Loaded after css/style.css: same tokens, a layout for working.
+ */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    width: min(88rem, 100% - 2rem);
+    margin: 1rem auto 3rem;
+    align-items: start;
+}
+
+/* ---------- Side menu ---------- */
+
+.admin-side {
+    position: sticky;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    max-height: calc(100vh - 2rem);
+    padding: 1rem .75rem;
+    overflow-y: auto;
+}
+.admin-side .brand { padding: .25rem .5rem .75rem; }
+.brand small { font-family: var(--sav-font); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ea-accent); }
+.admin-side nav { display: grid; gap: .15rem; }
+.admin-side-label { margin: .9rem .6rem .3rem; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sav-color-text-muted); }
+.admin-side a:not(.brand), .admin-link {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    width: 100%;
+    padding: .5rem .65rem;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s;
+}
+.admin-side a:not(.brand) > span, .admin-link > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-side a:not(.brand):hover, .admin-link:hover { background: var(--sav-color-surface-2); }
+.admin-side a[aria-current="page"] { background: var(--ea-yellow); color: #3a2707; box-shadow: 0 4px 14px rgb(242 176 30 / .32); }
+.admin-side-foot { display: grid; gap: .15rem; margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--sav-color-border-strong); }
+.admin-side-foot sav-theme-choice { margin: 0 .4rem .5rem; }
+.admin-side-foot form { margin: 0; }
+
+/* ---------- Main ---------- */
+
+.admin-main { display: grid; gap: 1.1rem; min-width: 0; align-content: start; }
+.admin-main > * { min-width: 0; }
+
+.admin-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1.5rem; padding: .5rem 0 .25rem; }
+.admin-title h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.admin-title p { color: var(--sav-color-text-muted); margin-top: .3rem; }
+.admin-title .button-row { margin: 0; }
+
+.admin-card { display: grid; gap: 1rem; padding: clamp(1rem, 2.4vw, 1.5rem); align-content: start; }
+.admin-card > h2 { font-size: 1.2rem; }
+.admin-stack { display: grid; gap: 1rem; }
+.admin-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; align-items: start; }
+.admin-stats { width: 100%; }
+.admin-error-list { margin: .2rem 0 0; padding-inline-start: 1.1rem; }
+.admin-flash { position: sticky; top: 1rem; z-index: 30; }
+
+.admin-search { display: flex; gap: .6rem; max-width: 34rem; }
+.admin-search sav-input { flex: 1; }
+
+.admin-table { width: 100%; }
+.admin-table a { font-weight: 700; text-decoration: none; }
+.admin-table a:hover { text-decoration: underline; }
+.admin-actions { white-space: nowrap; text-align: end; }
+.admin-actions form { display: inline; }
+.admin-actions > * { vertical-align: middle; }
+
+/* ---------- Forms ---------- */
+
+.admin-form { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.1rem; align-items: start; }
+.admin-form-main, .admin-form-side { display: grid; gap: 1.1rem; min-width: 0; }
+.admin-form-side { position: sticky; top: 1rem; }
+.admin-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; align-items: start; }
+.admin-row[hidden] { display: none; }
+.admin-row--tight { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .6rem; }
+.emoji-field { font-family: var(--sav-font), var(--ea-emoji); }
+
+.admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+.admin-field--wide { grid-column: 1 / -1; }
+.admin-settings sav-tabs { --sav-tab-padding: 1rem 0 0; }
+.admin-savebar { position: sticky; bottom: 1rem; display: flex; justify-content: flex-end; margin-top: 1rem; pointer-events: none; }
+.admin-savebar sav-button { pointer-events: auto; box-shadow: var(--sav-shadow-lg); border-radius: var(--sav-radius); }
+
+.admin-upload { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+
+/* ---------- Editor ---------- */
+
+.editor { display: grid; gap: .5rem; }
+.editor-label { font-size: var(--sav-font-size-sm); font-weight: 600; }
+.editor-bar {
+    position: sticky;
+    top: .6rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem;
+    border-radius: 14px;
+    background: var(--sav-color-surface);
+    border: 1px solid var(--sav-color-border);
+    box-shadow: var(--sav-shadow-sm);
+    -webkit-backdrop-filter: var(--sav-backdrop);
+    backdrop-filter: var(--sav-backdrop);
+}
+.editor-spacer { flex: 1; }
+.editor-area, .editor-source {
+    min-height: 16rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--sav-radius);
+    border: 1px solid var(--sav-color-border-strong);
+    background: var(--sav-color-input-bg);
+    color: inherit;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+}
+.editor-area:focus, .editor-source:focus { border-color: var(--sav-color-focus); box-shadow: var(--sav-field-focus-shadow); }
+.editor-area:empty::before { content: "Write here…"; color: var(--sav-color-text-muted); }
+.editor-area img { max-height: 18rem; width: auto; }
+.editor-source { width: 100%; font-family: var(--sav-font-mono); font-size: .88rem; line-height: 1.5; resize: vertical; }
+.editor-source[hidden], .editor-area[hidden] { display: none; }
+
+/* ---------- Media ---------- */
+
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .8rem; }
+.media-item { margin: 0; padding: .5rem; display: grid; gap: .4rem; overflow: hidden; }
+.media-item img, .media-pick img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--sav-color-surface-2); }
+.media-item figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .3rem; align-items: center; }
+.media-item sav-copy-button { grid-column: 1 / -1; min-width: 0; }
+.media-item form { margin: 0; }
+.media-pick { padding: .3rem; border: 2px solid transparent; border-radius: 14px; background: none; cursor: pointer; color: inherit; font: inherit; font-size: .78rem; overflow: hidden; }
+.media-pick:hover, .media-pick:focus-visible { border-color: var(--ea-yellow-deep); outline: none; }
+.media-pick span { display: block; margin-top: .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Suggestions ---------- */
+
+.suggestion-list { display: grid; gap: .7rem; }
+.suggestion { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .9rem 1.1rem; }
+.suggestion .orb { --orb: 3.6rem; font-size: 1.5rem; }
+.suggestion-body { display: grid; gap: .3rem; }
+.suggestion .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .84rem; color: var(--sav-color-text-muted); }
+.suggestion-note { color: var(--sav-color-text-muted); overflow-wrap: anywhere; }
+.suggestion-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; margin: 0; }
+
+/* ---------- Sign in and setup ---------- */
+
+.admin--bare { display: grid; place-items: center; min-height: 100vh; }
+.admin-gate { width: min(26rem, 100% - 2rem); padding-block: 2rem; }
+.admin-gate-card { display: grid; gap: 1.1rem; padding: clamp(1.4rem, 5vw, 2.2rem); }
+.admin-gate-card h1 { font-size: 1.7rem; }
+.admin-gate-card .brand { font-size: 1.5rem; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 62rem) {
+    .admin-shell { grid-template-columns: 1fr; }
+    .admin-side { position: static; max-height: none; }
+    .admin-side nav { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+    .admin-side-label { grid-column: 1 / -1; }
+    .admin-form, .admin-columns { grid-template-columns: 1fr; }
+    .admin-form-side { position: static; }
+    .admin-fields { grid-template-columns: 1fr; }
+    .suggestion { grid-template-columns: auto minmax(0, 1fr); }
+    .suggestion-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}

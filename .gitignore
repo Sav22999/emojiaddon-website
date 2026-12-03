@@ -1,0 +1,31 @@
+# Configuration and secrets: never commit these
+/include/credentials.php
+/.maintenance
+.env
+.env.*
+wp-config.php
+
+# Local data: the SQLite database, the mail log, the development admin login
+/data/
+*.sqlite
+*.sqlite-*
+*.log
+
+# Database dumps and archives
+*.sql
+*.sql.gz
+*.zip
+*.tar
+*.tar.gz
+*.bak
+
+# The old WordPress site, kept aside until the new one is live
+/_wordpress-old/
+
+# Editors and tools
+/.idea/
+/.vscode/
+/.claude/*
+!/.claude/launch.json
+.DS_Store
+Thumbs.db

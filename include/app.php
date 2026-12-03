@@ -1,0 +1,68 @@
+<?php
+/**
+ * Emoji add-on website — bootstrap. Every page includes this file first.
+ */
+
+declare(strict_types=1);
+
+if (defined('EA_ROOT')) {
+    return;
+}
+
+define('EA_ROOT', dirname(__DIR__));
+define('EA_VERSION', '1.0.0');
+
+// SavComponents: one place to change the version (the integrity hashes come from https://www.savcomponents.com/llms.txt)
+define('SAV_VERSION', '1.3.5');
+define('SAV_BASE', 'https://www.savcomponents.com/v/' . SAV_VERSION . '/');
+define('SAV_CSS_SRI', 'sha384-iR0/UZyqxuwuSv3k/iyK9MXJkeyXb4PkRva0SjAgYqEA9BIMVHBRgtbnUSwIVDtF');
+define('SAV_JS_SRI', 'sha384-1++vI8pIP/lVc27wWvZKBPiWGKEfs2DcBX2kAmvxOCLPS8PXQarztIFTnbRI3dTK');
+
+mb_internal_encoding('UTF-8');
+date_default_timezone_set('UTC');
+
+// Configuration (git-ignored). Without it the site still shows its static pages with the default settings.
+$site_url = 'https://www.emojiaddon.com';
+$db_driver = '';
+$localhost_db = $username_db = $password_db = $database_emojiaddon = '';
+$sqlite_file = EA_ROOT . '/data/emojiaddon.sqlite';
+$tables_prefix = 'ea_';
+$setup_key = '';
+$mail_mode = 'off';
+$smtp_host = $smtp_username = $smtp_password = $smtp_from = '';
+$smtp_port = 465;
+$smtp_from_name = 'Emoji add-on';
+// (tests can point EA_CREDENTIALS to another file, for example to try the site on a throwaway database)
+$credentials = getenv('EA_CREDENTIALS') ?: EA_ROOT . '/include/credentials.php';
+if (is_file($credentials)) {
+    require $credentials;
+}
+unset($credentials);
+$GLOBALS['ea_config'] = [
+    'site_url' => rtrim((string)$site_url, '/'),
+    'db_driver' => (string)$db_driver,
+    'db_host' => (string)$localhost_db,
+    'db_user' => (string)$username_db,
+    'db_pass' => (string)$password_db,
+    'db_name' => (string)$database_emojiaddon,
+    'sqlite_file' => (string)$sqlite_file,
+    'prefix' => preg_replace('/[^a-z0-9_]/i', '', (string)$tables_prefix),
+    'setup_key' => (string)$setup_key,
+    'mail_mode' => (string)$mail_mode,
+    'smtp_host' => (string)$smtp_host,
+    'smtp_port' => (string)(int)$smtp_port,
+    'smtp_user' => (string)$smtp_username,
+    'smtp_pass' => (string)$smtp_password,
+    'smtp_from' => (string)$smtp_from,
+    'smtp_from_name' => (string)$smtp_from_name,
+];
+unset($site_url, $db_driver, $localhost_db, $username_db, $password_db, $database_emojiaddon, $sqlite_file, $tables_prefix, $setup_key,
+    $mail_mode, $smtp_host, $smtp_port, $smtp_username, $smtp_password, $smtp_from, $smtp_from_name);
+
+require EA_ROOT . '/include/functions.php';
+require EA_ROOT . '/include/db.php';
+require EA_ROOT . '/include/settings.php';
+require EA_ROOT . '/include/sanitizer.php';
+require EA_ROOT . '/include/posts.php';
+require EA_ROOT . '/include/i18n.php';
+require EA_ROOT . '/include/maintenance.php';

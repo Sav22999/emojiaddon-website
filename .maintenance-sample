@@ -1,0 +1,18 @@
+<secret-key>
+
+# Maintenance mode
+#
+# To switch it on, copy this file to `.maintenance` (same folder), replace everything with one line:
+# a random secret of your choice (the bypass key).
+#
+# What it does:
+#   - Every page answers HTTP 503 with a stand-alone "Back soon" page (the admin portal too).
+#   - Search engines get a Retry-After header (1 hour).
+#
+# To get in while it is on:
+#   Open any page with ?bypass=<secret-key>, for example https://www.emojiaddon.com/?bypass=<secret-key>
+#   A cookie lets you browse normally for 24 hours, with a striped banner at the top that reminds you.
+#
+# To switch it off: delete the file `.maintenance`. No restart needed.
+#
+# `.maintenance` is in .gitignore and is never committed.

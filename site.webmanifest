@@ -1,0 +1,13 @@
+{
+  "name": "Emoji add-on",
+  "short_name": "Emoji",
+  "description": "The free add-on that lets you use emojis in your web browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fff6de",
+  "theme_color": "#ffcc4d",
+  "icons": [
+    {"src": "/images/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "/images/icon-180.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

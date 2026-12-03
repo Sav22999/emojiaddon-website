@@ -1,0 +1,642 @@
+[
+ {
+  "type": "release",
+  "slug": "emoji-1-0",
+  "legacy_slug": null,
+  "title": "Emoji 1.0",
+  "version": "1.0",
+  "published_at": "2019-11-29 10:00:00",
+  "cover": "/uploads/2024/11/1.0.png",
+  "content": "<ul>\n<li>The first release of the add-on</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-2-0",
+  "legacy_slug": null,
+  "title": "Emoji 2.0",
+  "version": "2.0",
+  "published_at": "2020-01-29 10:00:00",
+  "cover": "/uploads/2024/11/2.0.png",
+  "content": "<ul>\n<li>Added sections</li>\n<li>Added hundreds new emojis (about new 905 emojis totally!)</li>\n<li>Improvements to the code</li>\n<li>Changed the font (&#8220;Source Code Pro&#8221; → &#8220;Twemoji&#8221;)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-2-0-1",
+  "legacy_slug": null,
+  "title": "Emoji 2.0.1",
+  "version": "2.0.1",
+  "published_at": "2020-01-30 10:00:00",
+  "cover": "/uploads/2024/11/2.0.1.png",
+  "content": "<ul>\n<li>Removed a duplicate</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-2-1",
+  "legacy_slug": null,
+  "title": "Emoji 2.1",
+  "version": "2.1",
+  "published_at": "2020-04-08 10:00:00",
+  "cover": "/uploads/2024/11/2.1.png",
+  "content": "<ul>\n<li>Added &#8220;Copied&#8221; message</li>\n<li>Some improvements</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-0",
+  "legacy_slug": null,
+  "title": "Emoji 3.0",
+  "version": "3.0",
+  "published_at": "2020-06-25 10:00:00",
+  "cover": "/uploads/2024/11/3.0.png",
+  "content": "<ul>\n<li>New icon</li>\n<li>Added 274 new emojis (and 2 new sections)</li>\n<li>New feature: search box, to search emojis easily with keyboard (in English)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.1",
+  "version": "3.1",
+  "published_at": "2020-07-16 10:00:00",
+  "cover": "/uploads/2024/11/3.1.png",
+  "content": "<ul>\n<li>New feature: Most used emojis → Now the addon saves your most used emojis and it shows you them in the relative and dedicated tab, so you can find and copy easily those emojis!</li>\n<li>2 new emojis in Technologies</li>\n<li>25 new emojis in Other</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-1-3",
+  "legacy_slug": null,
+  "title": "Emoji 3.1.3",
+  "version": "3.1.3",
+  "published_at": "2020-07-19 10:00:00",
+  "cover": "/uploads/2024/11/3.1.3.png",
+  "content": "<ul>\n<li>496 new emojis</li>\n<li>Added &#8220;Sorry, I don&#8217;t want&#8221; button in the review message</li>\n<li>General improvements</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-2-3-3",
+  "legacy_slug": null,
+  "title": "Emoji 3.2 – 3.3",
+  "version": "3.2–3.3",
+  "published_at": "2020-07-23 10:00:00",
+  "cover": "/uploads/2024/11/3.2-3.3.png",
+  "content": "<ul>\n<li>New: Dark theme (or Light theme)</li>\n<li>Added Settings</li>\n<li>Improved the UI</li>\n<li>Fixed some minor bugs</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-4",
+  "legacy_slug": "emoji-3-23-clone",
+  "title": "Emoji 3.4",
+  "version": "3.4",
+  "published_at": "2020-08-04 10:00:00",
+  "cover": "/uploads/2024/11/3.4.png",
+  "content": "<ul>\n<li>Added &#8220;Close pop-up after emoji is copied&#8221; and &#8220;Font family&#8221; in Settings – for now it&#8217;s supported only &#8220;Twitter (Twemoji)&#8221; in Firefox</li>\n<li>Published the add-on also on Microsoft Edge Addons Store, here the font family is &#8220;Google (Noto Color Emoji)&#8221; instead of Twemoji</li>\n<li>General improvements</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-5",
+  "legacy_slug": null,
+  "title": "Emoji 3.5",
+  "version": "3.5",
+  "published_at": "2020-08-22 10:00:00",
+  "cover": "/uploads/2024/11/3.5.png",
+  "content": "<ul>\n<li>Added skin-tones*</li>\n<li>Added &#8220;OpenMoji&#8221; and &#8220;OS emoji font&#8221; as font family choose in Settings</li>\n<li>*you can change the skin tone in Settings</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-5-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.5.2",
+  "version": "3.5.2",
+  "published_at": "2020-08-29 10:00:00",
+  "cover": "/uploads/2024/11/3.5.2.png",
+  "content": "<ul>\n<li>Fixed some bugs present in the 3.5 and 3.5.1 releases</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-7-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.7.1",
+  "version": "3.7.1",
+  "published_at": "2020-10-10 10:00:00",
+  "cover": "/uploads/2024/11/3.7.1.png",
+  "content": "<ul>\n<li>New 62 emojis: Unicode 13 supported</li>\n<li>Updated OpenMoji Color</li>\n<li>Added a disclaimer in Settings when you select a non-Twitter font family</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-7-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.7.2",
+  "version": "3.7.2",
+  "published_at": "2020-10-19 10:00:00",
+  "cover": "/uploads/2024/11/3.7.2.png",
+  "content": "<ul>\n<li>New font: OpenMoji Black (but it&#8217;s always recommended the Twemoji one!)</li>\n<li>Improved UI/UX in Settings: for Skin-tone and Auto-close</li>\n<li>Some other improvements</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-8",
+  "legacy_slug": null,
+  "title": "Emoji 3.8",
+  "version": "3.8",
+  "published_at": "2020-12-24 10:00:00",
+  "cover": "/uploads/2024/11/3.8.png",
+  "content": "<ul>\n<li>Added &#8220;Multi-copy&#8221; feature: you can copy more emojis per time (you need to enable the feature in Settings)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-8-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.8.1",
+  "version": "3.8.1",
+  "published_at": "2021-01-15 10:00:00",
+  "cover": "/uploads/2024/11/3.8.1.png",
+  "content": "<ul>\n<li>Added a missing emoji</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-8-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.8.2",
+  "version": "3.8.2",
+  "published_at": "2021-01-16 10:00:00",
+  "cover": "/uploads/2024/11/3.8.2.png",
+  "content": "<ul>\n<li>Fixed the store name for the variants of Microsoft Edge and Google Chrome</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-9",
+  "legacy_slug": null,
+  "title": "Emoji 3.9",
+  "version": "3.9",
+  "published_at": "2021-01-18 09:00:00",
+  "cover": "/uploads/2024/11/3.9.png",
+  "content": "<ul>\n<li>Added shortcut Ctrl/Cmd+Alt+A</li>\n<li>Added buttons in Settings to buy the developer a coffee</li>\n<li>Improved search: click &#8220;Enter&#8221; to focus the results</li>\n<li>Focus the first emoji when change section</li>\n<li>Added the &#8220;Release notes&#8221; message</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-9-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.9.1",
+  "version": "3.9.1",
+  "published_at": "2021-01-18 10:00:00",
+  "cover": "/uploads/2024/11/3.9.1.png",
+  "content": "<ul>\n<li>Fixed a bug in the 3.9 release</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-9-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.9.2",
+  "version": "3.9.2",
+  "published_at": "2021-01-30 10:00:00",
+  "cover": "/uploads/2024/11/3.9.2.png",
+  "content": "<ul>\n<li>Added message to support my work when you opened 1&#8217;000, 10&#8217;000, 100&#8217;000, 1&#8217;000&#8217;000 ad 10&#8217;000&#8217;000 times the addon</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-10",
+  "legacy_slug": null,
+  "title": "Emoji 3.10",
+  "version": "3.10",
+  "published_at": "2021-02-05 10:00:00",
+  "cover": "/uploads/2024/11/3.10.png",
+  "content": "<ul>\n<li>Added tooltips</li>\n<li>Added &#8220;I need help&#8221; button in Settings</li>\n<li>Added auto-save feature in Settings</li>\n<li>Added version number in Settings</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-10-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.10.1",
+  "version": "3.10.1",
+  "published_at": "2021-02-05 10:00:00",
+  "cover": "/uploads/2024/11/3.10.1.png",
+  "content": "<ul>\n<li>Fixed some bugs</li>\n<li>Added tooltips also in Most used sections</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-10-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.10.2",
+  "version": "3.10.2",
+  "published_at": "2021-02-27 10:00:00",
+  "cover": "/uploads/2024/11/3.10.2.png",
+  "content": "<ul>\n<li>Improved the speed to show emojis</li>\n<li>Now you can change skin-tone without restart pop-up</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-10-4",
+  "legacy_slug": null,
+  "title": "Emoji 3.10.4",
+  "version": "3.10.4",
+  "published_at": "2021-04-06 10:00:00",
+  "cover": "/uploads/2024/11/3.10.4.png",
+  "content": "<ul>\n<li>Improved the UI in Settings</li>\n<li>Fixed some bugs</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-11",
+  "legacy_slug": null,
+  "title": "Emoji 3.11",
+  "version": "3.11",
+  "published_at": "2021-05-01 10:00:00",
+  "cover": "/uploads/2024/11/3.11.png",
+  "content": "<ul>\n<li>Fixed a bug in multi-copy</li>\n<li>Added easter eggs: write &#8220;Sav22999&#8221; or &#8220;Saverio&#8221; in the search box</li>\n<li>Added description tooltips also for the sections title</li>\n<li>Improved the UI/UX</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-11-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.11.1",
+  "version": "3.11.1",
+  "published_at": "2021-06-30 10:00:00",
+  "cover": "/uploads/2024/11/3.11.1.png",
+  "content": "<ul>\n<li>Fixed a bug with &#8220;Small&#8221; > &#8220;Columns&#8221;</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-11-3",
+  "legacy_slug": null,
+  "title": "Emoji 3.11.3",
+  "version": "3.11.3",
+  "published_at": "2021-07-07 10:10:00",
+  "cover": "/uploads/2024/11/3.11.3.png",
+  "content": "<ul>\n<li>Added extension-icon customisation in Settings</li>\n<li>Updated fonts</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-11-4",
+  "legacy_slug": null,
+  "title": "Emoji 3.11.4",
+  "version": "3.11.4",
+  "published_at": "2021-07-09 10:00:00",
+  "cover": "/uploads/2024/11/3.23.png",
+  "content": "<ul>\n<li>Improved backend source</li>\n<li>Some minor fixes</li>\n<li>Fixed a bug with the extension-icon customisation</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-12",
+  "legacy_slug": null,
+  "title": "Emoji 3.12",
+  "version": "3.12",
+  "published_at": "2021-07-22 10:10:00",
+  "cover": "/uploads/2024/11/3.12.png",
+  "content": "<ul>\n<li>Added quick choice of skin-tone: press the right-click on an emoji and choose your desired skin-tone emoji</li>\n<li>Disabled the context-menu everywhere, except in the search box</li>\n<li>Fixed minor bugs</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13",
+  "legacy_slug": null,
+  "title": "Emoji 3.13",
+  "version": "3.13",
+  "published_at": "2021-07-26 10:00:00",
+  "cover": "/uploads/2024/11/3.13.png",
+  "content": "<ul>\n<li>The addon is now translatable on <a href=\"https://crowdin.com/project/emoji-sav/\">Crowdin</a>!<br>• Fixed an important bug</li>\n<li></li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.1",
+  "version": "3.13.1",
+  "published_at": "2021-07-27 10:00:00",
+  "cover": "/uploads/2024/11/3.13.1.png",
+  "content": "<ul>\n<li>Added translations in Arabic (ar), Chinese (zh-CN), Czech (cs), Danish (da), Dutch (nl), Finnish (fi), French (fr), German (de), Greek (el), Italian (it), Japanese (jp), Norwegian (no), Polish (pl), Portuguese (pt-PT and pt-BR), Romanian (ro), Russian (ru), Spanish (es-ES), Swedish (sv-SE), Ukrainian (uk)</li>\n<li>Fixed some bugs</li>\n<li>Improvements to the backend code</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.2",
+  "version": "3.13.2",
+  "published_at": "2021-07-28 10:00:00",
+  "cover": "/uploads/2024/11/3.13.2.png",
+  "content": "<ul>\n<li>Merged pt-PT and pt-BR</li>\n<li>Fixed an important bug</li>\n<li>Updated files</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-3",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.3",
+  "version": "3.13.3",
+  "published_at": "2021-07-29 10:00:00",
+  "cover": "/uploads/2024/11/3.13.3.png",
+  "content": "<ul>\n<li>Fixed an issue with Portuguese (PT)</li>\n<li>Added &#8220;translate&#8221; button in Settings</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-4",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.4",
+  "version": "3.13.4",
+  "published_at": "2021-08-01 10:00:00",
+  "cover": "/uploads/2024/11/3.13.4.png",
+  "content": "<ul>\n<li>Added more flags</li>\n<li>Fixed a UI (theme) bug</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-6",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.6",
+  "version": "3.13.6",
+  "published_at": "2021-08-30 10:00:00",
+  "cover": "/uploads/2024/11/3.13.6.png",
+  "content": "<ul>\n<li>Updated languages</li>\n<li>Added Korean language (ko-KR)</li>\n</ul>"
+ },
+ {
+  "type": "news",
+  "slug": "emoji-add-on-is-now-recommended-by-firefox",
+  "legacy_slug": null,
+  "title": "Emoji add-on is now “Recommended by Firefox”!",
+  "version": null,
+  "published_at": "2021-09-02 10:00:00",
+  "cover": "/uploads/2024/11/recommended-by-firefox.png",
+  "content": "<p>Mozilla announced the add-on is now &#8220;Recommended&#8221; and has that badge on Firefox Add-ons website!</p>\n<figure><img src=\"/uploads/2024/11/image.png\" alt=\"\" loading=\"lazy\"></figure>\n<p>This is an important goal achieved: the add-on will be most visible because it will appears in the <em>Recommend add-ons</em> section.</p>\n<figure><img src=\"/uploads/2024/11/image-1.png\" alt=\"\" loading=\"lazy\"></figure>\n<p>To discover more about the badge <em>Recommended</em>, you can read the article on <a href=\"https://support.mozilla.org/en-US/kb/add-on-badges#w_recommended-extensions\">support.mozilla.org</a>.</p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-6-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.6.1",
+  "version": "3.13.6.1",
+  "published_at": "2021-09-04 10:00:00",
+  "cover": "/uploads/2024/11/3.13.6.1.png",
+  "content": "<ul>\n<li>Added a missing emoji</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-6-4",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.6.4",
+  "version": "3.13.6.4",
+  "published_at": "2021-11-15 10:00:00",
+  "cover": "/uploads/2024/11/3.13.6.4.png",
+  "content": "<ul>\n<li>Updated languages</li>\n<li>Added some missing emojis</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-13-7",
+  "legacy_slug": null,
+  "title": "Emoji 3.13.7",
+  "version": "3.13.7",
+  "published_at": "2022-02-12 10:00:00",
+  "cover": "/uploads/2024/11/3.13.7.png",
+  "content": "<ul>\n<li>Updated languages</li>\n<li>Added a new option in Settings: &#8220;Insert a space between emojis&#8221; (when copy them and multi-copy feature in enabled)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-14",
+  "legacy_slug": null,
+  "title": "Emoji 3.14",
+  "version": "3.14",
+  "published_at": "2022-03-17 10:00:00",
+  "cover": "/uploads/2024/11/3.14.png",
+  "content": "<ul>\n<li>Added a new option in Settings: &#8220;Also insert directly the emoji&#8221; – if it&#8217;s enabled, the add-on is able to insert in the active textarea/input the emoji directly, instead of copy and paste it manually</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-14-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.14.2",
+  "version": "3.14.2",
+  "published_at": "2022-07-10 10:00:00",
+  "cover": "/uploads/2024/11/3.14.2.png",
+  "content": "<ul>\n<li>&#8220;Insert directly emoji&#8221;: permissions are optional now and required only after pressing &#8220;Enable&#8221; in Settings</li>\n<li>Fixed some issues with emojis</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-14-4",
+  "legacy_slug": null,
+  "title": "Emoji 3.14.4",
+  "version": "3.14.4",
+  "published_at": "2022-08-25 10:00:00",
+  "cover": "/uploads/2024/11/3.14.4.png",
+  "content": "<ul>\n<li>Updated emojis to Unicode 14</li>\n<li>Enabled England, Wales and Scotland flags (as emojis)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-16",
+  "legacy_slug": null,
+  "title": "Emoji 3.16",
+  "version": "3.16",
+  "published_at": "2023-03-20 10:00:00",
+  "cover": "/uploads/2024/11/3.16.png",
+  "content": "<ul>\n<li>Added the option to customise the keyboard shortcut to open the popup</li>\n<li>Added some new emojis</li>\n<li>Updated languages</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-16-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.16.1",
+  "version": "3.16.1",
+  "published_at": "2023-03-20 10:00:00",
+  "cover": "/uploads/2024/11/3.16.1.png",
+  "content": "<ul>\n<li>Improved Settings – the choosing of emoji-size now shows a button preview</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-17",
+  "legacy_slug": null,
+  "title": "Emoji 3.17",
+  "version": "3.17",
+  "published_at": "2023-03-24 10:00:00",
+  "cover": "/uploads/2024/11/3.17.png",
+  "content": "<ul>\n<li>Improved the feature &#8220;Insert directly the emoji&#8221; – now it works on (almost) all elements</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-17-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.17.1",
+  "version": "3.17.1",
+  "published_at": "2023-03-26 10:00:00",
+  "cover": "/uploads/2024/11/3.17.1.png",
+  "content": "<ul>\n<li>Some improvements to the backend</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-18",
+  "legacy_slug": null,
+  "title": "Emoji 3.18",
+  "version": "3.18",
+  "published_at": "2023-04-09 01:43:00",
+  "cover": "/uploads/2024/11/3.18.png",
+  "content": "<ul>\n<li>Improved the searching: now it&#8217;s more precise!</li>\n<li>For searching, added emojis by shortcode – for example <code>:grinning:</code></li>\n<li>For searching, added emojis by colour – for example <code>:purple:</code></li>\n<li>For searching, added emojis by gender: <code>:man:</code>, <code>woman</code> or <code>person</code></li>\n<li>New website: www.emojiaddon.com</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-19",
+  "legacy_slug": null,
+  "title": "Emoji 3.19",
+  "version": "3.19",
+  "published_at": "2023-08-10 10:00:00",
+  "cover": "/uploads/2024/11/3.19.png",
+  "content": "<ul>\n<li>Added confirmation message before to clear all data</li>\n<li>Added &#8220;you copied X emojis since the installation&#8221;</li>\n<li>Added confirmation message also for reset settings</li>\n<li>Fixed some bugs with message</li>\n<li>Implemented export feature</li>\n<li>Implemented import feature</li>\n<li>Updated languages</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-19-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.19.1",
+  "version": "3.19.1",
+  "published_at": "2023-10-30 10:00:00",
+  "cover": "/uploads/2024/11/3.19.1.png",
+  "content": "<ul>\n<li>Fixed a bug with focus of searchbox when opening popup</li>\n<li>Minor fixes</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-19-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.19.2",
+  "version": "3.19.2",
+  "published_at": "2023-11-10 10:00:00",
+  "cover": "/uploads/2024/11/3.19.2.png",
+  "content": "<ul>\n<li>Some UI improvements: modernised UI</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-20",
+  "legacy_slug": null,
+  "title": "Emoji 3.20",
+  "version": "3.20",
+  "published_at": "2023-11-16 00:00:19",
+  "cover": "/uploads/2023/11/3.20.png",
+  "content": "<ul>\n<li>Fixed some wrong emojis</li>\n<li>Updated Google Noto Color Emoji</li>\n<li>Some UI improvements</li>\n<li>Updated languages</li>\n<li>Added new keywords</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-21",
+  "legacy_slug": null,
+  "title": "Emoji 3.21",
+  "version": "3.21",
+  "published_at": "2024-01-24 00:00:57",
+  "cover": "/uploads/2023/11/3.21.png",
+  "content": "<ul>\n<li>Some improvements</li>\n<li>Some fixes</li>\n<li>[chromium] added option to change extension icon</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-21-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.21.1",
+  "version": "3.21.1",
+  "published_at": "2024-04-20 00:00:03",
+  "cover": "/uploads/2023/11/3.21.1.png",
+  "content": "<ul>\n<li>Inserted new keywords shortcuts options (, and .)</li>\n<li>Improved the search: now you can search also by category</li>\n<li>General improvements</li>\n<li>Fixed some minor bugs</li>\n</ul>"
+ },
+ {
+  "type": "help",
+  "slug": "change-the-emoji-style",
+  "legacy_slug": null,
+  "title": "Change the emoji style",
+  "version": null,
+  "published_at": "2024-09-11 12:00:39",
+  "cover": "/uploads/2024/11/change-the-emoji-style.png",
+  "content": "<p>You can change your emoji style (better, your <em>emoji font family</em>) in the add-on Settings. To open the Settings, please open the popup and click on the &#8220;gear&#8221; icon at the top-right of the popup.<br>You&#8217;ll get the Settings of the addon!</p>\n<p>Scroll to the &#8220;Emoji style&#8221; section and choose your favourite emoji style, that will be used in the entire Emoji add-on!</p>\n<figure><img src=\"/uploads/2024/09/emoji-style-settings.png\" alt=\"Emoji Settings &gt; Emoji style (font family)\" loading=\"lazy\"></figure>\n<p>You&#8217;ll be able to choose <em>Twemoji</em> (the ex-Twitter emoji family), <em>Noto Color Emoji</em> (the Google one), <em>OpenMoji (color)</em> and <em>OpenMoji (black)</em> which are open-source font families, and the last one is the <em>OS emoji font</em> which will use the default emoji font family of your OS (e.g. if you use Windows, it will be used the Microsoft emoji style; if you use macOS, it will be used the Apple emoji style; &#8230;)</p>"
+ },
+ {
+  "type": "news",
+  "slug": "new-instagram-account",
+  "legacy_slug": null,
+  "title": "New Instagram account!",
+  "version": null,
+  "published_at": "2024-11-01 08:05:00",
+  "cover": "/uploads/2024/11/instagram-account.png",
+  "content": "<p>I’m thrilled to announce the launch of the <strong>new Instagram account</strong>, <a href=\"https://www.instagram.com/emojiaddon/\">@emojiaddon</a>! 🎉</p>\n<p><strong>Stay tuned for weekly updates</strong>, including my exciting “Emoji of the Week” series. Each week, I’ll spotlight a fun, quirky, or trending emoji, sharing its history, creative uses, and tips for incorporating it into your digital life.</p>\n<p>Don’t miss out—follow the account today and join the conversation! Let’s make your emojis pop! 💥</p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-23",
+  "legacy_slug": null,
+  "title": "Emoji 3.23",
+  "version": "3.23",
+  "published_at": "2024-11-02 00:00:00",
+  "cover": "/uploads/2024/11/3.23.png",
+  "content": "<ul>\n<li>New Instagram account: <a href=\"https://www.instagram.com/emojiaddon/\">@emojiaddon</a>. Follow it!</li>\n<li>Removed JoyPixels font family</li>\n<li>Added all emojis present in the Emoji 15.1 standard</li>\n<li>Improved UI</li>\n<li>Added emojis navigation using the arrows (in addition to the previous Tab)</li>\n</ul>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-23-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.23.1",
+  "version": "3.23.1",
+  "published_at": "2024-11-18 10:00:00",
+  "cover": "/uploads/2024/11/3.23.1.png",
+  "content": "<ul>\n<li>Fixed bug with theme (openmoji color)</li>\n<li>Updated Twemoji to standard 15.1</li>\n</ul>"
+ },
+ {
+  "type": "help",
+  "slug": "join-the-emoji-add-on-community",
+  "legacy_slug": null,
+  "title": "Join the Emoji add-on community",
+  "version": null,
+  "published_at": "2024-11-25 14:12:00",
+  "cover": "/uploads/2024/11/join-the-addon-community.png",
+  "content": "<p>Be part of something fun and creative! The <strong>Emoji add-on community</strong> is the perfect place to share your ideas, get support, and discover tips and tricks from other emoji enthusiasts.</p>\n<h4>Why Join?</h4>\n<ul>\n<li><strong>Stay Updated</strong>: Get the latest news about updates, new features, and limited contents</li>\n<li><strong>Connect</strong>: Join discussions, ask questions, and make friends who share your love for emojis!</li>\n</ul>\n<h4>How to Join</h4>\n<p>Use the hashtag <strong>#EmojiAddon</strong> or <strong>@emojiaddon</strong> on Instagram to share your experience with Emoji add-on online! You could get featured on our website or social channels!</p>\n<p><strong>Follow Us on Social Media</strong></p>\n<p>Stay connected by following us on <a href=\"https://www.instagram.com/emojiaddon/\">Instagram</a> or joining to the <a href=\"https://t.me/sav_projects\">Telegram group</a>.</p>\n<p><strong>Subscribe to the Newsletter</strong></p>\n<p>Sign up to receive regular updates, tips, and exclusive content. I won&#8217;t send to you annoying emails!</p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-23-1-1",
+  "legacy_slug": null,
+  "title": "Emoji 3.23.1.1",
+  "version": "3.23.1.1",
+  "published_at": "2024-11-27 16:00:49",
+  "cover": "/uploads/2024/12/3.23.1.1.png",
+  "content": "<ul>\n<li>Added information about the 5th birthday of Emoji</li>\n<li>Updated banner (graphic)</li>\n</ul>"
+ },
+ {
+  "type": "news",
+  "slug": "new-website",
+  "legacy_slug": null,
+  "title": "New website!",
+  "version": null,
+  "published_at": "2024-11-29 00:00:00",
+  "cover": "/uploads/2024/11/new-website.png",
+  "content": "<p>A full style refresh of the website for the 5th year since the Emoji addon has been launched!</p>\n<p>In the new website you&#8217;ll find a new palette – actually it&#8217;s the Emoji addon palette – where the primary (accent) colour is still the yellow (hex #ffcc4c), and then you&#8217;ll find also the brown (hex #65481b) and the pink (hex #e9586e). Those colours are the same you can find in the icon, which is one of the emoji from Twemoji emoji font family.</p>\n<p>The palette is not the unique change: in fact you&#8217;ll find improvements to access from mobile, improvements to the accessibility side.</p>\n<figure><img src=\"/uploads/2024/11/image-3.png\" alt=\"The previous home page of the Emoji add-on website\" loading=\"lazy\"><figcaption>The previous home page of the Emoji add-on website</figcaption></figure>\n<figure><img src=\"/uploads/2024/12/new-homepage-2024.png\" alt=\"The new homepage of the Emoji add-on website\" loading=\"lazy\"><figcaption>The new homepage of the Emoji add-on website</figcaption></figure>\n<p>You&#8217;ll be able to access to the old website to the <strong>old</strong> directory: <a href=\"https://emojiaddon.com/old/\">https://emojiaddon.com/old/</a>, although it won&#8217;t be update anymore</p>"
+ },
+ {
+  "type": "news",
+  "slug": "happy-5-birthday-emoji",
+  "legacy_slug": null,
+  "title": "Happy 5 birthday Emoji",
+  "version": null,
+  "published_at": "2024-11-29 00:10:00",
+  "cover": "/uploads/2024/11/5-years.png",
+  "content": "<p>I&#8217;m happy to share with you this important goal: the project has been launched exactly 5 years ago.</p>\n<p>First of all, I want to thanks everyone for all your support&#8230; who use the project since the first release, who contributed to the project giving me ideas, who believed in the project and &#8220;bought me a coffee&#8221; (or also a couple of it!).</p>\n<p>Let&#8217;s look at the main phases together – not all releases, you can find that information in the &#8220;News&#8221; section of the website</p>\n<div class=\"gallery\"><figure><img src=\"/uploads/2024/11/1.png\" alt=\"The Emoji add-on through the years (1 of 6)\" loading=\"lazy\"></figure><figure><img src=\"/uploads/2024/11/1-1.png\" alt=\"The Emoji add-on through the years (2 of 6)\" loading=\"lazy\"></figure><figure><img src=\"/uploads/2024/11/1-2.png\" alt=\"The Emoji add-on through the years (3 of 6)\" loading=\"lazy\"></figure><figure><img src=\"/uploads/2024/11/1-3.png\" alt=\"The Emoji add-on through the years (4 of 6)\" loading=\"lazy\"></figure><figure><img src=\"/uploads/2024/11/1-4.png\" alt=\"The Emoji add-on through the years (5 of 6)\" loading=\"lazy\"></figure><figure><img src=\"/uploads/2024/11/1-5.png\" alt=\"The Emoji add-on through the years (6 of 6)\" loading=\"lazy\"></figure></div>\n<p>In the very first release there were just a few of emojis, and it was using the default OS emoji style (in the screenshot, it was on Windows)</p>\n<p>In the release 2.0, I&#8217;ll added many new emojis divided by sections (it&#8217;s still in this way the organisation!)</p>\n<p>In the release 3.0 arrived (a basic) search feature</p>\n<p>In the release 3.2 arrived Settings, in the release 3.5 arrived &#8220;delete most used emojis&#8221; for the list&#8230; then arrived many new features, like Auto-insert (&#8220;Insert directly the emoji&#8221;), the support for skin tones, the customisation of the emoji style, etc.</p>\n<h2>And now?</h2>\n<p>Some weeks ago we opened the official <strong>Instagram account</strong> (<a href=\"https://www.instagram.com/emojiaddon/\">follow it!</a>).</p>\n<p>Today has been release the new website, and not only!</p>\n<p>You can subscribe <strong>freely</strong> to the newsletter. I promise you I will send to you only useful information, and not too much emails! <strong>Newsletters shouldn&#8217;t be just spam</strong>.</p>\n<p>I have in many planning many new features which will be implemented in the next years, a preview of them:</p>\n<ul>\n<li>A new <strong>section</strong> in the website where <strong>you can see the list of the emojis</strong> present in the add-on, where you can also suggest new emojis, new keywords, and also issues</li>\n<li><strong>Contests</strong> which will permit you <strong>to earn</strong> &#8220;Emoji add-on&#8221; <strong>official gadgets</strong> (t-shirt, mug, stickers, etc.)</li>\n</ul>\n<p>Do you have any ideas? Please, feel free to write to me via Telegram or via email. I remember you there is the official Telegram group of all my projects, included Emoji! <a href=\"https://t.me/sav_projects\">Join now</a></p>"
+ },
+ {
+  "type": "help",
+  "slug": "how-to-translate-the-add-on",
+  "legacy_slug": null,
+  "title": "How to translate the add-on",
+  "version": null,
+  "published_at": "2024-12-03 08:28:00",
+  "cover": "/uploads/2024/11/how-to-translate.png",
+  "content": "<p>Would you love to use the Emoji Addon in your own language? Or perhaps you’d like to contribute to the project and help others enjoy it too?</p>\n<p>You can make this happen by joining our translation efforts on <strong>Crowdin</strong>, the official platform for translating the Emoji Addon.</p>\n<h4>Why Translate?</h4>\n<ul>\n<li><strong>Personalize Your Experience</strong>: Enjoy the Emoji Addon in your native language for a more intuitive and seamless experience.</li>\n<li><strong>Support the Community</strong>: Help others by making the addon accessible to users worldwide.</li>\n<li><strong>Contribute Freely</strong>: Share your skills and be part of a global project.</li>\n</ul>\n<h4>How to Get Started</h4>\n<ol>\n<li>Visit our project on <strong><a href=\"https://crowdin.com/project/emoji-sav\">Crowdin</a></strong>.</li>\n<li>Create a free account or log in to your existing one.</li>\n<li>Select your preferred language and start translating or reviewing existing translations.</li>\n</ol>\n<p>Let’s work together to make emojis more accessible and fun for everyone, everywhere! 🌍</p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-23-1-2",
+  "legacy_slug": null,
+  "title": "Emoji 3.23.1.2",
+  "version": "3.23.1.2",
+  "published_at": "2024-12-18 15:08:48",
+  "cover": "/uploads/2024/12/3.23.1.2.png",
+  "content": "<ul>\n<li>Added egg and updated languages</li>\n<li>Updated all languages</li>\n</ul>"
+ },
+ {
+  "type": "help",
+  "slug": "how-to-enable-the-auto-insert-feature",
+  "legacy_slug": null,
+  "title": "How to enable the “Auto-Insert” feature",
+  "version": null,
+  "published_at": "2025-01-07 17:23:00",
+  "cover": "/uploads/2025/01/how-to-enable-auto-insert.png",
+  "content": "<p>Did you know you can <strong>insert emojis directly</strong> <strong>into focused</strong> input fields <strong>without having to copy and paste manually</strong>?</p>\n<p>To enable this functionality, simply turn on the “<em>Also insert directly the emoji</em>” option in the Settings.</p>\n<ul>\n<li>For <strong>Firefox</strong> users: activating this feature requires granting a <strong>new permission</strong>, as it’s necessary for inserting emojis directly into web pages (&#8220;Access your data for all websites&#8221;).</li>\n<li>For Chrome and Edge users: the feature works seamlessly without needing any additional permissions – although, you need to enable the option in Settings as well.</li>\n</ul>\n<figure><img src=\"/uploads/2025/01/auto-insert-in-settings.png\" alt=\"The “Also insert directly the emoji” option in the Settings\" loading=\"lazy\"></figure>\n<figure><img src=\"/uploads/2025/01/new-permission.png\" alt=\"The new permission requested by Firefox\" loading=\"lazy\"></figure>\n<p>Want to take it a step further? Combine the “Auto-Insert” feature with “<em>Keyboard Shortcuts</em>” to insert emojis effortlessly – <strong>no mouse needed!</strong></p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-3-24",
+  "legacy_slug": null,
+  "title": "Emoji 3.24",
+  "version": "3.24",
+  "published_at": "2025-04-28 11:24:00",
+  "cover": "/uploads/2025/05/emoji-3-24-image.png",
+  "content": "<ul>\n<li>Added more keywords for some emojis</li>\n<li>Added the 🥀 wilded rose</li>\n<li>Added the &#8220;Matched result&#8221; in the results tab in the tooltip (so users can understand why it&#8217;s displayed a specific emoji)</li>\n</ul>"
+ }
+]

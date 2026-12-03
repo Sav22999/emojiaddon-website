@@ -1,0 +1,92 @@
+/*
+ * Emoji add-on website — behaviour shared by every page.
+ * The components (sav-*) come from SavComponents; this file only wires them to the site.
+ */
+(() => {
+    'use strict';
+
+    const root = document.documentElement;
+    let data = {};
+    try {
+        data = JSON.parse(document.getElementById('ea-data')?.textContent || '{}');
+    } catch (e) {
+        data = {};
+    }
+    window.EA = {data};
+
+    /* ---------- Theme: light, dark or the system's (kept in this browser only) ---------- */
+
+    const currentMode = () => root.classList.contains('sav-theme-light') ? 'light' : root.classList.contains('sav-theme-dark') ? 'dark' : 'auto';
+
+    const applyMode = (mode) => {
+        if (!['light', 'dark', 'auto'].includes(mode)) return;
+        root.classList.remove('sav-theme-light', 'sav-theme-dark', 'sav-theme-auto');
+        root.classList.add('sav-theme-' + mode);
+        try {
+            if (mode === 'auto') localStorage.removeItem('ea-theme');
+            else localStorage.setItem('ea-theme', mode);
+        } catch (e) {
+            // the choice lasts for this page only
+        }
+    };
+
+    document.querySelectorAll('sav-theme-choice').forEach((choice) => {
+        choice.setAttribute('value', currentMode());
+        choice.addEventListener('change', (event) => applyMode(event.detail?.value ?? choice.value));
+    });
+
+    /* ---------- Language menu (only when the site has more than one language) ---------- */
+
+    document.querySelectorAll('.lang-menu').forEach((menu) => {
+        menu.addEventListener('sav-select', (event) => {
+            const href = event.detail?.item?.dataset?.href;
+            if (href) location.href = href;
+        });
+    });
+
+    /* ---------- Links copied with a button ---------- */
+
+    document.querySelectorAll('sav-copy-button[data-toast]').forEach((button) => {
+        button.addEventListener('sav-copy', () => window.Sav?.toast?.(data.linkCopied || 'Copied', {variant: 'success', duration: 2200}));
+    });
+
+    /* ---------- Emojis that copy themselves when clicked (event pages, the banner of the home page) ---------- */
+
+    document.querySelectorAll('[data-copy-emojis]').forEach((box) => {
+        box.addEventListener('click', (event) => {
+            const button = event.target.closest('.chip-emoji, .emoji-cell');
+            if (!button || !navigator.clipboard) return;
+            const emoji = button.textContent.trim();
+            navigator.clipboard.writeText(emoji).then(() => {
+                window.Sav?.toast?.((data.copied || 'Copied {emoji}').replace('{emoji}', emoji), {variant: 'success', duration: 2200});
+            }).catch(() => window.Sav?.toast?.(data.copyFailed || '', {variant: 'warning', duration: 4000}));
+            button.classList.remove('is-copied');
+            void button.offsetWidth;
+            button.classList.add('is-copied');
+        });
+    });
+
+    /* ---------- Sections that fade in while scrolling ---------- */
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (targets.length && !still && 'IntersectionObserver' in window) {
+        root.classList.add('js-reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
+        targets.forEach((target, index) => {
+            // cards of the same row arrive one after the other
+            const siblings = target.parentElement ? Array.from(target.parentElement.children).filter((el) => el.hasAttribute('data-reveal')) : [];
+            const position = siblings.indexOf(target);
+            if (position > 0) target.style.setProperty('--reveal-delay', Math.min(position, 6) * 60 + 'ms');
+            observer.observe(target);
+        });
+        // never leave content hidden if something goes wrong
+        setTimeout(() => targets.forEach((target) => target.classList.add('is-visible')), 4000);
+    }
+})();

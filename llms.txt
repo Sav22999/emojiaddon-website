@@ -1,0 +1,28 @@
+# Emoji add-on
+
+> Emoji is a free, open-source browser add-on by Saverio Morelli that lets you use emojis in your web browser: search by keyword, colour or gender, then copy or insert an emoji with one click. It collects no data. Available for Firefox, Chrome, Edge, Opera and Thunderbird.
+
+## Key facts
+
+- Free and open source, without ads; first released in 2019
+- More than 1,900 emojis, with skin tones, in 12 sections
+- Search by keyword, by colour (`:red:`, `:blue:`…) and by gender (`:person:`, `:man:`, `:woman:`)
+- Auto-copy, multi-copy and optional auto-insert into the focused text field
+- Emoji styles: Twemoji, Noto Color Emoji, OpenMoji, or the system font
+- Translated by volunteers on Crowdin
+
+## Pages
+
+- [Home](https://www.emojiaddon.com/)
+- [All the emojis](https://www.emojiaddon.com/emojis/): every emoji of the add-on with its names and keywords
+- [Emojis by event](https://www.emojiaddon.com/emojis/events/): sets of emojis for holidays and world days
+- [Install](https://www.emojiaddon.com/install/)
+- [Help](https://www.emojiaddon.com/help/)
+- [Release notes](https://www.emojiaddon.com/release-notes/) (also as JSON: https://www.emojiaddon.com/api/releases/)
+- [News](https://www.emojiaddon.com/news/)
+- [Privacy policy](https://www.emojiaddon.com/privacy/)
+
+## Links
+
+- Source code: https://github.com/Sav22999/emoji
+- Author: https://www.saveriomorelli.com
