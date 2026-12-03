@@ -382,16 +382,6 @@ img.tw {
     --sav-header-bg: var(--ea-header);
 }
 
-/* The menu that opens under a narrow header, and the lists of menus and selects: glass, but thick enough to read.
-   (SavComponents 1.3.6 reads --sav-color-panel by itself; these rules give the same result with 1.3.5.) */
-.site-header sav-header[data-compact]::part(nav) {
-    background: var(--sav-color-panel);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    backdrop-filter: blur(22px) saturate(170%);
-    box-shadow: var(--sav-shadow-lg);
-}
-sav-dropdown, sav-select, sav-theme-choice, sav-date-picker, sav-time-picker, sav-popover { --sav-color-surface: var(--sav-color-panel); }
-
 .brand {
     display: inline-flex;
     align-items: center;

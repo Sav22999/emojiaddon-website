@@ -13,10 +13,10 @@ define('EA_ROOT', dirname(__DIR__));
 define('EA_VERSION', '1.0.0');
 
 // SavComponents: one place to change the version (the integrity hashes come from https://www.savcomponents.com/llms.txt)
-define('SAV_VERSION', '1.3.5');
+define('SAV_VERSION', '1.3.6');
 define('SAV_BASE', 'https://www.savcomponents.com/v/' . SAV_VERSION . '/');
-define('SAV_CSS_SRI', 'sha384-iR0/UZyqxuwuSv3k/iyK9MXJkeyXb4PkRva0SjAgYqEA9BIMVHBRgtbnUSwIVDtF');
-define('SAV_JS_SRI', 'sha384-1++vI8pIP/lVc27wWvZKBPiWGKEfs2DcBX2kAmvxOCLPS8PXQarztIFTnbRI3dTK');
+define('SAV_CSS_SRI', 'sha384-8YgXYVn/7gS2ipG/sepzjJiZ0wtwjfIej2T3DP54CDIZGQrPlALDcn8/UShJ4Ep7');
+define('SAV_JS_SRI', 'sha384-2IZt/Kzl99ZKKdWmaO2LcBvMGse3UAPW0FjqJKgDGoaRB8PGWFEGqX+/z+FAeTUe');
 
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('UTC');
