@@ -15,7 +15,6 @@
     const nav = root.querySelector('[data-emoji-sections]');
     const counter = root.querySelector('[data-emoji-count]');
     const tones = root.querySelector('[data-emoji-tones]');
-    const styleSelect = root.querySelector('[data-emoji-style]');
     const detail = document.getElementById('emoji-detail');
     const detailBody = detail.querySelector('[data-emoji-detail]');
 
@@ -40,17 +39,10 @@
     });
 
     function start(dataset) {
-        // systems without flag emojis get the Twemoji style, which has them
-        if (!engine.flagsSupported()) {
-            setStyle('twemoji');
-            styleSelect.value = 'twemoji';
-            toast(S.flagsNote, {variant: 'neutral', duration: 7000});
-        }
-
         dataset.sections.forEach((section) => {
             const link = el('a', 'emoji-section-link');
             link.href = '#' + section.id;
-            link.append(el('span', 'emoji', section.icon), document.createTextNode(section.title));
+            link.append(engine.img(section.icon, '', false), document.createTextNode(section.title));
             link.addEventListener('click', () => {
                 if (input.value) {
                     input.value = '';
@@ -65,7 +57,7 @@
             const block = el('section', 'emoji-section');
             block.id = section.id;
             const heading = el('h2');
-            heading.append(el('span', 'emoji', section.icon), document.createTextNode(' ' + section.title + ' '), el('small', '', String(section.entries.length)));
+            heading.append(engine.img(section.icon), document.createTextNode(' ' + section.title + ' '), el('small', '', String(section.entries.length)));
             block.append(heading, grid(section.entries.map((entry) => ({entry}))));
             sectionsNode.append(block);
         });
@@ -86,8 +78,9 @@
     /* ---------- Lists ---------- */
 
     function cell(entry, matched) {
-        const button = el('button', 'emoji-cell', engine.render(entry, tone));
+        const button = el('button', 'emoji-cell');
         button.type = 'button';
+        button.append(engine.img(engine.render(entry, tone)));
         button.title = entry.name + (matched && matched !== entry.name ? '\n' + matched : '');
         button.setAttribute('aria-label', entry.name);
         button.dataset.emoji = entry.emoji;
@@ -147,16 +140,12 @@
         tones.querySelectorAll('[data-tone]').forEach((item) => item.setAttribute('aria-checked', item === button ? 'true' : 'false'));
         const repaint = (node) => node.querySelectorAll?.('.emoji-cell[data-tones]').forEach((item) => {
             const entry = engine.find(item.dataset.emoji);
-            if (entry) item.textContent = engine.render(entry, tone);
+            if (entry) item.replaceChildren(engine.img(engine.render(entry, tone)));
         });
         repaint(list);
         (sectionsNode || []).forEach(repaint);
     });
 
-    function setStyle(style) {
-        document.documentElement.classList.toggle('emoji-style-twemoji', style === 'twemoji');
-    }
-    styleSelect.addEventListener('change', () => setStyle(styleSelect.value));
 
     /* ---------- Details of one emoji ---------- */
 
@@ -173,8 +162,9 @@
         detail.setAttribute('label', entry.name);
         detailBody.innerHTML = '';
 
-        const big = el('button', 'emoji-big', currentEmoji);
+        const big = el('button', 'emoji-big');
         big.type = 'button';
+        big.append(engine.img(currentEmoji, '', false));
         big.title = S.copy || '';
         big.addEventListener('click', () => copy(currentEmoji));
         const section = el('p', 'emoji-detail-section', entry.sectionTitle);
@@ -185,13 +175,14 @@
             const row = el('div', 'emoji-detail-tones');
             engine.TONES.forEach((unused, index) => {
                 const variant = engine.render(entry, index);
-                const button = el('button', 'emoji-cell', variant);
+                const button = el('button', 'emoji-cell');
                 button.type = 'button';
+                button.append(engine.img(variant, '', false));
                 button.title = (S.toneNames || [])[index] || '';
                 button.setAttribute('aria-label', button.title);
                 button.addEventListener('click', () => {
                     currentEmoji = variant;
-                    big.textContent = variant;
+                    big.replaceChildren(engine.img(variant, '', false));
                     copy(variant);
                 });
                 row.append(button);

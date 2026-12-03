@@ -50,7 +50,7 @@ require EA_ROOT . '/include/header.php';
 <?php endif; ?>
                     <time datetime="<?= e(substr($release['published_at'], 0, 10)) ?>"><?= e(format_date($release['published_at'])) ?></time>
                 </header>
-                <div class="prose prose--compact"><?= $release['content'] ?></div>
+                <div class="prose prose--compact"><?= twemojify($release['content']) ?></div>
             </article>
 <?php endforeach; ?>
         </div>

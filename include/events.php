@@ -300,8 +300,8 @@ function event_badge(array $event): string
 function event_card(array $event): string
 {
     return '<a class="event-card glass" href="/emojis/events/' . e($event['slug']) . '/" data-reveal>'
-        . '<span class="orb" aria-hidden="true">' . e($event['icon']) . '</span>'
+        . '<span class="orb" aria-hidden="true">' . emoji_img($event['icon']) . '</span>'
         . '<span class="event-card-body"><span class="meta">' . event_badge($event) . '<time>' . e(event_day_label($event)) . '</time></span>'
         . '<b>' . e($event['title']) . '</b>'
-        . '<span class="event-card-emojis emoji" aria-hidden="true">' . e(implode(' ', array_slice($event['emoji_list'], 0, 8))) . '</span></span></a>';
+        . '<span class="event-card-emojis" aria-hidden="true">' . implode('', array_map(static fn($emoji) => emoji_img($emoji), array_slice($event['emoji_list'], 0, 8))) . '</span></span></a>';
 }

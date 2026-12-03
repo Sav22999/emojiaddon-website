@@ -132,7 +132,7 @@
 }
 .editor-area:focus, .editor-source:focus { border-color: var(--sav-color-focus); box-shadow: var(--sav-field-focus-shadow); }
 .editor-area:empty::before { content: "Write here…"; color: var(--sav-color-text-muted); }
-.editor-area img { max-height: 18rem; width: auto; }
+.editor-area img:not(.tw) { max-height: 18rem; width: auto; }
 .editor-source { width: 100%; font-family: var(--sav-font-mono); font-size: .88rem; line-height: 1.5; resize: vertical; }
 .editor-source[hidden], .editor-area[hidden] { display: none; }
 

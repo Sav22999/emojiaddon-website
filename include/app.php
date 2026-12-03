@@ -65,4 +65,5 @@ require EA_ROOT . '/include/settings.php';
 require EA_ROOT . '/include/sanitizer.php';
 require EA_ROOT . '/include/posts.php';
 require EA_ROOT . '/include/i18n.php';
+require EA_ROOT . '/include/twemoji.php';
 require EA_ROOT . '/include/maintenance.php';

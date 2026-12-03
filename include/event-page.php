@@ -23,7 +23,7 @@ require EA_ROOT . '/include/header.php';
     </sav-breadcrumb>
 
     <header class="event-head">
-        <span class="orb" aria-hidden="true"><?= e($event['icon']) ?></span>
+        <span class="orb" aria-hidden="true"><?= emoji_img($event['icon'], '', false) ?></span>
         <div>
             <p class="meta"><?= event_badge($event) ?><time><?= e(event_day_label($event)) ?></time></p>
             <h1><?= e($event['title']) ?></h1>
@@ -36,7 +36,7 @@ require EA_ROOT . '/include/header.php';
     <div class="event-emojis glass" data-copy-emojis>
         <div class="emoji-grid emoji-grid--big">
 <?php foreach ($event['emoji_list'] as $emoji): $name = $index[$emoji][0] ?? ''; ?>
-            <button type="button" class="emoji-cell" title="<?= e($name) ?>" aria-label="<?= e($name) ?>"><?= e($emoji) ?></button>
+            <button type="button" class="emoji-cell" title="<?= e($name) ?>" aria-label="<?= e($name) ?>" data-emoji="<?= e($emoji) ?>"><?= emoji_img($emoji) ?></button>
 <?php endforeach; ?>
         </div>
         <p class="event-actions">

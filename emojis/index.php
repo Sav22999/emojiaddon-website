@@ -27,7 +27,6 @@ $page = [
             'noResultsTitle' => t('emojis.no_results_title'),
             'noResultsText' => t('emojis.no_results_text'),
             'error' => t('emojis.error'),
-            'flagsNote' => t('emojis.flags_note'),
             'names' => t('emojis.detail_names'),
             'filters' => t('emojis.detail_filters'),
             'codepoints' => t('emojis.detail_codepoints'),
@@ -66,13 +65,9 @@ require EA_ROOT . '/include/header.php';
         </sav-input>
         <div class="tone-picker" role="radiogroup" aria-label="<?= te('emojis.tone_label') ?>" data-emoji-tones>
 <?php foreach (['✋', '✋🏻', '✋🏼', '✋🏽', '✋🏾', '✋🏿'] as $index => $hand): $toneName = t_list('emojis.tones')[$index] ?? ''; ?>
-            <button type="button" role="radio" aria-checked="<?= $index === 0 ? 'true' : 'false' ?>" data-tone="<?= $index ?>" title="<?= e($toneName) ?>" aria-label="<?= e($toneName) ?>"><?= $hand ?></button>
+            <button type="button" role="radio" aria-checked="<?= $index === 0 ? 'true' : 'false' ?>" data-tone="<?= $index ?>" title="<?= e($toneName) ?>" aria-label="<?= e($toneName) ?>"><?= emoji_img($hand, '', false) ?></button>
 <?php endforeach; ?>
         </div>
-        <sav-select size="lg" value="system" aria-label="<?= te('emojis.style_label') ?>" data-emoji-style>
-            <option value="system"><?= te('emojis.style_system') ?></option>
-            <option value="twemoji"><?= te('emojis.style_twemoji') ?></option>
-        </sav-select>
     </div>
 
     <nav class="emoji-sections" aria-label="<?= te('emojis.sections_label') ?>" data-emoji-sections></nav>
@@ -87,7 +82,7 @@ require EA_ROOT . '/include/header.php';
 <?php if ($open): ?>
 <section class="wrap section--tight">
     <div class="band band--pink glass" data-reveal>
-        <span class="orb" aria-hidden="true">💡</span>
+        <span class="orb" aria-hidden="true"><?= emoji_img('💡') ?></span>
         <div>
             <h2><?= te('emojis.cta_title') ?></h2>
             <p><?= te('emojis.cta_text') ?></p>

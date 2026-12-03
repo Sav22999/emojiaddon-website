@@ -12,6 +12,7 @@ The interface is made with [SavComponents](https://www.savcomponents.com) (Glass
 | `index.php`, `install/`, `help/`, `news/`, `release-notes/`, `donate/`, `newsletter/`, `privacy/` | The pages: one folder each |
 | `emojis/` | "All the emojis" (the add-on's emojis, with its search) and `emojis/events/` ("Emojis by event") |
 | `emojis/data/<lang>.json` | The emojis, built from the add-on (see below) |
+| `emojis/svg/` | Twemoji pictures of every emoji, used everywhere on the site (`php setup/build-twemoji.php <twemoji folder>`) |
 | `admin/` | The admin portal: release notes, news, help articles, media, events, suggestions, emoji data, settings |
 | `api/` | `releases/` (release notes as JSON), `suggest/` and `challenge/` (the suggestion form) |
 | `include/` | Shared code: database, settings, posts, events, suggestions, mail, header and footer |
@@ -40,7 +41,7 @@ Requirements: PHP 8.1 or newer with PDO (MySQL), mbstring, intl, dom and fileinf
 2. On the server copy `include/credentials-sample.php` to `include/credentials.php` and fill it in: the MySQL
    database (the same one of the old site is fine: the tables of this site start with `ea_`), a long random
    `$setup_key`, and the SMTP account for the notifications.
-3. Open `https://www.emojiaddon.com/admin/setup/`: it creates the tables, imports the 64 posts of the old site
+3. Open `https://www.emojiaddon.com/admin/setup/`: it creates the tables, imports the 64 posts of the old site plus the one about the new site
    and the starter set of events, and creates your account. It asks for the `$setup_key` and stops working once
    an administrator exists.
 4. In the portal go through **Settings** (numbers of the stores, links, the address for suggestion emails).

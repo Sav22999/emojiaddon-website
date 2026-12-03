@@ -74,7 +74,7 @@ admin_title('Dashboard', 'Hello ' . e($admin['username']) . '. The add-on is at 
 <?php if ($onNow): ?>
         <sav-list appearance="plain">
 <?php foreach ($onNow as $event): ?>
-            <sav-list-item href="/admin/events/edit/?id=<?= (int)$event['id'] ?>" description="<?= e(gmdate('j M', $event['occurrence']['start'])) ?> – <?= e(gmdate('j M', $event['occurrence']['end'])) ?>"><span slot="prefix" class="emoji"><?= e($event['icon']) ?></span><?= e($event['title']) ?></sav-list-item>
+            <sav-list-item href="/admin/events/edit/?id=<?= (int)$event['id'] ?>" description="<?= e(gmdate('j M', $event['occurrence']['start'])) ?> – <?= e(gmdate('j M', $event['occurrence']['end'])) ?>"><span slot="prefix"><?= emoji_img($event['icon']) ?></span><?= e($event['title']) ?></sav-list-item>
 <?php endforeach; ?>
         </sav-list>
 <?php else: ?>

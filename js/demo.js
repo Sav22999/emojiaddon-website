@@ -1,6 +1,9 @@
 /*
- * Home page: the popup of the add-on, alive. Same emojis, same search; a click copies the emoji.
- * It types a few searches by itself until somebody touches it.
+ * Home page: the popup of the add-on, alive. It types searches by itself — keywords, colours (:red:), genders
+ * (:woman:) picked at random from the real emojis — and shows what the add-on would find: same data, same search.
+ *
+ * With data-demo="readonly" (the default on the site) it is an animation only: nothing can be typed, clicked or
+ * copied. Without it the popup can also be used: typing stops the animation and a click copies the emoji.
  */
 (() => {
     'use strict';
@@ -10,13 +13,16 @@
     if (!popup || !engine) return;
 
     const strings = window.EA.data || {};
+    const readonly = popup.dataset.demo === 'readonly';
     const input = popup.querySelector('sav-input');
     const tabs = popup.querySelector('.popup-tabs');
     const grid = popup.querySelector('.popup-grid');
     const status = popup.querySelector('.popup-status strong');
     const MAX = 160;
-    // data-demo="readonly" turns the popup into an animation only: nothing is copied on click
-    const readonly = popup.dataset.demo === 'readonly';
+    const COLOURS = ['red', 'blue', 'green', 'yellow', 'brown', 'pink', 'black', 'white', 'purple', 'orange', 'gray'];
+    const GENDERS = ['person', 'man', 'woman'];
+    // words that are in many names and say little
+    const DULL = new Set(['with', 'and', 'the', 'for', 'over', 'from', 'into', 'that', 'this', 'type', 'tone', 'skin', 'sign', 'symbol', 'button']);
 
     let recent = (strings.demoRecent || []).slice();
     let selected = 'recent';
@@ -24,6 +30,7 @@
     let idle = true;
 
     const stillMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
     engine.load(strings.emojiData).then(build).catch(() => {
         grid.innerHTML = '';
@@ -32,19 +39,21 @@
 
     function build(data) {
         const make = (id, icon, title) => {
-            const tab = document.createElement('button');
-            tab.type = 'button';
+            const tab = document.createElement(readonly ? 'span' : 'button');
+            if (!readonly) tab.type = 'button';
             tab.className = 'popup-tab';
-            tab.setAttribute('role', 'tab');
             tab.dataset.tab = id;
-            tab.textContent = icon;
-            tab.title = title;
-            tab.setAttribute('aria-label', title);
-            tab.addEventListener('click', () => {
-                stopTyping();
-                setValue('');
-                select(id);
-            });
+            tab.append(engine.img(icon, '', false));
+            if (!readonly) {
+                tab.setAttribute('role', 'tab');
+                tab.title = title;
+                tab.setAttribute('aria-label', title);
+                tab.addEventListener('click', () => {
+                    stopTyping();
+                    setValue('');
+                    select(id);
+                });
+            }
             return tab;
         };
         tabs.innerHTML = '';
@@ -54,36 +63,83 @@
         data.sections.forEach((section) => tabs.append(make(section.id, section.icon, section.title)));
         select('recent');
 
-        input.addEventListener('input', () => {
-            if (document.activeElement === input || input.matches(':focus-within')) stopTyping();
-            runSearch(input.value);
-        });
-        input.addEventListener('focusin', () => {
-            if (typing !== null || idle) {
-                stopTyping();
-                setValue('');
-                runSearch('');
-            }
-        });
-        popup.querySelector('[data-demo-clear]')?.addEventListener('click', () => {
-            stopTyping();
-            recent = [];
-            setValue('');
-            select('recent');
-        });
-        popup.querySelector('[data-demo-settings]')?.addEventListener('click', () => {
-            window.Sav?.toast?.(strings.demoSettings, {variant: 'neutral', icon: 'settings', duration: 5000});
-        });
-        document.querySelectorAll('[data-demo-query]').forEach((button) => {
-            button.addEventListener('click', () => {
-                stopTyping();
-                setValue(button.dataset.demoQuery);
-                runSearch(button.dataset.demoQuery);
-                popup.scrollIntoView({behavior: stillMotion ? 'auto' : 'smooth', block: 'center'});
+        if (!readonly) {
+            input.addEventListener('input', () => {
+                if (input.matches(':focus-within')) stopTyping();
+                runSearch(input.value);
             });
-        });
+            input.addEventListener('focusin', () => {
+                if (typing !== null || idle) {
+                    stopTyping();
+                    setValue('');
+                    runSearch('');
+                }
+            });
+            popup.querySelector('[data-demo-clear]')?.addEventListener('click', () => {
+                stopTyping();
+                recent = [];
+                setValue('');
+                select('recent');
+            });
+            popup.querySelector('[data-demo-settings]')?.addEventListener('click', () => {
+                window.Sav?.toast?.(strings.demoSettings, {variant: 'neutral', icon: 'settings', duration: 5000});
+            });
+            document.querySelectorAll('[data-demo-query]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    stopTyping();
+                    setValue(button.dataset.demoQuery);
+                    runSearch(button.dataset.demoQuery);
+                    popup.scrollIntoView({behavior: stillMotion ? 'auto' : 'smooth', block: 'center'});
+                });
+            });
+        }
 
-        if (!stillMotion && (strings.demoWords || []).length) startTyping();
+        const queries = buildQueries();
+        if (stillMotion) {
+            // no animation: one search, still
+            const query = pick(queries.colours.length ? queries.colours : queries.words);
+            setValue(query);
+            runSearch(query);
+        } else {
+            startTyping(queries);
+        }
+    }
+
+    /**
+     * What the demo can type: words taken from the names of emojis picked at random (plus a few chosen ones),
+     * and the colour and gender filters that the data of this language really has.
+     */
+    function buildQueries() {
+        const names = new Set();
+        engine.entries.forEach((entry) => entry.lower.forEach((name) => names.add(name)));
+        const filters = (list) => list.map((word) => ':' + word + ':').filter((filter) => names.has(filter));
+
+        const words = new Set((strings.demoWords || []).filter((word) => !word.startsWith(':')));
+        const drawable = engine.entries.filter((entry) => entry.drawable);
+        for (let tries = 0; tries < 600 && words.size < 70 && drawable.length; tries++) {
+            const candidates = pick(drawable).names
+                .filter((name) => !name.startsWith(':'))
+                .flatMap((name) => name.split(/\s+/))
+                .filter((word) => /^\p{L}{4,11}$/u.test(word) && !DULL.has(word.toLowerCase()));
+            if (candidates.length) {
+                const word = pick(candidates);
+                words.add(word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
+            }
+        }
+        return {words: Array.from(words), colours: filters(COLOURS), genders: filters(GENDERS)};
+    }
+
+    /** The next search: mostly a keyword, often a colour, sometimes a gender; never the same twice in a row. */
+    function nextQuery(queries, previous) {
+        for (let tries = 0; tries < 8; tries++) {
+            const dice = Math.random();
+            const pool = dice < 0.5 || (!queries.colours.length && !queries.genders.length) ? queries.words
+                : dice < 0.82 && queries.colours.length ? queries.colours
+                    : queries.genders.length ? queries.genders : queries.words;
+            const query = pick(pool);
+            if (query && query !== previous) return query;
+        }
+        return pick(queries.words) || '';
     }
 
     function setValue(value) {
@@ -97,6 +153,7 @@
             tab.setAttribute('aria-selected', on ? 'true' : 'false');
             if (tab.dataset.tab === 'results') tab.hidden = id !== 'results';
         });
+        if (readonly) status.textContent = strings.demoHint || '';
         if (id === 'recent') {
             const list = recent.map((emoji) => engine.find(emoji)).filter(Boolean).map((entry) => ({entry}));
             draw(list, '🕒');
@@ -117,11 +174,18 @@
             tab.setAttribute('aria-selected', tab.dataset.tab === 'results' ? 'true' : 'false');
             if (tab.dataset.tab === 'results') tab.hidden = false;
         });
-        return draw(found, '🤷');
+        const count = draw(found, '🤷');
+        if (readonly) status.textContent = ((count === 1 ? strings.demoCountOne : strings.demoCount) || '').replace('{count}', count);
+        return count;
     }
+
+    let drawn = null;   // what the grid shows now, so typing one more letter that finds the same emojis does not redraw them
 
     function draw(list, emptyIcon) {
         const visible = list.filter((item) => item.entry.drawable).slice(0, MAX);
+        const key = selected + ':' + visible.map((item) => item.entry.template).join(' ');
+        if (key === drawn) return visible.length;
+        drawn = key;
         grid.innerHTML = '';
         grid.scrollTop = 0;
         if (!visible.length) {
@@ -130,15 +194,19 @@
         }
         const fragment = document.createDocumentFragment();
         visible.forEach(({entry, matched}, position) => {
-            const button = document.createElement(readonly ? 'span' : 'button');
-            if (!readonly) button.type = 'button';
-            button.className = 'popup-emoji';
-            if (position < 24) button.style.setProperty('--i', position);
-            button.textContent = engine.render(entry);
-            button.title = entry.name + (matched && matched !== entry.name ? '\n' + matched : '');
-            button.setAttribute('aria-label', entry.name);
-            button.dataset.name = entry.name;
-            fragment.append(button);
+            const cell = document.createElement(readonly ? 'span' : 'button');
+            cell.className = 'popup-emoji';
+            const emoji = engine.render(entry);
+            cell.append(engine.img(emoji, '', false));
+            cell.dataset.emoji = emoji;
+            if (position < 24) cell.style.setProperty('--i', position);
+            if (!readonly) {
+                cell.type = 'button';
+                cell.title = entry.name + (matched && matched !== entry.name ? '\n' + matched : '');
+                cell.setAttribute('aria-label', entry.name);
+                cell.dataset.name = entry.name;
+            }
+            fragment.append(cell);
         });
         grid.append(fragment);
         return visible.length;
@@ -148,40 +216,41 @@
         const box = document.createElement('p');
         box.className = 'popup-empty';
         const emoji = document.createElement('span');
-        emoji.className = 'emoji';
-        emoji.textContent = icon;
+        emoji.className = 'popup-empty-icon';
+        emoji.append(engine.img(icon, '', false));
         box.append(emoji, document.createTextNode(text || ''));
         return box;
     }
 
-    grid.addEventListener('click', (event) => {
-        const button = event.target.closest('.popup-emoji');
-        if (!button || readonly) return;
-        const emoji = button.textContent;
-        engine.copy(emoji).then(() => {
-            window.Sav?.toast?.((strings.copied || 'Copied {emoji}').replace('{emoji}', emoji), {variant: 'success', duration: 2200});
-        }).catch(() => {
-            window.Sav?.toast?.(strings.copyFailed || '', {variant: 'warning', duration: 4000});
+    if (!readonly) {
+        grid.addEventListener('click', (event) => {
+            const button = event.target.closest('.popup-emoji');
+            if (!button) return;
+            const emoji = button.dataset.emoji;
+            engine.copy(emoji).then(() => {
+                window.Sav?.toast?.((strings.copied || 'Copied {emoji}').replace('{emoji}', emoji), {variant: 'success', duration: 2200});
+            }).catch(() => {
+                window.Sav?.toast?.(strings.copyFailed || '', {variant: 'warning', duration: 4000});
+            });
+            button.classList.remove('is-copied');
+            void button.offsetWidth;
+            button.classList.add('is-copied');
+            recent = [emoji, ...recent.filter((item) => item !== emoji)].slice(0, 24);
         });
-        button.classList.remove('is-copied');
-        void button.offsetWidth;
-        button.classList.add('is-copied');
-        recent = [emoji, ...recent.filter((item) => item !== emoji)].slice(0, 24);
-    });
 
-    const showName = (event) => {
-        const button = event.target.closest?.('.popup-emoji');
-        status.textContent = button ? button.dataset.name : (strings.demoHint || '');
-    };
-    grid.addEventListener('pointerover', showName);
-    grid.addEventListener('focusin', showName);
-    grid.addEventListener('pointerleave', () => { status.textContent = strings.demoHint || ''; });
+        const showName = (event) => {
+            const button = event.target.closest?.('.popup-emoji');
+            status.textContent = button ? button.dataset.name : (strings.demoHint || '');
+        };
+        grid.addEventListener('pointerover', showName);
+        grid.addEventListener('focusin', showName);
+        grid.addEventListener('pointerleave', () => { status.textContent = strings.demoHint || ''; });
+    }
 
     /* ---------- The typewriter ---------- */
 
-    function startTyping() {
-        const words = (strings.demoWords || []).map((word) => [Math.random(), word]).sort((a, b) => a[0] - b[0]).map((pair) => pair[1]);
-        let word = 0;
+    function startTyping(queries) {
+        let current = nextQuery(queries, '');
         let char = 0;
         let deleting = false;
         let visible = true;
@@ -196,29 +265,28 @@
                 typing = setTimeout(tick, 600);
                 return;
             }
-            const current = words[word];
-            let delay = 110;
+            let delay = 95 + Math.random() * 70;
             if (!deleting && char < current.length) {
                 char++;
                 setValue(current.slice(0, char));
                 const count = runSearch(current.slice(0, char));
                 if (char === current.length) {
                     deleting = true;
-                    delay = count ? 1700 : 300;
+                    delay = count ? 1900 : 350;
                 }
             } else if (deleting && char > 0) {
                 char--;
                 setValue(current.slice(0, char));
                 if (char < 2) runSearch('');
-                delay = 55;
+                delay = 50;
             } else {
                 deleting = false;
-                word = (word + 1) % words.length;
-                delay = 450;
+                current = nextQuery(queries, current);
+                delay = 500;
             }
             typing = setTimeout(tick, delay);
         };
-        typing = setTimeout(tick, 1400);
+        typing = setTimeout(tick, 1200);
     }
 
     function stopTyping() {

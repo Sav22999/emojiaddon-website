@@ -41,7 +41,7 @@ admin_title('Suggestions', 'Sent by visitors from the “All emojis” page. The
 <div class="suggestion-list">
 <?php foreach ($list as $item): [$inAddon] = emoji_filter_known(emoji_split($item['emoji'])); ?>
     <article class="suggestion glass">
-        <span class="orb" aria-hidden="true"><?= $item['emoji'] !== '' ? e(mb_substr($item['emoji'], 0, 12)) : '❔' ?></span>
+        <span class="orb" aria-hidden="true"><?= twemojify(e($item['emoji'] !== '' ? mb_substr($item['emoji'], 0, 12) : '❔')) ?></span>
         <div class="suggestion-body">
             <p class="meta">
                 <sav-badge variant="<?= $variants[$item['status']] ?>" appearance="soft"><?= e(EA_SUGGESTION_STATUSES[$item['status']]) ?></sav-badge>

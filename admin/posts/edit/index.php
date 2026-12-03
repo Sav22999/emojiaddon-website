@@ -123,9 +123,11 @@ admin_errors($errors);
             <h2>Details</h2>
             <sav-input label="Address" name="slug" value="<?= e((string)$form['slug']) ?>" help="<?= e($types[$type][2]) ?>…/ Leave empty to make it from the title." placeholder="emoji-3-27" data-slug></sav-input>
             <sav-textarea label="Summary" name="summary" rows="3" maxlength="500" value="<?= e((string)($form['summary'] ?? '')) ?>" help="For lists and search engines. Empty: the beginning of the content."></sav-textarea>
-            <sav-input label="Cover image" name="cover" value="<?= e((string)($form['cover'] ?? '')) ?>" placeholder="/uploads/2026/12/picture.png" help="A square picture works best. Release notes draw their own tile." data-cover>
-                <sav-button slot="suffix" size="sm" appearance="ghost" variant="neutral" icon="image" label="Choose from the media" data-pick-cover></sav-button>
-            </sav-input>
+<?php if ($type !== 'release'): ?>
+            <sav-input label="Banner emoji" name="cover" value="<?= e(post_emoji(['type' => $type, 'cover' => $form['cover'] ?? '']) === ($form['cover'] ?? '') ? (string)$form['cover'] : '') ?>" maxlength="16" placeholder="<?= e(post_emoji(['type' => $type])) ?>" help="The banner of the post is drawn by the site. Choose its emoji, or leave it empty for the usual one." class="emoji-field"></sav-input>
+<?php else: ?>
+            <p class="footnote">The banner of a release note is drawn by the site with its version number.</p>
+<?php endif; ?>
         </section>
 
 <?php if ($post): ?>

@@ -224,14 +224,30 @@ function version_tile(?string $version): string
     return '<span class="vtile' . (mb_strlen($version) > 6 ? ' vtile--long' : '') . '" aria-hidden="true"><small>Emoji</small><b>' . e($version) . '</b></span>';
 }
 
+/** The emoji of a post's banner: the one chosen in the admin portal, otherwise one for its kind. */
+function post_emoji(array $post): string
+{
+    $chosen = trim((string)($post['cover'] ?? ''));
+    if ($chosen !== '' && !preg_match('/[\p{L}\p{N}\/.:]/u', $chosen)) {
+        return $chosen;
+    }
+    return ['release' => '🚀', 'news' => '📣', 'help' => '💡'][$post['type']] ?? '✨';
+}
+
+/** The small square banner of a post, drawn by the site: the version for a release, an emoji on its colour otherwise. */
+function post_tile(array $post): string
+{
+    if ($post['type'] === 'release') {
+        return version_tile($post['version']);
+    }
+    return '<span class="ptile ptile--' . e($post['type']) . '" aria-hidden="true">' . emoji_img(post_emoji($post)) . '</span>';
+}
+
 /** A card that links to a post (lists of news, guides, search results). */
 function post_card(array $post): string
 {
     $type = $post['type'];
-    $thumb = $type === 'release' || empty($post['cover'])
-        ? ($type === 'release' ? version_tile($post['version']) : '<span class="orb" aria-hidden="true">' . ($type === 'help' ? '💡' : '📰') . '</span>')
-        : '<img class="thumb" src="' . e($post['cover']) . '" alt="" loading="lazy" width="100" height="100">';
-    return '<a class="post-card glass" href="' . e(post_url($post)) . '" data-reveal>' . $thumb . '<span class="post-card-body">'
+    return '<a class="post-card glass" href="' . e(post_url($post)) . '" data-reveal>' . post_tile($post) . '<span class="post-card-body">'
         . '<span class="meta"><span class="tag tag--' . e($type) . '">' . te('post.type_' . $type) . '</span><time datetime="' . e(substr($post['published_at'], 0, 10)) . '">' . e(format_date($post['published_at'], 'medium')) . '</time></span>'
-        . '<h3>' . e($post['title']) . '</h3><p>' . e(post_summary($post, 150)) . '</p></span></a>';
+        . '<h3>' . twemojify(e($post['title'])) . '</h3><p>' . e(post_summary($post, 150)) . '</p></span></a>';
 }

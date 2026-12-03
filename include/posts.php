@@ -185,7 +185,11 @@ function post_save(array $input, ?int $id = null): array
     $status = ($input['status'] ?? '') === 'published' ? 'published' : 'draft';
     $published = strtotime(str_replace('T', ' ', (string)($input['published_at'] ?? '')) . ' UTC');
     $publishedAt = $published ? gmdate('Y-m-d H:i:s', $published) : now_utc();
-    $cover = sanitize_url((string)($input['cover'] ?? ''), ['https']);
+    // the banner of a post is drawn by the site: what can be chosen is its emoji (kept in the column "cover")
+    $cover = trim(mb_substr((string)($input['cover'] ?? ''), 0, 16));
+    if (preg_match('/[\p{L}\p{N}\/.:<>"\']/u', $cover)) {
+        $cover = '';
+    }
     $summary = trim(mb_substr(str_replace(["\r", "\n"], ' ', (string)($input['summary'] ?? '')), 0, 500));
 
     if ($errors) {

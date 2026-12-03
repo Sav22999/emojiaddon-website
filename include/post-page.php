@@ -11,7 +11,6 @@ $menu = ['release' => 'releases', 'news' => 'news', 'help' => 'help'][$type];
 $back = post_types()[$type][2];
 [$newer, $older] = post_neighbours($post);
 $url = site_url(post_url($post));
-$showCover = $type !== 'release' && !empty($post['cover']);
 
 $page = [
     'title' => $post['title'],
@@ -19,7 +18,6 @@ $page = [
     'canonical' => post_url($post),
     'menu' => $menu,
     'og_type' => 'article',
-    'og_image' => $post['cover'] ?: '/images/opengraph.png',
     'english_only' => true,
     'json_ld' => [
         '@context' => 'https://schema.org',
@@ -40,25 +38,29 @@ require EA_ROOT . '/include/header.php';
         <sav-breadcrumb-item><?= e($post['title']) ?></sav-breadcrumb-item>
     </sav-breadcrumb>
 
-    <article class="article glass" style="margin-top:1.25rem">
-        <header class="article-head">
+    <article class="article article--banner glass" style="margin-top:1.25rem">
+        <header class="post-banner post-banner--<?= e($type) ?>">
+            <div class="post-banner-text">
+                <p class="post-banner-type"><?= te('post.type_' . $type) ?></p>
+                <h1><?= twemojify(e($post['title'])) ?></h1>
+                <p class="post-banner-meta"><time datetime="<?= e(substr($post['published_at'], 0, 10)) ?>"><?= te('post.published', ['date' => format_date($post['published_at'])]) ?></time></p>
+            </div>
+            <div class="post-banner-art" aria-hidden="true">
 <?php if ($type === 'release'): ?>
-            <?= version_tile($post['version']) ?>
+                <span class="post-banner-version<?= mb_strlen((string)$post['version']) > 6 ? ' is-long' : '' ?>"><small>v</small><?= e((string)$post['version']) ?></span>
+<?php else: ?>
+                <span class="orb"><?= emoji_img(post_emoji($post), '', false) ?></span>
 <?php endif; ?>
-            <h1><?= e($post['title']) ?></h1>
-            <p class="meta">
-                <span class="tag tag--<?= e($type) ?>"><?= te('post.type_' . $type) ?></span>
-                <time datetime="<?= e(substr($post['published_at'], 0, 10)) ?>"><?= te('post.published', ['date' => format_date($post['published_at'])]) ?></time>
-            </p>
+                <span class="orb orb--a"><?= emoji_img('✨') ?></span><span class="orb orb--b"><?= emoji_img('😛') ?></span>
+            </div>
         </header>
-<?php if ($showCover): ?>
-        <img class="article-cover" src="<?= e($post['cover']) ?>" alt="" width="240" height="240">
-<?php endif; ?>
-        <div class="prose"><?= $post['content'] ?></div>
+        <div class="article-body">
+        <div class="prose"><?= twemojify($post['content']) ?></div>
         <footer class="article-foot">
             <sav-button appearance="ghost" variant="neutral" href="<?= e($back) ?>" icon="arrow-left"><?= te('post.back_' . $type) ?></sav-button>
             <sav-copy-button value="<?= e($url) ?>" data-toast><?= te('common.copy_link') ?></sav-copy-button>
         </footer>
+        </div>
     </article>
 
 <?php if ($newer || $older): ?>
@@ -72,7 +74,7 @@ require EA_ROOT . '/include/header.php';
 <?php endif; ?>
 
     <div class="band band--yellow glass" style="margin-top:1rem">
-        <span class="orb" aria-hidden="true">😛</span>
+        <span class="orb" aria-hidden="true"><?= emoji_img('😛') ?></span>
         <div>
             <h2><?= te('post.install_cta') ?></h2>
             <p><?= te('footer.tagline') ?></p>

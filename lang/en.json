@@ -150,16 +150,16 @@
     "browse": "Browse all emojis"
   },
   "demo": {
-    "label": "Live demo of the Emoji add-on",
+    "label": "Animated demo: the Emoji add-on searching emojis by keyword, colour and gender",
     "placeholder": "Search by keyword, colour or gender",
-    "hint": "A live demo: type a search, click an emoji to copy it.",
+    "hint": "Demo: this is how the add-on searches",
     "copied": "Copied {emoji} to the clipboard",
     "copy_failed": "Your browser did not allow copying — but the add-on can.",
     "no_results": "Nothing here in the demo. The add-on knows more than {count} emojis.",
     "clear": "Clear the most used emojis",
     "settings": "Settings",
     "settings_toast": "In the add-on this opens the settings: theme, emoji style, size and more.",
-    "try": "Try",
+    "try": "Try the search yourself",
     "words": [
       "Happy",
       "Face",
@@ -207,7 +207,10 @@
       "pizza"
     ],
     "sections": "Sections",
-    "error": "The demo could not load the emojis. Reload the page to try again."
+    "error": "The demo could not load the emojis. Reload the page to try again.",
+    "caption": "An animation with the real emojis and the real search of the add-on.",
+    "count": "{count} results",
+    "count_one": "1 result"
   },
   "install": {
     "title": "Install Emoji",
@@ -347,7 +350,7 @@
       {
         "icon": "megaphone",
         "title": "Spread the word",
-        "text": "Tell a friend, or tag @emojiaddon on Instagram.",
+        "text": "Tell a friend, or tag @sav.morelli on Instagram.",
         "link": "instagram"
       }
     ],
@@ -395,7 +398,7 @@
     "love": "love",
     "by": "by",
     "no_cookies": "This website does not track you and does not use cookies to profile you.",
-    "icon_credit": "The icon is an emoji from Twemoji, licensed under CC-BY 4.0.",
+    "icon_credit": "Emojis are drawn with Twemoji, licensed under CC-BY 4.0.",
     "version": "Version {version}"
   },
   "emojis": {
@@ -419,10 +422,6 @@
       "Medium-dark",
       "Dark"
     ],
-    "style_label": "Emoji style",
-    "style_system": "Your system",
-    "style_twemoji": "Twemoji",
-    "flags_note": "Your system has no flag emojis, so the Twemoji style was switched on to show them.",
     "loading": "Loading the emojis…",
     "error": "The emojis could not be loaded. Reload the page to try again.",
     "noscript": "This page needs JavaScript to search the emojis.",

@@ -30,6 +30,8 @@ $page = [
         'demoNoResults' => t('demo.no_results', ['count' => rtrim($facts['emojis'], '+')]),
         'demoSettings' => t('demo.settings_toast'),
         'demoError' => t('demo.error'),
+        'demoCount' => t('demo.count'),
+        'demoCountOne' => t('demo.count_one'),
     ],
     'json_ld' => [
         '@context' => 'https://schema.org',
@@ -65,21 +67,21 @@ require EA_ROOT . '/include/header.php';
     <div class="hero-stage">
         <div class="popup-wrap">
         <div class="hero-float" aria-hidden="true">
-            <span class="orb">😍</span><span class="orb">🎉</span><span class="orb">🦊</span><span class="orb">👍</span><span class="orb">🌈</span>
+            <span class="orb"><?= emoji_img('😍') ?></span><span class="orb"><?= emoji_img('🎉') ?></span><span class="orb"><?= emoji_img('🦊') ?></span><span class="orb"><?= emoji_img('👍') ?></span><span class="orb"><?= emoji_img('🌈') ?></span>
         </div>
-        <div class="popup-frame glass">
-        <div class="popup" data-demo role="group" aria-label="<?= te('demo.label') ?>">
+        <div class="popup-frame glass" role="img" aria-label="<?= te('demo.label') ?>">
+        <div class="popup" data-demo="readonly" inert>
             <div class="popup-bar">
-                <sav-input type="search" placeholder="<?= te('demo.placeholder') ?>" aria-label="<?= te('demo.placeholder') ?>" autocomplete="off" spellcheck="false">
+                <sav-input type="search" placeholder="<?= te('demo.placeholder') ?>" readonly tabindex="-1">
                     <sav-icon slot="prefix" name="search"></sav-icon>
                 </sav-input>
-                <sav-button square appearance="soft" variant="neutral" icon="trash" label="<?= te('demo.clear') ?>" data-demo-clear></sav-button>
-                <sav-button square appearance="soft" variant="neutral" icon="settings" label="<?= te('demo.settings') ?>" data-demo-settings></sav-button>
+                <sav-button square appearance="soft" variant="neutral" icon="trash" tabindex="-1"></sav-button>
+                <sav-button square appearance="soft" variant="neutral" icon="settings" tabindex="-1"></sav-button>
             </div>
-            <div class="popup-tabs" role="tablist" aria-label="<?= te('demo.sections') ?>">
-                <button type="button" class="popup-tab" aria-selected="true" tabindex="-1">🕒</button>
+            <div class="popup-tabs">
+                <span class="popup-tab" aria-selected="true">🕒</span>
             </div>
-            <div class="popup-grid" aria-live="off">
+            <div class="popup-grid">
 <?php foreach (['🥰', '😍', '😜', '😆'] as $emoji): ?>
                 <span class="popup-emoji"><?= $emoji ?></span>
 <?php endforeach; ?>
@@ -89,10 +91,8 @@ require EA_ROOT . '/include/header.php';
         </div>
         </div>
         <p class="demo-try">
-            <span><?= te('demo.try') ?></span>
-<?php foreach (t_list('demo.try_words') as $word): ?>
-            <sav-button size="sm" pill appearance="soft" variant="neutral" data-demo-query="<?= e($word) ?>"><?= e($word) ?></sav-button>
-<?php endforeach; ?>
+            <span><?= te('demo.caption') ?></span>
+            <sav-button size="sm" pill appearance="soft" variant="neutral" href="/emojis/" icon-end="arrow-right"><?= te('demo.try') ?></sav-button>
         </p>
     </div>
 </section>
@@ -100,7 +100,7 @@ require EA_ROOT . '/include/header.php';
 <?php if ($event): ?>
 <section class="wrap section--tight">
     <div class="season glass" data-reveal>
-        <span class="orb" aria-hidden="true"><?= e($event['icon']) ?></span>
+        <span class="orb" aria-hidden="true"><?= emoji_img($event['icon'], '', false) ?></span>
         <div class="season-text">
             <p class="meta"><?= event_badge($event) ?> <time class="footnote"><?= e(event_day_label($event)) ?></time></p>
             <h2><?= e($event['title']) ?></h2>
@@ -108,13 +108,13 @@ require EA_ROOT . '/include/header.php';
         </div>
         <div class="season-emojis" data-copy-emojis>
 <?php foreach (array_slice($event['emoji_list'], 0, 12) as $emoji): $name = emoji_index()[$emoji][0] ?? ''; ?>
-            <button type="button" class="chip-emoji" title="<?= e($name) ?>" aria-label="<?= e($name) ?>"><?= e($emoji) ?></button>
+            <button type="button" class="chip-emoji" title="<?= e($name) ?>" aria-label="<?= e($name) ?>" data-emoji="<?= e($emoji) ?>"><?= emoji_img($emoji) ?></button>
 <?php endforeach; ?>
         </div>
         <div class="season-more">
             <sav-button appearance="soft" href="/emojis/events/<?= e($event['slug']) ?>/" icon-end="arrow-right"><?= te('events.see_all') ?></sav-button>
 <?php foreach (array_slice($events, 1, 3) as $other): ?>
-            <a class="pill" href="/emojis/events/<?= e($other['slug']) ?>/"><span class="emoji"><?= e($other['icon']) ?></span><?= e($other['title']) ?></a>
+            <a class="pill" href="/emojis/events/<?= e($other['slug']) ?>/"><?= emoji_img($other['icon'], 'inline') ?><?= e($other['title']) ?></a>
 <?php endforeach; ?>
         </div>
     </div>
@@ -140,14 +140,14 @@ require EA_ROOT . '/include/header.php';
     <div class="features">
 <?php foreach ($features as $feature): $isWide = in_array($feature['id'], $wide, true); ?>
         <article class="feature glass<?= $isWide ? ' feature--wide' : '' ?>" data-reveal>
-            <span class="orb" aria-hidden="true"><?= e($feature['emoji']) ?></span>
+            <span class="orb" aria-hidden="true"><?= emoji_img($feature['emoji']) ?></span>
             <div>
                 <h3><?= e($feature['title']) ?></h3>
                 <p><?= strtr($feature['text'], $featureVars) ?></p>
 <?php if ($feature['id'] === 'search'): ?>
                 <p class="feature-extra">
 <?php foreach (t_list('demo.try_words') as $word): ?>
-                    <sav-button size="sm" pill appearance="outline" variant="neutral" data-demo-query="<?= e($word) ?>"><?= e($word) ?></sav-button>
+                    <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/?q=<?= e(rawurlencode($word)) ?>"><?= e($word) ?></sav-button>
 <?php endforeach; ?>
                 </p>
 <?php endif; ?>
@@ -193,7 +193,7 @@ require EA_ROOT . '/include/header.php';
                     <time datetime="<?= e(substr($latestRelease['published_at'], 0, 10)) ?>"><?= e(format_date($latestRelease['published_at'])) ?></time>
                 </div>
             </header>
-            <div class="prose prose--compact"><?= $latestRelease['content'] ?></div>
+            <div class="prose prose--compact"><?= twemojify($latestRelease['content']) ?></div>
             <footer class="button-row">
                 <sav-button appearance="soft" href="/release-notes/" icon-end="arrow-right"><?= te('home.all_releases') ?></sav-button>
             </footer>
@@ -212,7 +212,7 @@ require EA_ROOT . '/include/header.php';
 <section class="wrap section">
     <div class="duo">
         <div class="band band--pink glass" data-reveal>
-            <span class="orb" aria-hidden="true">💌</span>
+            <span class="orb" aria-hidden="true"><?= emoji_img('💌') ?></span>
             <div>
                 <h2><?= te('home.newsletter_title') ?></h2>
                 <p><?= te('home.newsletter_text') ?></p>
@@ -220,7 +220,7 @@ require EA_ROOT . '/include/header.php';
             </div>
         </div>
         <div class="band band--yellow glass" data-reveal>
-            <span class="orb" aria-hidden="true">☕</span>
+            <span class="orb" aria-hidden="true"><?= emoji_img('☕') ?></span>
             <div>
                 <h2><?= te('home.donate_title') ?></h2>
                 <p><?= te('home.donate_text') ?></p>

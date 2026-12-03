@@ -18,6 +18,24 @@ const EA_EMOJI_SECTIONS = [
 /** Placeholder of the skin tone inside an emoji of the dataset (the add-on writes {{skin_tone}}). */
 const EA_TONE_MARK = '{t}';
 
+/** Emojis that are text by default: with no skin tone they take U+FE0F where the tone would go (☝️, 🕵️‍♂️…). */
+const EA_TEXT_DEFAULT = ["\u{261D}", "\u{26F9}", "\u{270C}", "\u{270D}", "\u{1F3CB}", "\u{1F3CC}", "\u{1F574}", "\u{1F575}", "\u{1F590}"];
+
+/** The emoji written by a template, as the add-on writes it. */
+function emoji_render(string $template, string $tone = ''): string
+{
+    $parts = explode(EA_TONE_MARK, $template);
+    $out = '';
+    foreach ($parts as $i => $part) {
+        $out .= $part;
+        if ($i < count($parts) - 1) {
+            $before = $part !== '' ? mb_substr($part, -1) : '';
+            $out .= $tone !== '' ? $tone : (in_array($before, EA_TEXT_DEFAULT, true) ? "\u{FE0F}" : '');
+        }
+    }
+    return $out;
+}
+
 function emoji_data_dir(): string
 {
     return EA_ROOT . '/emojis/data';
@@ -57,7 +75,7 @@ function emoji_index(?string $lang = null): array
         $index = [];
         foreach (emoji_data($lang)['sections'] ?? [] as $section) {
             foreach ($section['emojis'] as $entry) {
-                $index[str_replace(EA_TONE_MARK, '', $entry[0])] = [$entry[1][0] ?? '', $section['id'], str_contains($entry[0], EA_TONE_MARK)];
+                $index[emoji_render($entry[0])] = [$entry[1][0] ?? '', $section['id'], str_contains($entry[0], EA_TONE_MARK)];
             }
         }
         $cache[$lang] = $index;

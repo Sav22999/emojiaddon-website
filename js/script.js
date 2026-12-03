@@ -56,7 +56,7 @@
         box.addEventListener('click', (event) => {
             const button = event.target.closest('.chip-emoji, .emoji-cell');
             if (!button || !navigator.clipboard) return;
-            const emoji = button.textContent.trim();
+            const emoji = button.dataset.emoji || button.textContent.trim();
             navigator.clipboard.writeText(emoji).then(() => {
                 window.Sav?.toast?.((data.copied || 'Copied {emoji}').replace('{emoji}', emoji), {variant: 'success', duration: 2200});
             }).catch(() => window.Sav?.toast?.(data.copyFailed || '', {variant: 'warning', duration: 4000}));

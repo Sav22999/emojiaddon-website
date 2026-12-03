@@ -8,9 +8,8 @@ declare(strict_types=1);
 $social = [
     'github' => [setting('github_url'), 'GitHub'],
     'telegram' => [setting('telegram_url'), 'Telegram'],
-    'instagram' => [setting('instagram_url'), 'Instagram'],
-    'mastodon' => [setting('mastodon_url'), 'Mastodon'],
     'linkedin' => [setting('linkedin_url'), 'LinkedIn'],
+    'instagram' => [setting('instagram_url'), 'Instagram'],
 ];
 ?>
 </main>

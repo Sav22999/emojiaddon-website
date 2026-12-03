@@ -28,7 +28,7 @@ require EA_ROOT . '/include/header.php';
 ?>
 <header class="page-head page-head--center wrap">
     <span class="eyebrow"><sav-icon name="heart"></sav-icon><?= te('nav.donate') ?></span>
-    <h1><?= te('home.donate_title') ?> <span class="emoji">☕</span></h1>
+    <h1><?= te('home.donate_title') ?> <?= emoji_img('☕', 'inline') ?></h1>
     <p class="lead"><?= t('donate.lead') ?></p>
 </header>
 

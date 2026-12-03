@@ -11,10 +11,10 @@ require_once dirname(__DIR__) . '/include/app.php';
 $slug = setting('newsletter_slug');
 $widget = newsletter_origin() !== '' ? setting('newsletter_widget_url') : '';
 $social = [
-    'telegram' => [setting('telegram_url'), 'Telegram'],
-    'instagram' => [setting('instagram_url'), 'Instagram'],
-    'mastodon' => [setting('mastodon_url'), 'Mastodon'],
     'github' => [setting('github_url'), 'GitHub'],
+    'telegram' => [setting('telegram_url'), 'Telegram'],
+    'linkedin' => [setting('linkedin_url'), 'LinkedIn'],
+    'instagram' => [setting('instagram_url'), 'Instagram'],
 ];
 
 $page = [
@@ -29,7 +29,7 @@ require EA_ROOT . '/include/header.php';
     <div class="newsletter">
         <header class="section-head">
             <span class="eyebrow"><sav-icon name="mail"></sav-icon><?= te('nav.newsletter') ?></span>
-            <h1 style="font-size:clamp(2.3rem,6vw,3.6rem);margin-top:.7rem"><?= te('home.newsletter_title') ?> <span class="emoji">💌</span></h1>
+            <h1 style="font-size:clamp(2.3rem,6vw,3.6rem);margin-top:.7rem"><?= te('home.newsletter_title') ?> <?= emoji_img('💌', 'inline') ?></h1>
             <p><?= te('newsletter.lead') ?></p>
             <ul class="newsletter-points">
 <?php foreach (t_list('newsletter.points') as $point): ?>
@@ -44,7 +44,7 @@ require EA_ROOT . '/include/header.php';
                 <script src="<?= e($widget) ?>" async></script>
 <?php else: ?>
                 <div class="newsletter-soon">
-                    <span class="orb" aria-hidden="true">📮</span>
+                    <span class="orb" aria-hidden="true"><?= emoji_img('📮') ?></span>
                     <h2><?= te('newsletter.soon_title') ?></h2>
                     <p><?= te('newsletter.soon_text') ?></p>
                 </div>

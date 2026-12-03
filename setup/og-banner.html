@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- Source of images/opengraph.png (the banner shown when a page of the site is shared, 1200×630).
+     Rebuild it with: sh setup/og-banner.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+    @font-face { font-family: 'Fredoka'; src: url('../css/fonts/fredoka-latin.woff2') format('woff2'); font-weight: 300 700; }
+    @font-face { font-family: 'Nunito'; src: url('../css/fonts/nunito-latin.woff2') format('woff2'); font-weight: 400 900; }
+    @font-face { font-family: 'Stack Sans Notch'; src: url('../css/fonts/stack-sans-notch.ttf') format('truetype'); }
+
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body {
+        position: relative;
+        font-family: 'Nunito', sans-serif;
+        color: #33230a;
+        background:
+            radial-gradient(760px 520px at 4% -10%, rgb(255 204 77 / .85), transparent 64%),
+            radial-gradient(620px 460px at 102% 6%, rgb(232 89 110 / .38), transparent 62%),
+            radial-gradient(620px 520px at 82% 108%, rgb(255 160 70 / .42), transparent 60%),
+            radial-gradient(520px 420px at -4% 104%, rgb(255 226 140 / .8), transparent 60%),
+            #fff6de;
+    }
+
+    /* the big word of the old banner, now a watermark */
+    .word {
+        position: absolute;
+        left: -40px;
+        bottom: -120px;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 600;
+        font-size: 470px;
+        line-height: 1;
+        letter-spacing: -.02em;
+        color: rgb(102 71 27 / .06);
+        white-space: nowrap;
+    }
+
+    .copy { position: absolute; left: 72px; top: 92px; width: 560px; }
+    .logo { display: flex; align-items: center; gap: 20px; }
+    .logo img { width: 92px; height: 92px; filter: drop-shadow(0 10px 18px rgb(102 71 27 / .25)); }
+    .logo span { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 64px; color: #4a3210; }
+    h1 {
+        margin: 34px 0 0;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 600;
+        font-size: 74px;
+        line-height: 1.02;
+        letter-spacing: -.012em;
+    }
+    mark {
+        color: inherit;
+        background: linear-gradient(transparent 60%, rgb(255 204 77 / .95) 60% 92%, transparent 92%);
+        padding: 0 .06em;
+        margin: 0 -.06em;
+    }
+    p.lead { margin: 22px 0 0; font-size: 27px; line-height: 1.35; color: #6c5736; max-width: 520px; }
+    .foot { display: flex; align-items: center; gap: 22px; margin-top: 34px; }
+    .url {
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #3a2707;
+        background: linear-gradient(100deg, #ffd766, #ffcc4d 55%, #ffb86b);
+        box-shadow: 0 10px 24px rgb(242 176 30 / .35), inset 0 1px 0 rgb(255 255 255 / .55);
+    }
+    .author { font-family: 'Stack Sans Notch', sans-serif; font-size: 26px; color: #6c5736; }
+
+    /* the popup of the add-on, on a pane of glass */
+    .frame {
+        position: absolute;
+        right: 66px;
+        top: 98px;
+        width: 430px;
+        padding: 12px;
+        border-radius: 30px;
+        background: rgb(255 255 255 / .5);
+        border: 1px solid rgb(255 255 255 / .75);
+        box-shadow: 0 30px 70px rgb(102 71 27 / .22), inset 0 1px 0 rgb(255 255 255 / .7);
+        transform: rotate(2.5deg);
+    }
+    .popup { border-radius: 20px; background: #fff; border: 1px solid #d4d4d4; overflow: hidden; font-family: 'Open Sans', 'Nunito', sans-serif; }
+    .bar { display: flex; gap: 10px; padding: 14px 14px 10px; }
+    .search {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 10px;
+        background: #f3f3f3;
+        box-shadow: 0 0 0 3px #3399ff;
+        font-size: 20px;
+        color: #1c1c1c;
+    }
+    .search svg { width: 20px; height: 20px; }
+    .caret { display: inline-block; width: 2px; height: 22px; background: #3399ff; margin-left: -6px; }
+    .btn { width: 44px; height: 44px; border-radius: 10px; background: #f3f3f3; display: grid; place-items: center; }
+    .btn img { width: 24px; height: 24px; }
+    .tabs { display: flex; padding: 0 8px; border-bottom: 2px solid #d4d4d4; }
+    .tabs span { flex: 1; display: grid; place-items: center; padding: 9px 0 10px; border-radius: 8px 8px 0 0; }
+    .tabs span.on { background: #cfe5ff; }
+    .tabs img { width: 24px; height: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 12px; }
+    .grid img { width: 46px; height: 46px; margin: 6px auto; display: block; }
+
+    .orb {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / .95), rgb(255 255 255 / .42) 46%, rgb(255 255 255 / .2));
+        border: 1px solid rgb(255 255 255 / .8);
+        box-shadow: 0 12px 26px rgb(102 71 27 / .16), inset 0 -6px 14px rgb(102 71 27 / .07);
+    }
+    .orb img { width: 54%; height: 54%; }
+</style>
+</head>
+<body>
+    <div class="word">Emoji</div>
+
+    <div class="copy">
+        <div class="logo"><img src="../images/icon.svg" alt=""><span>Emoji</span></div>
+        <h1>Every emoji,<br><mark>one click</mark> away.</h1>
+        <p class="lead">The free add-on to search and use emojis in your browser.</p>
+        <div class="foot"><span class="url">emojiaddon.com</span><span class="author">by Saverio Morelli</span></div>
+    </div>
+
+    <div class="frame">
+        <div class="popup">
+            <div class="bar">
+                <div class="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <span>:yellow:</span><span class="caret"></span>
+                </div>
+                <div class="btn"><img src="../emojis/svg/2699.svg" alt=""></div>
+            </div>
+            <div class="tabs">
+                <span class="on"><img src="../emojis/svg/1f50d.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f552.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f600.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f64b.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f98a.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f170.svg" alt=""></span>
+                <span><img src="../emojis/svg/1f34e.svg" alt=""></span>
+                <span><img src="../emojis/svg/2708.svg" alt=""></span>
+            </div>
+            <div class="grid">
+                <img src="../emojis/svg/1f31f.svg" alt=""><img src="../emojis/svg/1f60a.svg" alt=""><img src="../emojis/svg/1f4a1.svg" alt="">
+                <img src="../emojis/svg/1f34b.svg" alt=""><img src="../emojis/svg/1f31e.svg" alt=""><img src="../emojis/svg/1f425.svg" alt="">
+                <img src="../emojis/svg/1f33b.svg" alt=""><img src="../emojis/svg/1f60d.svg" alt=""><img src="../emojis/svg/1f33c.svg" alt="">
+                <img src="../emojis/svg/1f9c0.svg" alt=""><img src="../emojis/svg/1f49b.svg" alt=""><img src="../emojis/svg/2b50.svg" alt="">
+                <img src="../emojis/svg/1f601.svg" alt=""><img src="../emojis/svg/1f34c.svg" alt=""><img src="../emojis/svg/1f31d.svg" alt="">
+                <img src="../emojis/svg/1f41d.svg" alt=""><img src="../emojis/svg/1f60e.svg" alt=""><img src="../emojis/svg/1f3c6.svg" alt="">
+            </div>
+        </div>
+    </div>
+
+    <span class="orb" style="width:96px;height:96px;right:440px;top:58px"><img src="../emojis/svg/1f60d.svg" alt=""></span>
+    <span class="orb" style="width:78px;height:78px;right:34px;top:54px"><img src="../emojis/svg/1f389.svg" alt=""></span>
+    <span class="orb" style="width:104px;height:104px;right:30px;bottom:34px"><img src="../emojis/svg/1f44d.svg" alt=""></span>
+    <span class="orb" style="width:84px;height:84px;right:452px;bottom:56px"><img src="../emojis/svg/1f98a.svg" alt=""></span>
+</body>
+</html>

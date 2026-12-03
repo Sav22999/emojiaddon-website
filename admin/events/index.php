@@ -45,8 +45,8 @@ admin_title('Events', 'Sets of emojis for holidays and world days. While an even
         <tbody>
 <?php foreach ($events as $event): $occurrence = $event['occurrence']; ?>
             <tr>
-                <td class="emoji" style="font-size:1.5rem"><?= e($event['icon']) ?></td>
-                <td><a href="/admin/events/edit/?id=<?= (int)$event['id'] ?>"><?= e($event['title']) ?></a><br><span class="footnote emoji"><?= e(implode(' ', array_slice($event['emoji_list'], 0, 10))) ?></span></td>
+                <td style="font-size:1.5rem"><?= emoji_img($event['icon']) ?></td>
+                <td><a href="/admin/events/edit/?id=<?= (int)$event['id'] ?>"><?= e($event['title']) ?></a><br><span class="footnote"><?= implode('', array_map(static fn($emoji) => emoji_img($emoji), array_slice($event['emoji_list'], 0, 10))) ?></span></td>
                 <td><?= e(event_rule_text($event['rule'])) ?></td>
                 <td data-value="<?= $occurrence ? (int)$occurrence['start'] : 9999999999 ?>"><?= $occurrence ? e(gmdate('j M', $occurrence['start']) . ' – ' . gmdate('j M Y', $occurrence['end'])) : '—' ?></td>
                 <td>
