@@ -1135,8 +1135,10 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .emoji-loading { display: flex; align-items: center; gap: .6rem; padding: 3rem 0; color: var(--sav-color-text-muted); }
 
 .emoji-section { scroll-margin-top: 10.5rem; content-visibility: auto; contain-intrinsic-size: auto 30rem; }
-.emoji-section h2 { display: flex; align-items: baseline; gap: .15rem; font-size: 1.5rem; margin: 2rem 0 .7rem; }
-.emoji-section h2 small { font-family: var(--sav-font); font-size: .9rem; font-weight: 700; color: var(--sav-color-text-muted); }
+.emoji-section h2 { display: flex; align-items: center; gap: .55rem; font-size: 1.5rem; margin: 2rem 0 .7rem; }
+.emoji-section h2 img.tw { width: 1.15em; height: 1.15em; vertical-align: 0; }
+/* the count: a small pill next to the title, not glued to it */
+.emoji-section h2 small { margin-left: .15rem; padding: .1rem .55rem; border-radius: 999px; background: var(--sav-color-surface-2); font-family: var(--sav-font); font-size: .85rem; font-weight: 700; line-height: 1.4; color: var(--sav-color-text-muted); }
 
 .emoji-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.3rem, 1fr)); gap: .2rem; }
 .emoji-cell { aspect-ratio: 1; font-size: 2rem; }
