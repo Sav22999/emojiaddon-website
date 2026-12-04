@@ -109,6 +109,8 @@ function db_install(): void
     $int = $sqlite ? 'INTEGER' : 'INT UNSIGNED';
     // emojis compared in queries: MySQL's unicode collation sees most emojis as the same character, so compare bytes
     $emoji = $sqlite ? 'VARCHAR(64)' : 'VARCHAR(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin';
+    // OpenID Connect identifiers: up to 255 ASCII characters where "aB" and "Ab" are two different people
+    $subject = $sqlite ? 'VARCHAR(255)' : 'VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin';
 
     $tables = [
         'posts' => "id $id,
@@ -130,6 +132,8 @@ function db_install(): void
         'admins' => "id $id,
             username VARCHAR(64) NOT NULL,
             password_hash VARCHAR(255) NOT NULL,
+            savaccount_sub $subject NULL,
+            savaccount_email VARCHAR(255) NULL,
             created_at DATETIME NOT NULL,
             last_login_at DATETIME NULL",
         'admin_sessions' => "id $id,
@@ -182,11 +186,17 @@ function db_install(): void
             created_at DATETIME NOT NULL,
             updated_at DATETIME NOT NULL",
     ];
+    // columns added after the first version: the tables of a site installed before them get them here
+    $added = [
+        ['admins', 'savaccount_sub', "$subject NULL"],
+        ['admins', 'savaccount_email', 'VARCHAR(255) NULL'],
+    ];
     $indexes = [
         ['posts', 'uq_slug', 'slug', true],
         ['posts', 'idx_list', 'status, type, published_at', false],
         ['posts', 'idx_legacy', 'legacy_slug', false],
         ['admins', 'uq_username', 'username', true],
+        ['admins', 'uq_savaccount', 'savaccount_sub', true],
         ['admin_sessions', 'uq_token', 'token_hash', true],
         ['attempts', 'idx_attempts', 'kind, ip, created_at', false],
         ['events', 'uq_event_slug', 'slug', true],
@@ -198,6 +208,11 @@ function db_install(): void
     $pdo = db();
     foreach ($tables as $name => $columns) {
         $pdo->exec('CREATE TABLE IF NOT EXISTS ' . tbl($name) . " ($columns)$end");
+    }
+    foreach ($added as [$table, $column, $definition]) {
+        if (!db_column_exists($table, $column)) {
+            $pdo->exec('ALTER TABLE ' . tbl($table) . " ADD COLUMN $column $definition");
+        }
     }
     foreach ($indexes as [$table, $index, $columns, $unique]) {
         $full = tbl($table) . '_' . $index;
@@ -213,6 +228,22 @@ function db_install(): void
             $pdo->exec('CREATE ' . ($unique ? 'UNIQUE ' : '') . "INDEX $full ON " . tbl($table) . " ($columns)");
         }
     }
+}
+
+function db_column_exists(string $table, string $column): bool
+{
+    if (db_driver() === 'sqlite') {
+        foreach (db_all('PRAGMA table_info(' . tbl($table) . ')') as $info) {
+            if ($info['name'] === $column) {
+                return true;
+            }
+        }
+        return false;
+    }
+    return (bool)(int)db_value(
+        'SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?',
+        [tbl($table), $column]
+    );
 }
 
 /** Counts recent attempts of a kind from this address and says whether the limit is reached. */

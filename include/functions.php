@@ -115,6 +115,8 @@ function send_security_headers(bool $admin = false): void
     }
     $sav = 'https://www.savcomponents.com';
     $newsletter = newsletter_origin();
+    // the portal's "Continue with SavAccount" forms post here and are sent on to SavAccount (form-action covers that redirect)
+    $savaccount = $admin ? savaccount_origin() : '';
     $csp = [
         "default-src 'self'",
         "script-src 'self' $sav" . ($newsletter !== '' && !$admin ? " $newsletter" : ''),
@@ -125,7 +127,7 @@ function send_security_headers(bool $admin = false): void
         'frame-src ' . ($newsletter !== '' && !$admin ? $newsletter : "'none'"),
         "object-src 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        "form-action 'self'" . ($savaccount !== '' ? " $savaccount" : ''),
         "frame-ancestors 'self'",
     ];
     header('Content-Security-Policy: ' . implode('; ', $csp));
@@ -150,6 +152,27 @@ function newsletter_origin(): string
         return '';
     }
     return 'https://' . $parts['host'];
+}
+
+/**
+ * Origin of SavAccount (scheme, host and port of the issuer) when "Continue with SavAccount" is configured, otherwise ''.
+ * Only https, or http on this computer for a SavAccount running locally.
+ */
+function savaccount_origin(): string
+{
+    if (config('savaccount_client_id') === '' || config('savaccount_client_secret') === '') {
+        return '';
+    }
+    $parts = parse_url(config('savaccount_issuer'));
+    if (!is_array($parts) || empty($parts['host']) || isset($parts['user']) || isset($parts['query']) || isset($parts['fragment'])) {
+        return '';
+    }
+    $scheme = strtolower((string)($parts['scheme'] ?? ''));
+    $local = in_array(strtolower($parts['host']), ['localhost', '127.0.0.1', '[::1]'], true);
+    if ($scheme !== 'https' && !($scheme === 'http' && $local)) {
+        return '';
+    }
+    return $scheme . '://' . strtolower($parts['host']) . (isset($parts['port']) ? ':' . (int)$parts['port'] : '');
 }
 
 /** The emoji standard and the add-on version in one sentence-ready array for templates. */

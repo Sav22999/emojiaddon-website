@@ -49,6 +49,16 @@ function admin_login(string $username, string $password): ?string
     if (password_needs_rehash($admin['password_hash'], PASSWORD_DEFAULT)) {
         db_run('UPDATE ' . tbl('admins') . ' SET password_hash = ? WHERE id = ?', [password_hash($password, PASSWORD_DEFAULT), $admin['id']]);
     }
+    admin_session_start($admin);
+    return null;
+}
+
+/**
+ * Opens a new session for an administrator whose identity has been checked (password, or SavAccount): always a new
+ * random token, never one the browser brought along.
+ */
+function admin_session_start(array $admin): void
+{
     $token = bin2hex(random_bytes(32));
     $expires = time() + EA_SESSION_DAYS * 86400;
     db_run('DELETE FROM ' . tbl('admin_sessions') . ' WHERE expires_at < ?', [now_utc()]);
@@ -58,7 +68,6 @@ function admin_login(string $username, string $password): ?string
     ]);
     db_run('UPDATE ' . tbl('admins') . ' SET last_login_at = ? WHERE id = ?', [now_utc(), $admin['id']]);
     admin_cookie($token, $expires);
-    return null;
 }
 
 function admin_cookie(string $value, int $expires): void
@@ -131,21 +140,32 @@ function csrf_field(): string
 function csrf_check(array $admin): void
 {
     $sent = $_POST['_csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-    $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
-    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
-    $sameOrigin = $origin === '' || parse_url($origin, PHP_URL_HOST) . (parse_url($origin, PHP_URL_PORT) ? ':' . parse_url($origin, PHP_URL_PORT) : '') === $host;
-    if (!is_string($sent) || !hash_equals($admin['csrf'], $sent) || !$sameOrigin) {
+    if (!is_string($sent) || !hash_equals($admin['csrf'], $sent) || !admin_same_origin()) {
         http_response_code(403);
         header('Content-Type: text/plain; charset=utf-8');
         exit('This form expired. Go back, reload the page and try again.');
     }
 }
 
+/** False when the browser says the request comes from a page of another site. */
+function admin_same_origin(): bool
+{
+    $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+    return $origin === '' || parse_url($origin, PHP_URL_HOST) . (parse_url($origin, PHP_URL_PORT) ? ':' . parse_url($origin, PHP_URL_PORT) : '') === $host;
+}
+
+/** The password of the signed-in administrator, asked again before sensitive changes. */
+function admin_password_ok(array $admin, string $password): bool
+{
+    $hash = (string)db_value('SELECT password_hash FROM ' . tbl('admins') . ' WHERE id = ?', [$admin['id']]);
+    return password_verify($password, $hash);
+}
+
 /** Changes the password and signs out every other session. Returns null, or what is wrong. */
 function admin_change_password(array $admin, string $current, string $new): ?string
 {
-    $hash = (string)db_value('SELECT password_hash FROM ' . tbl('admins') . ' WHERE id = ?', [$admin['id']]);
-    if (!password_verify($current, $hash)) {
+    if (!admin_password_ok($admin, $current)) {
         return 'The current password is not right.';
     }
     if (mb_strlen($new) < EA_PASSWORD_MIN) {

@@ -19,9 +19,12 @@ const EA_ADMIN_MESSAGES = [
     'updated' => 'Updated.',
     'password' => 'Password changed. The other sessions were signed out.',
     'welcome' => 'Welcome! The site is installed.',
+    'linked' => 'SavAccount linked: from now on you can also sign in with it.',
+    'unlinked' => 'SavAccount unlinked: it no longer signs you in.',
 ];
 
-function admin_head(string $title, bool $bare = false): void
+/** $refresh: a path of the site to go on to at once (the page itself starts that visit, see admin/include/savaccount.php). */
+function admin_head(string $title, bool $bare = false, string $refresh = ''): void
 {
     send_security_headers(true);
     ?>
@@ -31,6 +34,9 @@ function admin_head(string $title, bool $bare = false): void
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+<?php if ($refresh !== ''): ?>
+    <meta http-equiv="refresh" content="0; url=<?= e($refresh) ?>">
+<?php endif; ?>
     <title><?= e($title) ?> — Emoji admin</title>
     <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
     <script src="<?= e(asset('/js/theme.js')) ?>"></script>

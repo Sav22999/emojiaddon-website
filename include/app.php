@@ -32,6 +32,8 @@ $mail_mode = 'off';
 $smtp_host = $smtp_username = $smtp_password = $smtp_from = '';
 $smtp_port = 465;
 $smtp_from_name = 'Emoji add-on';
+$savaccount_client_id = $savaccount_client_secret = '';
+$savaccount_issuer = 'https://www.savaccount.eu';
 // (tests can point EA_CREDENTIALS to another file, for example to try the site on a throwaway database)
 $credentials = getenv('EA_CREDENTIALS') ?: EA_ROOT . '/include/credentials.php';
 if (is_file($credentials)) {
@@ -55,9 +57,13 @@ $GLOBALS['ea_config'] = [
     'smtp_pass' => (string)$smtp_password,
     'smtp_from' => (string)$smtp_from,
     'smtp_from_name' => (string)$smtp_from_name,
+    'savaccount_client_id' => trim((string)$savaccount_client_id),
+    'savaccount_client_secret' => trim((string)$savaccount_client_secret),
+    'savaccount_issuer' => rtrim(trim((string)$savaccount_issuer), '/'),
 ];
 unset($site_url, $db_driver, $localhost_db, $username_db, $password_db, $database_emojiaddon, $sqlite_file, $tables_prefix, $setup_key,
-    $mail_mode, $smtp_host, $smtp_port, $smtp_username, $smtp_password, $smtp_from, $smtp_from_name);
+    $mail_mode, $smtp_host, $smtp_port, $smtp_username, $smtp_password, $smtp_from, $smtp_from_name,
+    $savaccount_client_id, $savaccount_client_secret, $savaccount_issuer);
 
 require EA_ROOT . '/include/functions.php';
 require EA_ROOT . '/include/db.php';

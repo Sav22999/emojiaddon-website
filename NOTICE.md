@@ -30,5 +30,7 @@ The texts of the posts, the screenshots and the pictures in `uploads/` and `imag
 - **SavComponents** (loaded from https://www.savcomponents.com): MIT License; its icons mostly come from Lucide (ISC).
 - **Emoji data** (`emojis/data/`): built from the Emoji add-on (https://github.com/Sav22999/emoji, MPL 2.0), whose
   emoji names are taken from Emojipedia and translated by volunteers on Crowdin.
+- **"Continue with SavAccount"** (`images/savaccount/`): the official button picture of SavAccount, by Saverio Morelli,
+  copied unchanged from https://www.savaccount.eu/button/1.0.0/images/.
 - **Brand marks** (`images/brands/`, `images/projects/`): Firefox, Chrome, Edge, GitHub, Telegram, Instagram,
   LinkedIn, Liberapay and PayPal are trademarks of their respective owners, shown only to link to them.

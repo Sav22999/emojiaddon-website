@@ -52,6 +52,31 @@ Requirements: PHP 8.1 or newer with PDO (MySQL), mbstring, intl, dom and fileinf
 The old WordPress tables (`wp_emoji_*`) are not used by this site: remove them only after checking that the new
 site works, and after exporting the newsletter subscribers (see below).
 
+## Sign in with SavAccount
+
+The admin portal can show **Continue with SavAccount** (https://www.savaccount.eu, OpenID Connect) next to the username
+and password, which keep working. It is off until it is configured.
+
+1. In the SavAccount panel (https://www.savaccount.eu/services, two-step verification needed) create a **confidential**
+   service with exactly these redirect addresses, with the final slash:
+   - `https://www.emojiaddon.com/admin/login/savaccount/`
+   - `http://localhost:8094/admin/login/savaccount/` (only for running the site on your computer)
+
+   The address is always `$site_url` + `/admin/login/savaccount/`: on another domain, register that one. Scopes:
+   `openid` and `email` (the address is only shown in Admin → Account). Turning on "two-step verification required"
+   for the service is a good idea: SavAccount then asks it at every sign-in to this portal.
+2. Copy the client ID and the client secret into `include/credentials.php`: `$savaccount_client_id` and
+   `$savaccount_client_secret` (`$savaccount_issuer` stays `https://www.savaccount.eu`). PHP needs curl and openssl.
+3. Sign in with your password, open **Admin → Account** and press "Continue with SavAccount" under SavAccount (your
+   password is asked again). On a site installed before this feature the card first offers to create the two new
+   columns of the administrators' table. Unlink it from the same card.
+
+Each administrator links their own SavAccount. The portal recognises it only by the identifier SavAccount gives this
+site: SavAccount never creates administrators and an email address alone never signs anyone in; a SavAccount that is not
+linked gets "not linked to any administrator" and nothing more. What a sign-in checks: state, PKCE (S256), the code
+exchanged on the server with the secret, the ID token's RS256 signature (SavAccount's keys are kept in the settings
+table for an hour), issuer, audience, expiry and nonce; failures count towards a limit per address (10 in 15 minutes).
+
 ## After each release of the add-on
 
 1. **Release note**: Admin → Release notes → New. Ticking "This is the current version" updates the version

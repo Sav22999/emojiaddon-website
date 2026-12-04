@@ -40,3 +40,11 @@ $smtp_username = "";
 $smtp_password = "";
 $smtp_from = "";            // the address the messages come from
 $smtp_from_name = "Emoji add-on";
+
+// "Continue with SavAccount" in the admin portal (optional). Register the site as a confidential service in the panel of
+// https://www.savaccount.eu/services with the redirect address <$site_url>/admin/login/savaccount/ (exactly that, with
+// the final slash), then copy its client ID and secret here. Empty: no SavAccount button, only username and password.
+// Each administrator links their own SavAccount from Admin → Account; SavAccount never creates administrators.
+$savaccount_client_id = "";
+$savaccount_client_secret = "";     // secret: stays on the server, never in a page
+$savaccount_issuer = "https://www.savaccount.eu";
