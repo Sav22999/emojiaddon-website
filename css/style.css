@@ -1577,6 +1577,27 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.14); 
 .font-detail img { width: 160px; height: 160px; filter: drop-shadow(0 10px 18px rgb(90 50 0 / .2)); }
 .font-detail-meta { color: var(--sav-color-text-muted); font-size: .92rem; }
 
+/* SavEmojis Color Animated: the link from the SavEmojis Color page, and its own page */
+.font-animated { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border-radius: 22px; }
+.font-animated-row { display: flex; gap: .35rem; }
+.font-animated-row img.tw { width: clamp(2.4rem, 5vw, 3.4rem); height: auto; filter: drop-shadow(0 6px 10px rgb(90 50 0 / .18)); }
+.font-animated h2 { font-size: 1.3rem; margin: 0 0 .25rem; }
+.font-animated p { margin: 0; color: var(--sav-color-text-muted); }
+@media (max-width: 760px) { .font-animated { grid-template-columns: 1fr; } }
+.anim-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .9rem; }
+.anim-card { display: grid; justify-items: center; gap: .55rem; margin: 0; padding: 1.1rem .6rem 1rem; border-radius: 20px; text-align: center; scroll-margin-top: 6rem; }
+.anim-card:target { box-shadow: inset 0 0 0 2px var(--ea-yellow); }
+.anim-picture { display: grid; place-items: center; padding: .35rem; border: 0; border-radius: 18px; background: none; cursor: pointer; transition: background .15s, transform .15s; }
+.anim-picture:hover, .anim-picture:focus-visible { background: rgb(242 176 30 / .16); transform: scale(1.05); }
+.anim-picture img { width: 96px; height: 96px; filter: drop-shadow(0 8px 14px rgb(90 50 0 / .18)); }
+.anim-card figcaption { display: grid; gap: .15rem; }
+.anim-card figcaption b { font-size: .98rem; line-height: 1.25; }
+.anim-card figcaption code { font-size: .78rem; color: var(--sav-color-text-muted); background: none; border: 0; padding: 0; }
+.anim-files { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: center; }
+.anim-files a { display: inline-flex; align-items: center; gap: .25rem; padding: .28rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; text-decoration: none; color: inherit; background: var(--sav-color-surface-2); transition: background .15s; }
+.anim-files a:hover, .anim-files a:focus-visible { background: rgb(242 176 30 / .22); }
+
 /* error pages: a SavEmojis Color emoji instead of a picture */
 .error-emoji { display: inline-block; font-size: 144px; line-height: 1; filter: drop-shadow(0 14px 24px rgb(90 50 0 / .22)); }
 .error-emoji img.tw { width: 1em; height: 1em; vertical-align: top; }

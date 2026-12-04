@@ -29,6 +29,7 @@ $add = static function (string $title, string $url, string $kind, string $descri
 $add(t('nav.home'), '/', 'page', t('meta.description'), 'Emoji add-on home start');
 $add(t('emojis.title'), '/emojis/', 'page', t('emojis.description', ['count' => $count]), 'all emojis list browse names keywords');
 $add(t('font.title'), '/emojis/savemojis-color/', 'page', t('font.description', ['count' => $count]), 'font download svg style');
+$add(t('animated.title'), '/emojis/savemojis-color/animated/', 'page', t('animated.description', ['count' => (string)count(emoji_animated_index()['names'])]), 'animated moving animation gif webp svg sticker');
 $add(t('events.title'), '/emojis/events/', 'page', t('events.description'));
 $add(t('week.title'), '/emojis/week/', 'page', t('week.description'));
 $add(t('install.title'), '/install/', 'page', t('install.description'), 'download get Firefox Chrome Edge Opera Thunderbird store');

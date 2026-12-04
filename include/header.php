@@ -65,6 +65,8 @@ $clientData = [
     'copyFailed' => t('demo.copy_failed'),
     'linkCopied' => t('common.link_copied'),
     'svgQuery' => twemoji_query(), // "?v=1.3" for the SVGs of the emojis drawn by the scripts
+    // SavEmojis Color Animated: the emojis that have a picture that moves (js/emoji-engine.js, img(…, animated))
+    'animated' => ['names' => emoji_animated_index()['names'], 'version' => (string)emoji_animated_index()['version']],
     // the search box of the header (js/search.js): the emojis of the add-on and the pages of the site
     'search' => [
         'emojiData' => asset('/emojis/data/' . emoji_data_lang() . '.json'),

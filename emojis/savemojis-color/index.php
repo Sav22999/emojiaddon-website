@@ -83,6 +83,20 @@ require EA_ROOT . '/include/header.php';
     </div>
 </section>
 
+<?php $animatedCount = count(emoji_animated_index()['names']); if ($animatedCount > 0): ?>
+<section class="wrap section--tight">
+    <div class="font-animated glass" data-reveal>
+        <div class="font-animated-row" aria-hidden="true">
+<?php foreach (['😂', '😍', '🔥', '👍', '🎉'] as $sample): ?>
+            <?= emoji_img_animated($sample, '', false) ?>
+<?php endforeach; ?>
+        </div>
+        <div><h2><?= te('font.animated_title') ?></h2><p><?= te('font.animated_text', ['count' => (string)$animatedCount]) ?></p></div>
+        <sav-button appearance="soft" href="/emojis/savemojis-color/animated/" icon="sparkles" icon-end="arrow-right"><?= te('font.animated_cta') ?></sav-button>
+    </div>
+</section>
+<?php endif; ?>
+
 <section class="wrap section--tight" id="download">
     <header class="section-head"><h2><?= te('font.download_title') ?></h2><p><?= te('font.download_lead') ?></p></header>
     <div class="font-downloads">

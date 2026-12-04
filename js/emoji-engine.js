@@ -13,7 +13,15 @@
     const SVG_BASE = '/emojis/svg/';
     // "?v=1.3": the version of the set, so a new one is not hidden by the cache (see twemoji_query() in include/twemoji.php)
     let SVG_QUERY = '';
-    try { SVG_QUERY = JSON.parse(document.getElementById('ea-data')?.textContent || '{}').svgQuery || ''; } catch (e) { /* no data */ }
+    // SavEmojis Color Animated: the file names of the emojis that move (emojis/animated/svg/), and their version
+    let ANIMATED = new Set();
+    let ANIMATED_QUERY = '';
+    try {
+        const data = JSON.parse(document.getElementById('ea-data')?.textContent || '{}');
+        SVG_QUERY = data.svgQuery || '';
+        ANIMATED = new Set(data.animated?.names || []);
+        ANIMATED_QUERY = data.animated?.version ? '?v=' + encodeURIComponent(data.animated.version) : '';
+    } catch (e) { /* no data */ }
     let loading = null;
     let dataset = null;
     let fe0f = {};   // files that keep the variation selector (Twemoji; SavEmojis Color has none), by their name without it
@@ -132,9 +140,9 @@
 
     /**
      * An emoji as a picture. The emoji is its text alternative (copied and read aloud as usual); when there is
-     * no picture for it the emoji comes back as text.
+     * no picture for it the emoji comes back as text. animated: the picture that moves, when the emoji has one.
      */
-    function img(emoji, className = '', lazy = true) {
+    function img(emoji, className = '', lazy = true, animated = false) {
         const picture = document.createElement('img');
         picture.className = 'tw' + (className ? ' ' + className : '');
         picture.alt = emoji;
@@ -150,7 +158,13 @@
             text.textContent = emoji;
             picture.replaceWith(text);
         });
-        picture.src = SVG_BASE + svgName(emoji) + '.svg' + SVG_QUERY;
+        const name = svgName(emoji);
+        if (animated && ANIMATED.has(name)) {
+            picture.classList.add('tw--animated');
+            picture.src = '/emojis/animated/svg/' + name + '.svg' + ANIMATED_QUERY;
+        } else {
+            picture.src = SVG_BASE + name + '.svg' + SVG_QUERY;
+        }
         return picture;
     }
 

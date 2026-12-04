@@ -85,7 +85,7 @@ require EA_ROOT . '/include/header.php';
     <sav-empty-state appearance="card" icon="star" heading="<?= te('week.empty_title') ?>" text="<?= te('week.empty_text') ?>" style="width:100%"></sav-empty-state>
 <?php else: ?>
     <header class="week-hero glass">
-        <span class="orb week-hero-orb" aria-hidden="true"><?= emoji_img((string)$entry['emoji'], '', false) ?></span>
+        <span class="orb week-hero-orb" aria-hidden="true"><?= emoji_img_animated((string)$entry['emoji'], '', false) ?></span>
         <div class="week-hero-text">
             <p class="meta">
                 <span class="tag<?= $isCurrent ? ' tag--news' : '' ?>"><?= $isCurrent ? te('week.this_week') : e($weekShort) ?></span>
@@ -162,6 +162,13 @@ $tryWord = $shortcut['keywords'][0] ?? ($shortcut['alias'] ?? '');
                 <figcaption><b>SavEmojis Color</b><span><?= te('week.font_savemojis_note') ?></span>
                     <small><?= te('week.font_by', ['author' => 'Saverio Morelli', 'licence' => 'CC BY 4.0']) ?></small></figcaption>
             </figure>
+<?php if (emoji_animated_url((string)$entry['emoji']) !== ''): ?>
+            <figure class="font-card glass">
+                <span class="font-sample"><?= emoji_img_animated((string)$entry['emoji'], '', false) ?></span>
+                <figcaption><b><a href="/emojis/savemojis-color/animated/#<?= e(emoji_file_name((string)$entry['emoji'])) ?>">SavEmojis Color Animated</a></b><span><?= te('week.font_animated_note') ?></span>
+                    <small><?= te('week.font_by', ['author' => 'Saverio Morelli', 'licence' => 'CC BY 4.0']) ?></small></figcaption>
+            </figure>
+<?php endif; ?>
             <figure class="font-card glass">
                 <span class="font-sample font-sample--system"><?= e((string)$entry['emoji']) ?></span>
                 <figcaption><b><?= te('week.font_system') ?></b><span><?= te('week.font_system_note') ?></span></figcaption>

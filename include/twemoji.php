@@ -47,6 +47,57 @@ function twemoji_url(string $emoji): string
     return $cache[$emoji] = ($name !== '' && is_file(EA_ROOT . '/emojis/svg/' . $name . '.svg')) ? '/emojis/svg/' . $name . '.svg' . twemoji_query() : '';
 }
 
+/**
+ * SavEmojis Color Animated (emojis/animated/, see setup/build-emoji-animated.php): the emojis that have an animated
+ * picture, by file name, and the version of the set. ['version' => '', 'names' => []] when there is none.
+ */
+function emoji_animated_index(): array
+{
+    static $index = null;
+    if ($index === null) {
+        $file = EA_ROOT . '/emojis/animated/index.json';
+        $data = is_file($file) ? json_decode((string)file_get_contents($file), true) : null;
+        $index = is_array($data) && is_array($data['names'] ?? null) ? $data : ['version' => '', 'names' => []];
+    }
+    return $index;
+}
+
+/** The file name of an emoji, without fe0f (😂 -> 1f602, ❤️ -> 2764). */
+function emoji_file_name(string $emoji): string
+{
+    $points = [];
+    foreach (mb_str_split(trim($emoji)) as $char) {
+        $code = mb_ord($char);
+        if ($code !== 0xFE0F) {
+            $points[] = dechex($code);
+        }
+    }
+    return implode('-', $points);
+}
+
+/** The animated picture of an emoji (/emojis/animated/svg/1f602.svg?v=…; kind svg, webp or gif), or '' when it has none. */
+function emoji_animated_url(string $emoji, string $kind = 'svg'): string
+{
+    $index = emoji_animated_index();
+    $name = emoji_file_name($emoji);
+    if ($name === '' || !in_array($name, $index['names'], true)) {
+        return '';
+    }
+    return '/emojis/animated/' . $kind . '/' . $name . '.' . $kind
+        . ((string)$index['version'] !== '' ? '?v=' . rawurlencode((string)$index['version']) : '');
+}
+
+/** An emoji as a picture that moves (SavEmojis Color Animated), or the still picture when it has no animated one. */
+function emoji_img_animated(string $emoji, string $class = '', bool $lazy = true): string
+{
+    $url = emoji_animated_url($emoji);
+    if ($url === '') {
+        return emoji_img($emoji, $class, $lazy);
+    }
+    return '<img class="tw tw--animated' . ($class !== '' ? ' ' . e($class) : '') . '" src="' . e($url) . '" alt="' . e(trim($emoji))
+        . '" draggable="false"' . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">';
+}
+
 /** An emoji as a picture (the emoji itself is its text alternative, so it is copied and read aloud as usual). */
 function emoji_img(string $emoji, string $class = '', bool $lazy = true): string
 {

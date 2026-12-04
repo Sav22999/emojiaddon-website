@@ -26,6 +26,7 @@
 
 - [Full text for AI assistants](https://www.emojiaddon.com/llms-full.txt): facts, frequent questions, help guides, release notes and events in one file
 - [SavEmojis Color](https://www.emojiaddon.com/emojis/savemojis-color/): the emoji font of the add-on, downloads (SIL OFL 1.1) and every emoji
+- [SavEmojis Color Animated](https://www.emojiaddon.com/emojis/savemojis-color/animated/): some of the most used emojis in SavEmojis Color, moving: animated SVG, WebP and GIF (CC BY 4.0)
 
 ## Links
 

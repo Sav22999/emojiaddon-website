@@ -164,7 +164,7 @@
 
         const big = el('button', 'emoji-big');
         big.type = 'button';
-        big.append(engine.img(currentEmoji, '', false));
+        big.append(engine.img(currentEmoji, '', false, true));
         big.title = S.copy || '';
         big.addEventListener('click', () => copy(currentEmoji));
         const section = el('p', 'emoji-detail-section', entry.sectionTitle);

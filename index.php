@@ -79,7 +79,7 @@ require EA_ROOT . '/include/header.php';
     <div class="hero-stage">
         <div class="popup-wrap">
         <div class="hero-float" aria-hidden="true">
-            <span class="orb"><?= emoji_img('😍') ?></span><span class="orb"><?= emoji_img('🎉') ?></span><span class="orb"><?= emoji_img('🦊') ?></span><span class="orb"><?= emoji_img('👍') ?></span><span class="orb"><?= emoji_img('🌈') ?></span>
+            <span class="orb"><?= emoji_img_animated('😍') ?></span><span class="orb"><?= emoji_img_animated('🎉') ?></span><span class="orb"><?= emoji_img('🦊') ?></span><span class="orb"><?= emoji_img_animated('👍') ?></span><span class="orb"><?= emoji_img('🌈') ?></span>
         </div>
         <div class="popup-frame glass" role="img" aria-label="<?= te('demo.label') ?>">
         <div class="popup" data-demo="readonly" inert>
@@ -138,7 +138,7 @@ require EA_ROOT . '/include/header.php';
 <?php if ($week): ?>
 <section class="wrap section--tight"<?= $event ? ' style="padding-top:0"' : '' ?>>
     <div class="week-banner glass" data-reveal>
-        <span class="orb" aria-hidden="true"><?= emoji_img((string)$week['emoji'], '', false) ?></span>
+        <span class="orb" aria-hidden="true"><?= emoji_img_animated((string)$week['emoji'], '', false) ?></span>
         <div class="week-banner-text">
             <p class="meta"><span class="tag tag--news"><?= te('week.title') ?></span></p>
             <h2><?= e($week['title']) ?></h2>
