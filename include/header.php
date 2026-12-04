@@ -103,6 +103,7 @@ $clientData = [
     <meta name="application-name" content="Emoji">
     <meta name="apple-mobile-web-app-title" content="Emoji">
     <meta name="theme-color" content="#ffcc4d">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/images/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">

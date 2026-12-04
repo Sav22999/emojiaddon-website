@@ -48,3 +48,7 @@ $smtp_from_name = "Emoji add-on";
 $savaccount_client_id = "";
 $savaccount_client_secret = "";     // secret: stays on the server, never in a page
 $savaccount_issuer = "https://www.savaccount.eu";
+// SavAccount addresses that are administrators: whoever signs in with SavAccount with one of these (verified) addresses
+// becomes the administrator with that address, created the first time. Keep them only here: this file is git-ignored.
+// Example: ["you@example.com"]. Empty: only the administrators who linked their SavAccount in Admin → Account.
+$savaccount_admin_emails = [];

@@ -459,10 +459,42 @@ function savaccount_identity(array $flow, string $code): array|string
     if (mb_strlen($email) > 255 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $email = '';
     }
-    return ['sub' => $claims['sub'], 'email' => $email];
+    // SavAccount verifies every address; an explicit "false" is still refused for the list of administrators
+    $verified = $email !== '' && ($claims['email_verified'] ?? true) !== false;
+    return ['sub' => $claims['sub'], 'email' => $email, 'verified' => $verified];
 }
 
 /* ---------- Administrators ---------- */
+
+/**
+ * The administrator for a SavAccount address of the private list (config savaccount_admin_emails): the one already
+ * holding that address, or a new one (username from the address, a random password nobody knows: SavAccount only).
+ * Null when the address is not in the list or not verified.
+ */
+function savaccount_admin_by_email(array $who): ?array
+{
+    $list = (array)($GLOBALS['ea_config']['savaccount_admin_emails'] ?? []);     // a list: config() returns text
+    if (empty($who['verified']) || $who['email'] === '' || !in_array($who['email'], $list, true)) {
+        return null;
+    }
+    $admin = db_row('SELECT * FROM ' . tbl('admins') . ' WHERE savaccount_email = ? AND savaccount_sub IS NULL', [$who['email']]);
+    if (!$admin) {
+        $base = substr(preg_replace('/[^a-z0-9._-]+/', '', strtolower(strstr($who['email'], '@', true))) ?: 'admin', 0, 32);
+        $base = strlen($base) < 3 ? 'admin-' . $base : $base;
+        $username = $base;
+        for ($n = 2; (int)db_value('SELECT COUNT(*) FROM ' . tbl('admins') . ' WHERE username = ?', [$username]); $n++) {
+            $username = $base . '-' . $n;
+        }
+        if (admin_create($username, bin2hex(random_bytes(24))) !== null) {
+            return null;
+        }
+        $admin = db_row('SELECT * FROM ' . tbl('admins') . ' WHERE username = ?', [$username]);
+    }
+    if (!$admin || !savaccount_link((int)$admin['id'], $who['sub'], $who['email'])) {
+        return null;
+    }
+    return savaccount_admin($who['sub']);
+}
 
 /** The administrator linked to this identifier, or null. */
 function savaccount_admin(string $sub): ?array

@@ -128,9 +128,10 @@ if ($link) {
     $finish('linked');
 }
 
-$admin = savaccount_admin($who['sub']);
+// linked before, or one of the addresses of the private list of administrators (credentials.php); anyone else learns
+// nothing about the administrators
+$admin = savaccount_admin($who['sub']) ?? savaccount_admin_by_email($who);
 if (!$admin) {
-    // never matched by email, never created: whoever this is, they learn nothing about the administrators
     $refuse('unknown', '');
 }
 if ($who['email'] !== '' && $who['email'] !== (string)$admin['savaccount_email']) {

@@ -10,6 +10,7 @@ declare(strict_types=1);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Back soon — Emoji add-on</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
     <style>
         html { color-scheme: light dark; }

@@ -38,6 +38,7 @@ function admin_head(string $title, bool $bare = false, string $refresh = ''): vo
     <meta http-equiv="refresh" content="0; url=<?= e($refresh) ?>">
 <?php endif; ?>
     <title><?= e($title) ?> — Emoji admin</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
     <script src="<?= e(asset('/js/theme.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(SAV_BASE) ?>sav.css" integrity="<?= e(SAV_CSS_SRI) ?>" crossorigin="anonymous">
