@@ -18,6 +18,10 @@ $page = [
     'description' => t('emojis.description', ['count' => $count]),
     'canonical' => '/emojis/',
     'menu' => 'emojis',
+    'breadcrumb' => [[t('emojis.title'), '/emojis/']],
+    'json_ld' => ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => t('emojis.title'),
+                  'description' => t('emojis.description', ['count' => $count]), 'url' => site_url('/emojis/'),
+                  'isPartOf' => ['@id' => site_url('/') . '#website']],
     'scripts' => ['/js/emoji-engine.js', '/js/emojis.js'],
     'client' => [
         'emojiData' => asset('/emojis/data/' . emoji_data_lang() . '.json'),
@@ -52,6 +56,7 @@ require EA_ROOT . '/include/header.php';
     <nav class="filter" style="margin:1.5rem 0 0" aria-label="<?= te('emojis.title') ?>">
         <sav-button size="sm" pill aria-current="page" href="/emojis/"><?= te('emojis.tab_all') ?></sav-button>
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/events/" icon="calendar-days"><?= te('emojis.tab_events') ?></sav-button>
+        <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/week/" icon="star"><?= te('emojis.tab_week') ?></sav-button>
 <?php if ($open): ?>
         <sav-button size="sm" pill appearance="ghost" variant="neutral" icon="lightbulb" data-suggest="new"><?= te('emojis.cta') ?></sav-button>
 <?php endif; ?>

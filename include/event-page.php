@@ -12,6 +12,10 @@ $page = [
     'description' => $event['intro'] !== '' ? $event['intro'] : t('events.page_description', ['event' => $event['title']]),
     'canonical' => '/emojis/events/' . $event['slug'] . '/',
     'menu' => 'emojis',
+    'breadcrumb' => [[t('nav.emojis'), '/emojis/'], [t('events.title'), '/emojis/events/'], [$event['title'], '/emojis/events/' . $event['slug'] . '/']],
+    'json_ld' => ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $event['title'],
+                  'description' => $event['intro'] !== '' ? $event['intro'] : t('events.page_description', ['event' => $event['title']]),
+                  'url' => site_url('/emojis/events/' . $event['slug'] . '/')],
 ];
 require EA_ROOT . '/include/header.php';
 ?>

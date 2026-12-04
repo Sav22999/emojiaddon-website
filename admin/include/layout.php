@@ -60,6 +60,7 @@ function admin_start(string $title, string $active, array $admin): void
         ],
         'Emojis' => [
             'events' => ['/admin/events/', 'calendar-days', 'Events'],
+            'emoji-week' => ['/admin/emoji-week/', 'star', 'Emoji of the week'],
             'suggestions' => ['/admin/suggestions/', 'lightbulb', 'Suggestions'],
             'emoji-data' => ['/admin/emoji-data/', 'database', 'Emoji data'],
         ],

@@ -1,6 +1,7 @@
 <?php
 /**
- * Creates the tables and fills them with the content of the old site and the starter set of events.
+ * Creates the tables and fills them with the content of the old site, the starter set of events and the candidates
+ * for the emoji of the week.
  * Safe to run again: it only adds what is missing.
  *
  *   php setup/install.php                     tables and content
@@ -26,7 +27,7 @@ try {
     exit(1);
 }
 echo 'Database: ' . db_driver() . "\n";
-echo "Tables ready. Added: {$report['posts']} posts, {$report['events']} events.\n";
+echo "Tables ready. Added: {$report['posts']} posts, {$report['events']} events, {$report['emoji_week']} candidates for the emoji of the week.\n";
 
 foreach ($argv as $argument) {
     if (!str_starts_with($argument, '--admin=')) {

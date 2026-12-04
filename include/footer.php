@@ -30,7 +30,7 @@ $social = [
                 <li><a href="/install/"><?= te('nav.install') ?></a></li>
                 <li><a href="/emojis/"><?= te('nav.emojis') ?></a></li>
                 <li><a href="/emojis/events/"><?= te('nav.events') ?></a></li>
-                <li><a href="/release-notes/"><?= te('nav.releases') ?></a></li>
+                <li><a href="/news/?type=release"><?= te('nav.releases') ?></a></li>
                 <li><a href="/help/"><?= te('nav.help') ?></a></li>
                 <li><a href="/news/"><?= te('nav.news') ?></a></li>
             </ul>
@@ -66,7 +66,7 @@ $social = [
 <?php endforeach; ?>
         </p>
 <?php endif; ?>
-        <p class="footer-small"><?= te('footer.version', ['version' => setting('addon_version')]) ?> · <?= te('footer.no_cookies') ?> <?= te('footer.icon_credit') ?></p>
+        <p class="footer-small"><?= te('footer.version', ['version' => setting('addon_version')]) ?> · <?= te('footer.no_cookies') ?> <?= te('footer.icon_credit') ?> <a href="https://github.com/Sav22999/emoji/releases/tag/savemojis-color-1.0" target="_blank" rel="noopener">SavEmojis Color</a> (CC BY 4.0). <?= te('footer.built_with') ?> <a href="https://www.savcomponents.com" target="_blank" rel="noopener">SavComponents</a>.</p>
     </div>
 </footer>
 </body>

@@ -526,8 +526,9 @@
   "title": "Change the emoji style",
   "version": null,
   "published_at": "2024-09-11 12:00:39",
-  "cover": null,
-  "content": "<p>You can change your emoji style (better, your <em>emoji font family</em>) in the add-on Settings. To open the Settings, please open the popup and click on the &#8220;gear&#8221; icon at the top-right of the popup.<br>You&#8217;ll get the Settings of the addon!</p>\n<p>Scroll to the &#8220;Emoji style&#8221; section and choose your favourite emoji style, that will be used in the entire Emoji add-on!</p>\n<figure><img src=\"/uploads/2024/09/emoji-style-settings.png\" alt=\"Emoji Settings &gt; Emoji style (font family)\" loading=\"lazy\"></figure>\n<p>You&#8217;ll be able to choose <em>SavEmojis Color</em> (the default since Emoji 4.0, made for the add-on), <em>Twemoji</em> (the ex-Twitter emoji family), <em>Noto Color Emoji</em> (the Google one), <em>OpenMoji (color)</em> and <em>OpenMoji (black)</em> which are open-source font families, and the last one is the <em>OS emoji font</em> which will use the default emoji font family of your OS (e.g. if you use Windows, it will be used the Microsoft emoji style; if you use macOS, it will be used the Apple emoji style; &#8230;)</p>"
+  "cover": "🎨",
+  "content": "<p>Emoji can draw the emojis in six styles. Open the popup, click the <strong>gear</strong> at the top right and look at <strong>Emoji style (font family)</strong>: every style shows the same emoji, so you can compare them at a glance. Click one and the whole popup changes at once.</p>\n<figure><img src=\"/images/screenshots/4.png\" alt=\"The settings of Emoji with the previews of the emoji styles and sizes\" loading=\"lazy\"></figure>\n<ul>\n<li><strong>SavEmojis Color</strong> — the default since Emoji 4.0: an open-source emoji style made for the add-on, soft and glossy, with every emoji of Unicode 18.0.</li>\n<li><strong>Twemoji</strong> — the flat style born at Twitter, maintained as open source.</li>\n<li><strong>Noto Color Emoji</strong> — the emojis of Google and Android.</li>\n<li><strong>OpenMoji (colour)</strong> and <strong>OpenMoji (black)</strong> — an open-source set drawn with outlines; the black one is in one colour.</li>\n<li><strong>System emojis</strong> — the emojis of your device (Apple on a Mac or iPhone, Microsoft on Windows…).</li>\n</ul>\n<p>Right below, <strong>Emojis size</strong> works the same way: five previews from very small to very big. Columns and rows adapt to the size you choose.</p>\n<p>The style changes only how emojis look <em>in the popup</em>: what you copy is the emoji itself, so the site or app where you paste it shows it in its own style.</p>",
+  "sync": "4.0"
  },
  {
   "type": "news",
@@ -623,11 +624,12 @@
   "type": "help",
   "slug": "how-to-enable-the-auto-insert-feature",
   "legacy_slug": null,
-  "title": "How to enable the “Auto-Insert” feature",
+  "title": "Insert emojis directly, without copy and paste",
   "version": null,
   "published_at": "2025-01-07 17:23:00",
-  "cover": null,
-  "content": "<p>Did you know you can <strong>insert emojis directly</strong> <strong>into focused</strong> input fields <strong>without having to copy and paste manually</strong>?</p>\n<p>To enable this functionality, simply turn on the “<em>Also insert directly the emoji</em>” option in the Settings.</p>\n<ul>\n<li>For <strong>Firefox</strong> users: activating this feature requires granting a <strong>new permission</strong>, as it’s necessary for inserting emojis directly into web pages (&#8220;Access your data for all websites&#8221;).</li>\n<li>For Chrome and Edge users: the feature works seamlessly without needing any additional permissions – although, you need to enable the option in Settings as well.</li>\n</ul>\n<figure><img src=\"/uploads/2025/01/auto-insert-in-settings.png\" alt=\"The “Also insert directly the emoji” option in the Settings\" loading=\"lazy\"></figure>\n<figure><img src=\"/uploads/2025/01/new-permission.png\" alt=\"The new permission requested by Firefox\" loading=\"lazy\"></figure>\n<p>Want to take it a step further? Combine the “Auto-Insert” feature with “<em>Keyboard Shortcuts</em>” to insert emojis effortlessly – <strong>no mouse needed!</strong></p>"
+  "cover": "⌨️",
+  "content": "<p>Emoji can <strong>type the emoji straight into the field you are writing in</strong>, besides copying it.</p>\n<ol>\n<li>Click in the text field of the page (a message, a post, a document).</li>\n<li>Open the popup, then the settings (the gear at the top right).</li>\n<li>Turn on <strong>Also insert directly the emoji</strong>.</li>\n</ol>\n<ul>\n<li><strong>Firefox</strong> asks for a permission the first time, because the add-on has to write into the page.</li>\n<li><strong>Chrome, Edge and Opera</strong> need no extra permission: the add-on writes only into the page you are on, at the moment you click an emoji.</li>\n<li><strong>Thunderbird</strong> asks for the permission to write in the messages you compose; the emoji goes into the message you are writing.</li>\n</ul>\n<p>Since Emoji 4.0 the emoji keeps the formatting of the text around it (bold, links, lists) and works in more editors. A few pages do not allow add-ons to write in them (the browser's own pages, the add-on stores): there the emoji is only copied, and the popup tells you so.</p>\n<p>Want to go faster? Combine it with the keyboard: see <a href=\"/help/use-emoji-with-the-keyboard/\">Use Emoji with the keyboard</a>.</p>",
+  "sync": "4.0"
  },
  {
   "type": "release",
@@ -648,5 +650,116 @@
   "published_at": "2026-12-03 12:00:00",
   "cover": "🎉",
   "content": "<p>Two years after the last refresh, the website of the Emoji add-on has been rebuilt from scratch. It no longer runs on WordPress: it is now a small, hand-written website, quicker to load and easier to keep up to date.</p>\n<h2>What is new</h2>\n<ul>\n<li><strong>All the emojis</strong>: <a href=\"/emojis/\">a page</a> with every emoji of the add-on, its names and its keywords, and the same search you find in the popup: keywords, colours such as <code>:red:</code> and genders such as <code>:woman:</code>.</li>\n<li><strong>Emojis by event</strong>: <a href=\"/emojis/events/\">the right emojis</a> for Christmas, Halloween, Easter, World Emoji Day and many more holidays and world days. When an event is near, you find it on the home page too.</li>\n<li><strong>Your suggestions</strong>: is an emoji or a keyword missing? Is something wrong? You can tell me from the emojis page, without leaving your name or your email address.</li>\n<li><strong>Release notes</strong>: <a href=\"/release-notes/\">every version</a> since 2019, on one page.</li>\n<li><strong>A new look</strong>: lighter, with a dark theme, and a home page that shows how the add-on searches.</li>\n</ul>\n<h2>What has not changed</h2>\n<p>The website still does not track you: no analytics, no advertising, no profiling cookies. The <a href=\"/privacy/\">privacy policy</a> explains it in a few lines.</p>\n<p>The old addresses keep working too: a link to an article or to a release note of the previous website brings you to its new place.</p>\n<h2>A promise kept</h2>\n<p>For the fifth birthday of the add-on I wrote that I was planning <em>“a new section in the website where you can see the list of the emojis present in the add-on, where you can also suggest new emojis, new keywords, and also issues”</em>. Here it is.</p>\n<p>If you find something that does not work, <a href=\"/help/\">write to me</a>. Enjoy! 🎉</p>"
+ },
+ {
+  "type": "release",
+  "slug": "emoji-4-0",
+  "legacy_slug": null,
+  "title": "Emoji 4.0",
+  "version": "4.0",
+  "published_at": "2026-12-03 23:00:00",
+  "cover": null,
+  "content": "<p><strong>A brand-new Emoji 🎉</strong> — the biggest update since the first release.</p>\n<ul>\n<li>A new look, with light, dark or system theme, and previews to choose the emoji style and size</li>\n<li>A new emoji style made for the add-on: <strong>SavEmojis Color</strong>, an open-source emoji font with every emoji of Unicode 18.0 — it is the default, and Twemoji, Noto Color Emoji, OpenMoji and the system emojis are still there</li>\n<li>A new icon, in the SavEmojis Color style (the old one is still among the icons in the settings)</li>\n<li>All the emojis up to Emoji 17.0, also in the Twemoji style, and Noto Color Emoji with Emoji 18.0</li>\n<li>Better search: the best matches first, and many more keywords in every language</li>\n<li>Names of the emojis in your language for Catalan, Croatian, Hebrew, Korean, Turkish, Vietnamese and more</li>\n<li>More emojis with skin tones (couples, ninja, people wrestling…): right-click an emoji with the dot</li>\n<li>Most used emojis sorted by how often you use them</li>\n<li>The keyboard works everywhere: Tab and the arrows move between the emojis</li>\n<li>Inserting directly keeps the formatting of the text and works in more editors, with fewer permissions</li>\n<li>Faster: the popup loads only your language</li>\n<li>One version for Firefox, Chrome, Edge, Opera and Thunderbird</li>\n</ul>\n<p>Discover the new website, and the <a href=\"https://github.com/Sav22999/emoji/releases/tag/savemojis-color-1.0\">SavEmojis Color font</a> to use it everywhere.</p>",
+  "emoji_standard": "17.0",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "choose-the-skin-tone",
+  "legacy_slug": null,
+  "title": "Choose the skin tone of an emoji",
+  "version": null,
+  "published_at": "2026-12-10 12:00:00",
+  "cover": "✋",
+  "content": "<p>Emojis of people and hands come in six tones: the default yellow and five skin tones. Emoji 4.0 has them for many more emojis, couples and families included.</p>\n<ul>\n<li><strong>For one emoji</strong>: the emojis with tones have a small dot in the corner. <strong>Right-click</strong> one (or long-press it, or press the context-menu key when it is selected) and pick the tone you want.</li>\n<li><strong>For all of them</strong>: in the settings, choose your <strong>Skin tone</strong>. Every emoji with tones will use it, and you can still pick another one with a right-click.</li>\n</ul>\n<figure><img src=\"/images/screenshots/3.png\" alt=\"The skin tones of an emoji, opened with a right click\" loading=\"lazy\"></figure>\n<p>With the keyboard: the arrows move between the tones, Enter picks one and Esc goes back to the emoji.</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "copy-several-emojis-at-once",
+  "legacy_slug": null,
+  "title": "Copy several emojis at once",
+  "version": null,
+  "published_at": "2026-12-18 12:00:00",
+  "cover": "📋",
+  "content": "<p>Need a whole row of emojis, like 🎉🥳🎂? Turn on <strong>Multi-copy</strong> in the settings.</p>\n<ol>\n<li>Open the settings (the gear at the top right) and turn on <strong>Multi-copy</strong>.</li>\n<li>Click the emojis one after the other: each one is added to the list at the bottom of the popup, and the whole list is in your clipboard every time.</li>\n<li>Paste wherever you want.</li>\n</ol>\n<p>Turn on <strong>Insert a space between emojis</strong> if you want them separated. Multi-copy and <em>Close the pop-up after emoji is copied</em> cannot be on together: the popup would close after the first emoji.</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "manage-your-most-used-emojis",
+  "legacy_slug": null,
+  "title": "Manage your most used emojis",
+  "version": null,
+  "published_at": "2026-12-22 12:00:00",
+  "cover": "🕒",
+  "content": "<p>The first tab of the popup (the clock) shows the emojis you use the most, <strong>sorted by how often you use them</strong>: the more you pick an emoji, the higher it goes. They are saved in your browser account, so they follow you on your other computers too.</p>\n<ul>\n<li><strong>Remove one</strong>: open the tab, click the <strong>bin</strong> next to the search field, then click the emojis you want to remove. Click <strong>Finish</strong> when you are done.</li>\n<li><strong>Remove all</strong>: in the same mode, <strong>Clear the most used emojis</strong> empties the list (it asks before doing it).</li>\n</ul>\n<p>Emoji keeps up to 120 emojis in the list. Nothing leaves your browser: see the <a href=\"/privacy/\">privacy policy</a>.</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "use-emoji-with-the-keyboard",
+  "legacy_slug": null,
+  "title": "Use Emoji with the keyboard",
+  "version": null,
+  "published_at": "2026-12-06 12:00:00",
+  "cover": "⌨️",
+  "content": "<p>You can do everything without the mouse.</p>\n<ul>\n<li><strong>Open the popup</strong>: Ctrl + Alt + A (⌘ + ⌥ + A on a Mac). On Firefox and Thunderbird you can change it in the settings of Emoji; on Chrome, Edge and Opera open <code>chrome://extensions/shortcuts</code> (or <code>edge://extensions/shortcuts</code>).</li>\n<li><strong>Search</strong>: the search field is ready as soon as the popup opens. Type and press <strong>Enter</strong> or <strong>↓</strong> to go to the results.</li>\n<li><strong>Move between emojis</strong>: <strong>Tab</strong> and <strong>Shift + Tab</strong> go one by one, the <strong>arrows</strong> move in the grid, <strong>Home</strong> and <strong>End</strong> jump to the first and the last.</li>\n<li><strong>Change section</strong>: on the row of sections, the left and right arrows.</li>\n<li><strong>Copy</strong>: Enter or Space on an emoji. With <a href=\"/help/how-to-enable-the-auto-insert-feature/\">direct insert</a> on, it is also typed where you were writing.</li>\n<li><strong>Skin tones</strong>: the context-menu key (or Shift + F10) on an emoji with the dot; Esc closes them.</li>\n<li><strong>Close</strong>: Esc closes the settings, the tones and the edit mode; another Esc closes the popup.</li>\n</ul>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "search-tips",
+  "legacy_slug": null,
+  "title": "Find any emoji in a second",
+  "version": null,
+  "published_at": "2026-12-14 12:00:00",
+  "cover": "🔎",
+  "content": "<p>The search of Emoji understands more than names.</p>\n<ul>\n<li><strong>Words</strong>: <code>happy</code>, <code>cat</code>, <code>party</code>, <code>rain</code>… Every emoji has many keywords, in your language too.</li>\n<li><strong>Colours</strong>: write the colour between colons: <code>:red:</code>, <code>:blue:</code>, <code>:yellow:</code>, <code>:green:</code>, <code>:purple:</code>, <code>:black:</code>…</li>\n<li><strong>People</strong>: <code>:person:</code>, <code>:man:</code>, <code>:woman:</code>, also together with a word (<code>:woman: doctor</code>).</li>\n<li><strong>Short names</strong>: many emojis have the names used in chats, like <code>:smile:</code> or <code>:thumbsup:</code>.</li>\n</ul>\n<p>The best matches come first: an emoji whose name is exactly your word, then the names that start with it, then the keywords. Click any section icon to go back to browsing; you can also try the search on the website, in <a href=\"/emojis/\">All the emojis</a>.</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "back-up-and-move-your-settings",
+  "legacy_slug": null,
+  "title": "Back up or move your settings",
+  "version": null,
+  "published_at": "2027-01-04 12:00:00",
+  "cover": "💾",
+  "content": "<p>Your settings and your most used emojis are saved in your browser account. To keep a copy, or to move them to another browser:</p>\n<ol>\n<li>Open the settings and scroll to <strong>Your data</strong>.</li>\n<li><strong>Export…</strong> copies everything to the clipboard as text: paste it in a note or a file.</li>\n<li>In the other browser, <strong>Import…</strong>, paste the text and confirm.</li>\n</ol>\n<p>The format is the same since Emoji 3, so an old copy still works. <strong>Reset settings</strong> brings back the defaults, <strong>Clear all data</strong> also forgets the most used emojis (both ask before doing it).</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "use-emoji-in-thunderbird",
+  "legacy_slug": null,
+  "title": "Use Emoji in Thunderbird",
+  "version": null,
+  "published_at": "2027-01-11 12:00:00",
+  "cover": "✉️",
+  "content": "<p>Emoji works in <strong>Thunderbird</strong> too, in the main window and in the window where you write a message.</p>\n<ol>\n<li>Install it from <a href=\"https://addons.thunderbird.net/en-GB/thunderbird/addon/emoji-sav/\" target=\"_blank\" rel=\"noopener\">Thunderbird add-ons</a>.</li>\n<li>In the window where you write, click the Emoji button in the toolbar of the message.</li>\n<li>Click an emoji: it is copied; with <a href=\"/help/how-to-enable-the-auto-insert-feature/\">direct insert</a> on (Thunderbird asks for the permission once), it goes straight into the message.</li>\n</ol>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "choose-the-icon-of-emoji",
+  "legacy_slug": null,
+  "title": "Choose the icon of Emoji",
+  "version": null,
+  "published_at": "2027-01-18 12:00:00",
+  "cover": "😛",
+  "content": "<p>Emoji 4.0 has a new icon, the 😛 face drawn in the SavEmojis Color style. Prefer another one? In the settings, under <strong>Extension icon</strong>, choose among 14 icons: other emojis, a one-colour face for dark or light toolbars, and the classic Twemoji face of the previous versions. The icon in the toolbar changes at once.</p>",
+  "sync": "4.0"
+ },
+ {
+  "type": "help",
+  "slug": "install-savemojis-color",
+  "legacy_slug": null,
+  "title": "Use the SavEmojis Color emojis everywhere",
+  "version": null,
+  "published_at": "2026-12-28 12:00:00",
+  "cover": "🎨",
+  "content": "<p><strong>SavEmojis Color</strong> is the emoji style of Emoji 4.0, and it is free and open source: you can use it on your computer and on your website too. It has every emoji of Unicode 18.0, skin tones and flags included.</p>\n<ul>\n<li><strong>Download</strong> it from <a href=\"https://github.com/Sav22999/emoji/releases/tag/savemojis-color-1.0\" target=\"_blank\" rel=\"noopener\">its page on GitHub</a>: the TTF and OTF fonts, the web fonts and all the drawings in SVG.</li>\n<li><strong>On Windows</strong>: right-click <code>SavEmojisColor.ttf</code> → Install. <strong>On macOS</strong>: double-click it → Install Font. <strong>On Linux</strong>: copy it to <code>~/.local/share/fonts</code>.</li>\n<li><strong>On a website</strong>: add the WOFF2 file with <code>@font-face</code> and put <code>'SavEmojis Color'</code> first in the font list of your emojis.</li>\n</ul>\n<p>The fonts are under the SIL Open Font License 1.1 and the drawings under CC BY 4.0: free to use and share, also in your projects, with a credit to \"SavEmojis by Saverio Morelli\".</p>",
+  "sync": "4.0"
  }
 ]

@@ -330,6 +330,10 @@ function emoji_data_status(): array
 {
     $status = [];
     foreach (glob(emoji_data_dir() . '/*.json') ?: [] as $file) {
+        // only the datasets of the languages (unicode.json is the official data of the emoji of the week)
+        if (!preg_match('/^[a-z]{2}(-[A-Z]{2})?$/', basename($file, '.json'))) {
+            continue;
+        }
         $data = json_decode((string)file_get_contents($file), true);
         if (is_array($data)) {
             $status[basename($file, '.json')] = ['count' => (int)($data['count'] ?? 0), 'version' => (string)($data['version'] ?? ''), 'generated' => (string)($data['generated'] ?? '')];

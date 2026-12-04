@@ -25,6 +25,7 @@ require EA_ROOT . '/include/header.php';
     <nav class="filter" style="margin:1.5rem 0 0" aria-label="<?= te('emojis.title') ?>">
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/" icon="search"><?= te('emojis.tab_all') ?></sav-button>
         <sav-button size="sm" pill aria-current="page" href="/emojis/events/"><?= te('emojis.tab_events') ?></sav-button>
+        <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/week/" icon="star"><?= te('emojis.tab_week') ?></sav-button>
     </nav>
 </header>
 

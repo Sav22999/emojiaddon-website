@@ -1,10 +1,12 @@
 {
   "name": "English",
   "dir": "ltr",
+  "locale": "en_US",
   "meta": {
     "title": "Emoji add-on — every emoji, one click away in your browser",
     "description": "Emoji is the free, open-source add-on for Firefox, Chrome and Edge: search every emoji by keyword, colour or gender and copy or insert it with one click. No data collected.",
-    "suffix": "Emoji add-on"
+    "suffix": "Emoji add-on",
+    "og_alt": "Emoji, the free add-on to search and use emojis in your browser: the popup with its search and the SavEmojis Color emojis"
   },
   "nav": {
     "label": "Main",
@@ -130,10 +132,10 @@
     "shots_title": "Light, dark, your way",
     "shots_lead": "A clean popup that opens from the toolbar of your browser and gets out of the way as soon as you are done.",
     "shots": [
-      "The Emoji popup: the search box, the sections and the most used emojis",
+      "The Emoji popup: the search box, the sections and the smileys",
       "The Emoji popup with the dark theme",
-      "Skin tones available for a Santa Claus emoji",
-      "The settings: theme, language, columns, rows and emoji size"
+      "Choosing the skin tone of an emoji with a right click",
+      "The settings: theme, language, emoji style and size, columns, rows and skin tone"
     ],
     "shots_label": "Screenshots of the add-on",
     "news_eyebrow": "What's new",
@@ -251,7 +253,7 @@
     "faq": [
       {
         "q": "How do I insert an emoji directly, without copy and paste?",
-        "a": "Open the settings of the add-on and turn on “Also insert directly the emoji”. On Firefox the browser asks for a new permission, needed to write into web pages. <a href=\"/help/how-to-enable-the-auto-insert-feature/\">Read the guide</a>."
+        "a": "Open the settings of the add-on and turn on “Also insert directly the emoji”. Firefox and Thunderbird ask for a permission the first time; Chrome, Edge and Opera need none. <a href=\"/help/how-to-enable-the-auto-insert-feature/\">Read the guide</a>."
       },
       {
         "q": "Can I change how the emojis look?",
@@ -272,6 +274,22 @@
       {
         "q": "My language is missing. Can I help?",
         "a": "Yes, and thank you! Emoji is translated by volunteers on Crowdin. <a href=\"/help/how-to-translate-the-add-on/\">Read how to translate the add-on</a>."
+      },
+      {
+        "q": "What is SavEmojis Color?",
+        "a": "It is the emoji style of Emoji since version 4.0: an open-source emoji font made for the add-on, with every emoji of Unicode 18.0. It is free to use on your computer and on your website too. <a href=\"/help/install-savemojis-color/\">Read how to use it everywhere</a>."
+      },
+      {
+        "q": "How do I choose the skin tone of an emoji?",
+        "a": "Right-click an emoji with the small dot and pick a tone, or choose a skin tone for all of them in the settings. <a href=\"/help/choose-the-skin-tone/\">Read the guide</a>."
+      },
+      {
+        "q": "Does Emoji work in Thunderbird?",
+        "a": "Yes: install it from Thunderbird add-ons and use it in the window where you write your messages. <a href=\"/help/use-emoji-in-thunderbird/\">Read the guide</a>."
+      },
+      {
+        "q": "Can I change the icon of the add-on?",
+        "a": "Yes: the settings have 14 icons, among them the classic Twemoji face of the previous versions. <a href=\"/help/choose-the-icon-of-emoji/\">Read the guide</a>."
       }
     ],
     "contact_title": "Haven't found your answer?",
@@ -288,6 +306,7 @@
     "tab_all": "Everything",
     "tab_news": "News",
     "tab_release": "Release notes",
+    "loading": "Loading more posts…",
     "tab_help": "Guides",
     "empty_title": "Nothing here yet",
     "empty_text": "New posts will show up here.",
@@ -398,8 +417,9 @@
     "love": "love",
     "by": "by",
     "no_cookies": "This website does not track you and does not use cookies to profile you.",
-    "icon_credit": "Emojis: SavEmojis Color, the emoji style of the add-on (CC BY 4.0).",
-    "version": "Version {version}"
+    "icon_credit": "Emojis drawn with the open-source emoji style of the add-on,",
+    "version": "Version {version}",
+    "built_with": "Interface made with"
   },
   "emojis": {
     "title": "All the emojis",
@@ -408,6 +428,7 @@
     "facts": "{count} emojis · Emoji {standard} · add-on {version}",
     "tab_all": "All emojis",
     "tab_events": "By event",
+    "tab_week": "Emoji of the week",
     "search_label": "Search the emojis",
     "sections_label": "Sections",
     "results": "{count} results",
@@ -486,5 +507,49 @@
     "page_description": "The emojis for {event}, all available in the Emoji add-on: click to copy.",
     "more": "More events",
     "click_hint": "Click an emoji to copy it."
+  },
+  "week": {
+    "title": "Emoji of the week",
+    "description": "Every week one emoji of the add-on, picked for the time of the year: a curiosity, its official Unicode name, how to find it in the add-on and how other emoji fonts draw it.",
+    "lead": "Every Monday a new emoji, picked for the time of the year: a curiosity about it, its official data, how to find it in the add-on and how other emoji fonts draw it.",
+    "page_title": "{name}, emoji of week {number} of {year}",
+    "page_description": "{name} {emoji} was the emoji of the week {dates}: a curiosity, its official Unicode name, its shortcut in the Emoji add-on and how other emoji fonts draw it.",
+    "this_week": "This week",
+    "week_label": "Week {number}",
+    "week_short": "Week {number}, {year}",
+    "copy": "Copy the emoji",
+    "share": "Copy the link",
+    "curiosity": "Did you know?",
+    "no_curiosity": "No story for this one yet — but the facts are official.",
+    "facts": "The official data",
+    "fact_name": "Unicode name",
+    "fact_codepoints": "Code points",
+    "fact_since": "Emoji since",
+    "fact_category": "Category",
+    "facts_source": "From the Unicode Consortium (emoji-test.txt, Unicode {version}).",
+    "addon": "Find it in the add-on",
+    "addon_both": "Type {alias} or {keywords} in the search of the add-on.",
+    "addon_alias": "Type {alias} in the search of the add-on.",
+    "addon_keywords": "Type {keywords} in the search of the add-on.",
+    "addon_or": "or",
+    "addon_none": "Look for it in the add-on by its name.",
+    "try": "Try it here",
+    "fonts": "How it looks in other fonts",
+    "fonts_lead": "The same emoji, drawn by different artists. The add-on can show emojis in each of these styles: choose one in its settings.",
+    "font_savemojis_note": "The style of the add-on and of this site",
+    "font_system": "Your device",
+    "font_system_note": "Your system’s own emoji font draws this one, so it changes from device to device.",
+    "font_by": "By {author} · {licence}",
+    "font_alt": "{emoji} in {font}",
+    "fonts_privacy": "These pictures are stored on this site: your browser does not contact anyone else to show them.",
+    "archive": "Past emojis of the week",
+    "archive_empty": "The archive starts now: come back next Monday for a new emoji.",
+    "empty_title": "No emoji yet",
+    "empty_text": "The first emoji of the week is on its way.",
+    "newer": "Newer",
+    "older": "Older",
+    "back": "This week’s emoji",
+    "home_text": "Picked for the time of the year, with a curiosity about it.",
+    "home_cta": "See why"
   }
 }

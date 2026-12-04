@@ -16,6 +16,8 @@ $projects = [
     ['Sav PDF Viewer', 'https://www.savpdfviewer.com', '/images/projects/sav-pdf-viewer.png'],
     ['Accented Letters', 'https://addons.mozilla.org/firefox/addon/accented-letters/', '/images/projects/accented-letters.svg'],
     ['Limite', 'https://addons.mozilla.org/firefox/addon/limite/', '/images/projects/limite.png'],
+    ['Illerom', 'https://www.illerom.eu', '/images/projects/illerom.svg'],
+    ['SavOffice', 'https://www.illerom.eu/savoffice/', '/images/projects/savoffice.png'],
 ];
 
 $page = [

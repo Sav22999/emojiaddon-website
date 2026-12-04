@@ -58,7 +58,7 @@ admin_head('Setup', true);
 <?php elseif ($key === ''): ?>
         <sav-alert variant="warning" heading="Setup key missing">Write a long random string in <code>$setup_key</code> inside <code>include/credentials.php</code>, then reload this page.</sav-alert>
 <?php else: ?>
-        <p class="footnote">This creates the tables (<?= e(db_driver()) ?>), imports the release notes and articles of the old site, adds the starter set of events and creates your account.</p>
+        <p class="footnote">This creates the tables (<?= e(db_driver()) ?>), imports the release notes and articles of the old site, adds the starter set of events and the candidates for the emoji of the week, and creates your account.</p>
 <?php admin_errors($errors); ?>
         <sav-input label="Setup key" name="setup_key" type="password" required help="The value of $setup_key in include/credentials.php"></sav-input>
         <sav-input label="Username" name="username" required autocomplete="username" value="<?= e(post_param('username')) ?>"></sav-input>

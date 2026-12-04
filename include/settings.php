@@ -14,9 +14,11 @@ function settings_schema(): array
 {
     return [
         // The add-on
-        'addon_version' => ['3.26', 'addon', 'text', 'Current version', 'Shown on the home page and in the footer. Publishing a release note can update it for you.'],
-        'emoji_standard' => ['15.1', 'addon', 'text', 'Emoji standard', 'The Unicode Emoji version the add-on covers, e.g. 15.1.'],
+        'addon_version' => ['4.0', 'addon', 'text', 'Current version', 'Shown on the home page and in the footer. Publishing a release note can update it for you.'],
+        'emoji_standard' => ['17.0', 'addon', 'text', 'Emoji standard', 'The Unicode Emoji version the add-on covers, e.g. 15.1.'],
         'emojis_count' => ['1,900+', 'addon', 'text', 'Number of emojis', ''],
+        // not shown in the portal: the updates of setup/seed/posts.json already applied (posts_sync_seed)
+        'seed_synced' => ['', 'internal', 'textarea', 'Seed updates applied', ''],
         'languages_count' => ['31', 'addon', 'text', 'Languages', 'How many languages the add-on is translated into.'],
         'users_total' => ['40,000+', 'addon', 'text', 'Users (all stores)', 'The sum of the installs in every store.'],
         'rating_avg' => ['4.8', 'addon', 'text', 'Average rating', 'Out of 5, with a dot: 4.8'],

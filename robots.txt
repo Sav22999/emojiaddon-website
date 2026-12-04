@@ -4,3 +4,5 @@ Disallow: /api/
 Disallow: /errors/
 
 Sitemap: https://www.emojiaddon.com/sitemap.xml
+
+# Short and full descriptions of the site for AI assistants: /llms.txt, /llms-full.txt

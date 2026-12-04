@@ -10,14 +10,15 @@ The interface is made with [SavComponents](https://www.savcomponents.com) (Glass
 | Path | What it is |
 |---|---|
 | `index.php`, `install/`, `help/`, `news/`, `release-notes/`, `donate/`, `newsletter/`, `privacy/` | The pages: one folder each |
-| `emojis/` | "All the emojis" (the add-on's emojis, with its search) and `emojis/events/` ("Emojis by event") |
+| `emojis/` | "All the emojis" (the add-on's emojis, with its search), `emojis/events/` ("Emojis by event") and `emojis/week/` ("Emoji of the week") |
 | `emojis/data/<lang>.json` | The emojis, built from the add-on (see below) |
+| `emojis/data/unicode.json` | The official data of every emoji (CLDR name, code points, Emoji version, category), for the emoji of the week: `php setup/build-unicode.php <path of emoji-test.txt>` |
 | `emojis/svg/` | SavEmojis Color pictures of every emoji, used everywhere on the site (`php setup/build-emoji-svg.php ../emoji-savemojis/savemojis/svg 1.0`, from the add-on repository, branch `savemojis-color`) |
-| `admin/` | The admin portal: release notes, news, help articles, media, events, suggestions, emoji data, settings |
+| `admin/` | The admin portal: release notes, news, help articles, media, events, emoji of the week, suggestions, emoji data, settings |
 | `api/` | `releases/` (release notes as JSON), `suggest/` and `challenge/` (the suggestion form) |
-| `include/` | Shared code: database, settings, posts, events, suggestions, mail, header and footer |
+| `include/` | Shared code: database, settings, posts, events, emoji of the week, suggestions, mail, header and footer |
 | `lang/en.json` | Every word of the interface |
-| `route.php` | Single posts, events, the feed, the sitemap and the redirects from the old WordPress addresses |
+| `route.php` | Single posts, events, the emojis of past weeks, the feed, the sitemap and the redirects from the old WordPress addresses |
 | `setup/` | Installation and the script that builds the emoji data |
 | `uploads/` | Images of the posts (the ones of the old site kept their `year/month/` path) |
 | `_wordpress-old/` | The old WordPress site, kept aside and git-ignored. Delete it when the new site is live |
@@ -42,10 +43,11 @@ Requirements: PHP 8.1 or newer with PDO (MySQL), mbstring, intl, dom and fileinf
    database (the same one of the old site is fine: the tables of this site start with `ea_`), a long random
    `$setup_key`, and the SMTP account for the notifications.
 3. Open `https://www.emojiaddon.com/admin/setup/`: it creates the tables, imports the 64 posts of the old site plus the one about the new site
-   and the starter set of events, and creates your account. It asks for the `$setup_key` and stops working once
+   the starter set of events and the candidates for the emoji of the week, and creates your account. It asks for the `$setup_key` and stops working once
    an administrator exists.
 4. In the portal go through **Settings** (numbers of the stores, links, the address for suggestion emails).
-5. Check that `uploads/` and `emojis/data/` are writable by PHP (media uploads, emoji data updates).
+5. Check that `uploads/` and `emojis/data/` are writable by PHP (media uploads, emoji data updates, the pictures of
+   the emoji of the week in `uploads/emoji-fonts/`), and that PHP can make HTTPS requests (curl, or `allow_url_fopen`).
 
 The old WordPress tables (`wp_emoji_*`) are not used by this site: remove them only after checking that the new
 site works, and after exporting the newsletter subscribers (see below).
@@ -84,6 +86,30 @@ Admin → Events. Each event has its emojis (only the ones the add-on has are ke
 relative to Easter, the n-th weekday of a month, or one exact date for holidays that follow another calendar —
 those (Lunar New Year, Hanukkah, Diwali in the starter set) need their next date every year, and the dashboard
 reminds you when one is over. While an event is on, it is shown on the home page.
+
+## Emoji of the week
+
+`/emojis/week/` shows one emoji every ISO week (`2026-W49`), with a card on the home page; past weeks stay at
+`/emojis/week/2026-w48/` (future weeks are not public). Each week has a curiosity, the official Unicode data
+(`emojis/data/unicode.json`), the `:alias:` and the keywords that find it in the add-on (checked against the same
+search as the popup) and how SavEmojis Color, the visitor's own system, Twemoji, Noto Color Emoji and OpenMoji draw it.
+
+- **Election.** When a page needs the current week and it has no emoji yet, one is elected from the pool and stored:
+  first the candidates of the events happening that week, then the ones of its month, then any; never one used
+  within 26 weeks, and one never used if possible. The draw depends only on the week and the database, so two
+  requests at the same moment agree (the unique key on the week settles the rest).
+- **Pool.** The candidates live in the table `ea_emoji_week_pool`, filled by the setup from
+  `setup/seed/emoji-week.json` (each with its curiosity, months and event slugs). Admin → Emoji of the week: edit or add
+  candidates, change the emoji or the curiosity of this week and of the next ones, elect one again, or elect the next
+  weeks early to check them. When a week is elected its curiosity is copied there, so past pages never change by themselves.
+- **Other fonts.** The server downloads the pictures of Twemoji, Noto Color Emoji and OpenMoji once, when an emoji is
+  elected, into `uploads/emoji-fonts/` (git-ignored), after checking that they are plain SVG drawings; pages serve them
+  from there, so visitors' browsers never contact anyone else. A set that cannot be downloaded is not shown and is
+  tried again after a day. The versions are pinned in `include/emoji-fonts.php`.
+- **A site installed before this feature:** open Admin → Emoji of the week once (it offers to create the two tables),
+  or run `php setup/install.php`.
+- **After a new Emoji version:** download the new `emoji-test.txt` from https://unicode.org/Public/emoji/latest/ and run
+  `php setup/build-unicode.php emoji-test.txt`; update the versions in `include/emoji-fonts.php` when the sets catch up.
 
 ## Languages
 

@@ -20,7 +20,8 @@ function media_list(int $limit = 400): array
     }
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(media_root(), FilesystemIterator::SKIP_DOTS));
     foreach ($iterator as $file) {
-        if ($file->isFile() && preg_match('/\.(png|jpe?g|gif|webp|svg)$/i', $file->getFilename())) {
+        // uploads/emoji-fonts/ is the cache of the emoji of the week, not media
+        if ($file->isFile() && preg_match('/\.(png|jpe?g|gif|webp|svg)$/i', $file->getFilename()) && !str_contains($file->getPathname(), DIRECTORY_SEPARATOR . 'emoji-fonts' . DIRECTORY_SEPARATOR)) {
             $files[] = [
                 'url' => '/uploads/' . str_replace(DIRECTORY_SEPARATOR, '/', substr($file->getPathname(), strlen(media_root()) + 1)),
                 'name' => $file->getFilename(),

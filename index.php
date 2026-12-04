@@ -5,12 +5,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/include/app.php';
 require_once EA_ROOT . '/include/events.php';
+require_once EA_ROOT . '/include/emoji-week.php';
 
 $facts = addon_facts();
 $latestRelease = posts_find(['type' => 'release', 'limit' => 1])[0] ?? null;
 $latestNews = posts_find(['type' => ['news', 'help'], 'limit' => 3]);
 $events = events_on_home();
 $event = $events[0] ?? null;
+$week = emoji_week_current();
 
 // features: the four big ones first, then the others
 $wide = ['search', 'insert', 'custom', 'safe'];
@@ -42,7 +44,17 @@ $page = [
         'softwareVersion' => $facts['version'],
         'url' => site_url('/'),
         'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
-        'author' => ['@type' => 'Person', 'name' => 'Saverio Morelli', 'url' => 'https://www.saveriomorelli.com'],
+        'author' => ['@id' => site_url('/') . '#author'],
+        'description' => t('meta.description'),
+        'image' => site_url('/images/icon-512.png'),
+        'screenshot' => array_map(static fn($i) => site_url("/images/screenshots/$i.png"), [1, 2, 3, 4]),
+        'installUrl' => array_values(array_filter([setting('firefox_url'), setting('chrome_url'), setting('edge_url')])),
+        'featureList' => ['Search every emoji by keyword, colour or gender', 'Copy or insert an emoji with one click',
+                          'Skin tones', 'Most used emojis', 'Emoji styles: SavEmojis Color, Twemoji, Noto Color Emoji, OpenMoji',
+                          'Light and dark theme', 'Translated into 30+ languages', 'No data collected'],
+        'isAccessibleForFree' => true,
+        'license' => 'https://www.mozilla.org/MPL/2.0/',
+        'codeRepository' => setting('github_url'),
     ],
 ];
 require EA_ROOT . '/include/header.php';
@@ -121,6 +133,20 @@ require EA_ROOT . '/include/header.php';
 </section>
 <?php endif; ?>
 
+<?php if ($week): ?>
+<section class="wrap section--tight"<?= $event ? ' style="padding-top:0"' : '' ?>>
+    <div class="week-banner glass" data-reveal>
+        <span class="orb" aria-hidden="true"><?= emoji_img((string)$week['emoji'], '', false) ?></span>
+        <div class="week-banner-text">
+            <p class="meta"><span class="tag tag--news"><?= te('week.title') ?></span></p>
+            <h2><?= e($week['title']) ?></h2>
+            <p><?= te('week.home_text') ?></p>
+        </div>
+        <sav-button appearance="soft" href="/emojis/week/" icon-end="arrow-right"><?= te('week.home_cta') ?></sav-button>
+    </div>
+</section>
+<?php endif; ?>
+
 <section class="wrap section--tight">
     <div class="stats glass" data-reveal>
         <p class="stat"><b><?= e($facts['users']) ?></b><span><?= te('home.stats.users') ?></span></p>
@@ -195,7 +221,7 @@ require EA_ROOT . '/include/header.php';
             </header>
             <div class="prose prose--compact"><?= twemojify($latestRelease['content']) ?></div>
             <footer class="button-row">
-                <sav-button appearance="soft" href="/release-notes/" icon-end="arrow-right"><?= te('home.all_releases') ?></sav-button>
+                <sav-button appearance="soft" href="/news/?type=release" icon-end="arrow-right"><?= te('home.all_releases') ?></sav-button>
             </footer>
         </article>
 <?php endif; ?>

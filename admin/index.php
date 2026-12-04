@@ -6,6 +6,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/include/layout.php';
 
 $admin = admin_require();
+$synced = posts_sync_seed();       // new release notes and guides uploaded with the site (setup/seed/posts.json)
 $counts = suggestions_counts();
 $latest = posts_find(['type' => 'release', 'limit' => 1])[0] ?? null;
 $drafts = posts_find(['public' => false, 'status' => 'draft', 'limit' => 5]);

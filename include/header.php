@@ -18,6 +18,8 @@ $page = ($page ?? []) + [
     'scripts' => [],
     'english_only' => false,
     'json_ld' => null,
+    'og_image_alt' => '',
+    'breadcrumb' => [],          // [[name, path], ...] after Home: BreadcrumbList for search engines
 ];
 
 send_security_headers();
@@ -26,13 +28,33 @@ $lang = current_lang();
 $fullTitle = $page['title'] !== '' ? $page['title'] . ' — ' . t('meta.suffix') : t('meta.title');
 $canonical = site_url($page['canonical']);
 $ogImage = preg_match('#^https?://#', $page['og_image']) ? $page['og_image'] : site_url($page['og_image']);
+$ogDefault = $page['og_image'] === '/images/opengraph.png';
+$ogAlt = $page['og_image_alt'] !== '' ? $page['og_image_alt'] : t('meta.og_alt');
+// structured data shared by every page: the site (with its emoji search) and its author, plus the page's own and its path
+$jsonLd = [
+    ['@context' => 'https://schema.org', '@type' => 'WebSite', '@id' => site_url('/') . '#website', 'name' => 'Emoji add-on',
+     'url' => site_url('/'), 'inLanguage' => $lang, 'publisher' => ['@id' => site_url('/') . '#author'],
+     'potentialAction' => ['@type' => 'SearchAction', 'target' => site_url('/emojis/') . '?q={search_term_string}',
+                           'query-input' => 'required name=search_term_string']],
+    ['@context' => 'https://schema.org', '@type' => 'Person', '@id' => site_url('/') . '#author', 'name' => 'Saverio Morelli',
+     'url' => 'https://www.saveriomorelli.com', 'sameAs' => array_values(array_filter([setting('github_url') !== '' ? 'https://github.com/Sav22999' : '',
+        setting('linkedin_url'), setting('instagram_url')]))],
+];
+if ($page['json_ld']) {
+    $jsonLd[] = $page['json_ld'];
+}
+if ($page['breadcrumb']) {
+    $crumbs = array_merge([[t('nav.home'), '/']], $page['breadcrumb']);
+    $jsonLd[] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => array_map(
+        static fn($i, $c) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => site_url($c[1])],
+        array_keys($crumbs), $crumbs)];
+}
 $navItems = [
     'home' => ['/', t('nav.home')],
     'emojis' => ['/emojis/', t('nav.emojis')],
     'install' => ['/install/', t('nav.install')],
     'help' => ['/help/', t('nav.help')],
     'news' => ['/news/', t('nav.news')],
-    'releases' => ['/release-notes/', t('nav.releases')],
     'donate' => ['/donate/', t('nav.donate')],
 ];
 $clientData = [
@@ -52,6 +74,7 @@ $clientData = [
 <?php if ($page['noindex']): ?>
     <meta name="robots" content="noindex">
 <?php else: ?>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="<?= e($canonical) ?>">
 <?php if (i18n_multilingual() && !$page['english_only']): foreach (array_keys(EA_LANGS) as $navLang): ?>
     <link rel="alternate" hreflang="<?= e($navLang) ?>" href="<?= e($canonical . '?lang=' . $navLang) ?>">
@@ -64,12 +87,27 @@ $clientData = [
     <meta property="og:description" content="<?= e($page['description']) ?>">
     <meta property="og:url" content="<?= e($canonical) ?>">
     <meta property="og:image" content="<?= e($ogImage) ?>">
+<?php if ($ogDefault): ?>
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+<?php endif; ?>
+    <meta property="og:image:alt" content="<?= e($ogAlt) ?>">
+    <meta property="og:locale" content="<?= e(str_replace('-', '_', t('locale'))) ?>">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($fullTitle) ?>">
+    <meta name="twitter:description" content="<?= e($page['description']) ?>">
+    <meta name="twitter:image" content="<?= e($ogImage) ?>">
+    <meta name="twitter:image:alt" content="<?= e($ogAlt) ?>">
+    <meta name="author" content="Saverio Morelli">
+    <meta name="application-name" content="Emoji">
+    <meta name="apple-mobile-web-app-title" content="Emoji">
     <meta name="theme-color" content="#ffcc4d">
     <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/images/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="alternate" type="application/rss+xml" title="Emoji add-on" href="/feed/">
+    <link rel="alternate" type="text/markdown" title="Emoji add-on for AI assistants" href="/llms.txt">
     <link rel="preload" href="/css/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/css/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script src="<?= e(asset('/js/theme.js')) ?>"></script>
@@ -81,9 +119,7 @@ $clientData = [
     <script src="<?= e(asset($navScript)) ?>" defer></script>
 <?php endforeach; ?>
     <script type="application/json" id="ea-data"><?= json_encode($clientData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<?php if ($page['json_ld']): ?>
-    <script type="application/ld+json"><?= json_encode($page['json_ld'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
-<?php endif; ?>
+    <script type="application/ld+json"><?= json_encode(count($jsonLd) === 1 ? $jsonLd[0] : ['@context' => 'https://schema.org', '@graph' => array_map(static function ($item) { unset($item['@context']); return $item; }, $jsonLd)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
 <body class="sav-base page-<?= e($page['menu'] !== '' ? $page['menu'] : 'plain') ?>">
 <div class="backdrop" aria-hidden="true"></div>

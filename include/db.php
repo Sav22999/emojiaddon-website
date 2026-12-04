@@ -107,6 +107,8 @@ function db_install(): void
     $end = $sqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
     $text = $sqlite ? 'TEXT' : 'MEDIUMTEXT';
     $int = $sqlite ? 'INTEGER' : 'INT UNSIGNED';
+    // emojis compared in queries: MySQL's unicode collation sees most emojis as the same character, so compare bytes
+    $emoji = $sqlite ? 'VARCHAR(64)' : 'VARCHAR(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin';
 
     $tables = [
         'posts' => "id $id,
@@ -164,6 +166,21 @@ function db_install(): void
             status VARCHAR(16) NOT NULL DEFAULT 'new',
             created_at DATETIME NOT NULL,
             updated_at DATETIME NOT NULL",
+        'emoji_week' => "id $id,
+            week CHAR(8) NOT NULL,
+            emoji $emoji NOT NULL,
+            curiosity $text NULL,
+            chosen_by VARCHAR(8) NOT NULL DEFAULT 'auto',
+            created_at DATETIME NOT NULL,
+            updated_at DATETIME NOT NULL",
+        'emoji_week_pool' => "id $id,
+            emoji $emoji NOT NULL,
+            curiosity $text NOT NULL,
+            months VARCHAR(40) NOT NULL DEFAULT '',
+            events VARCHAR(255) NOT NULL DEFAULT '',
+            enabled $int NOT NULL DEFAULT 1,
+            created_at DATETIME NOT NULL,
+            updated_at DATETIME NOT NULL",
     ];
     $indexes = [
         ['posts', 'uq_slug', 'slug', true],
@@ -174,6 +191,8 @@ function db_install(): void
         ['attempts', 'idx_attempts', 'kind, ip, created_at', false],
         ['events', 'uq_event_slug', 'slug', true],
         ['suggestions', 'idx_suggestions', 'status, created_at', false],
+        ['emoji_week', 'uq_week', 'week', true],
+        ['emoji_week_pool', 'uq_pool_emoji', 'emoji', true],
     ];
 
     $pdo = db();

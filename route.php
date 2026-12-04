@@ -1,7 +1,7 @@
 <?php
 /**
  * Every address that is not a file or a folder of the site arrives here (see .htaccess):
- * single posts, events, the feed, the sitemap and the redirects from the old WordPress site.
+ * single posts, events, the emojis of past weeks, the feed, the sitemap and the redirects from the old WordPress site.
  */
 
 declare(strict_types=1);
@@ -43,6 +43,11 @@ if (preg_match('#^(news|release-notes|help)/([a-z0-9-]+)$#', $trimmed, $m)) {
     if ($old) {
         redirect(post_url($old), 301);
     }
+    // a post planned for a later day (a guide the FAQ already links to): its section until then
+    $planned = post_by_slug($m[2], false);
+    if ($planned && $planned['status'] === 'published') {
+        redirect(post_types()[$planned['type']][2] === '/release-notes/' ? '/news/?type=release' : post_types()[$planned['type']][2], 302);
+    }
 }
 
 // Emojis of an event: /emojis/events/<slug>/
@@ -55,8 +60,31 @@ if (preg_match('#^emojis/events/([a-z0-9-]+)$#', $trimmed, $m)) {
     }
 }
 
+// Emoji of a week: /emojis/week/2026-w49/ — this week and the past ones (the future stays a surprise)
+if (preg_match('#^emojis/week/(\d{4}-w\d{2})$#i', $trimmed, $m)) {
+    require_once EA_ROOT . '/include/emoji-week.php';
+    $weekId = strtoupper($m[1]);
+    $currentWeek = emoji_week_id();
+    if (emoji_week_valid($weekId) && $weekId <= $currentWeek) {
+        if ($m[1] !== strtolower($m[1])) {
+            redirect(emoji_week_url($weekId), 301);
+        }
+        $entry = $weekId === $currentWeek ? emoji_week_current() : emoji_week_get($weekId);
+        if ($entry) {
+            $isCurrent = $weekId === $currentWeek;
+            $canonical = $entry['url'];
+            require EA_ROOT . '/include/emoji-week-page.php';
+            exit;
+        }
+    }
+}
+
 if ($trimmed === 'feed' || $trimmed === 'feed/rss' || $trimmed === 'rss') {
     require EA_ROOT . '/include/feed.php';
+    exit;
+}
+if ($trimmed === 'llms-full.txt') {
+    require EA_ROOT . '/include/llms-full.php';
     exit;
 }
 if ($trimmed === 'sitemap.xml') {

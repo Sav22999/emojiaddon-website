@@ -221,6 +221,53 @@ function post_summary(array $post, int $length = 170): string
 }
 
 /** Fills an empty database with the content of the old site. Returns how many posts were added. */
+/**
+ * Posts of setup/seed/posts.json marked with "sync": "<tag>" (a new release note, a new or rewritten guide, uploaded
+ * with the site) reach a site that is already installed: added when missing, rewritten when present, once per tag
+ * (setting seed_synced remembers them, so a post deleted in the portal does not come back). A new release becomes the
+ * current version. Runs when the admin dashboard opens. Returns how many posts were added or updated.
+ */
+function posts_sync_seed(): int
+{
+    $file = EA_ROOT . '/setup/seed/posts.json';
+    if (!db_ready() || !is_file($file)) {
+        return 0;
+    }
+    $seed = json_decode((string)file_get_contents($file), true);
+    if (!is_array($seed)) {
+        return 0;
+    }
+    $done = array_filter(explode(' ', setting('seed_synced')));
+    $changed = 0;
+    foreach ($seed as $post) {
+        $key = ($post['slug'] ?? '') . '@' . ($post['sync'] ?? '');
+        if (empty($post['sync']) || in_array($key, $done, true)) {
+            continue;
+        }
+        $content = sanitize_html((string)$post['content']);
+        $existing = post_by_slug((string)$post['slug'], false);
+        if ($existing) {
+            // the date too: a guide planned for later stays hidden until its day (posts_public_where)
+            db_run('UPDATE ' . tbl('posts') . ' SET title = ?, content = ?, cover = ?, published_at = ?, updated_at = ? WHERE id = ?',
+                [$post['title'], $content, $post['cover'] ?? null, $post['published_at'], now_utc(), $existing['id']]);
+        } else {
+            db_run('INSERT INTO ' . tbl('posts') . ' (type, slug, legacy_slug, title, version, summary, content, cover, status, published_at, created_at, updated_at) VALUES (?, ?, NULL, ?, ?, NULL, ?, ?, ?, ?, ?, ?)', [
+                $post['type'], $post['slug'], $post['title'], $post['version'] ?? null, $content, $post['cover'] ?? null, 'published',
+                $post['published_at'], now_utc(), now_utc(),
+            ]);
+        }
+        $changed++;
+        $done[] = $key;
+        if ($post['type'] === 'release' && version_compare((string)$post['version'], setting('addon_version'), '>')) {
+            settings_save(['addon_version' => (string)$post['version']] + (!empty($post['emoji_standard']) ? ['emoji_standard' => (string)$post['emoji_standard']] : []));
+        }
+    }
+    if ($changed) {
+        settings_save(['seed_synced' => implode(' ', array_slice($done, -60))]);
+    }
+    return $changed;
+}
+
 function posts_seed(): int
 {
     $file = EA_ROOT . '/setup/seed/posts.json';

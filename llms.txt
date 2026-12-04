@@ -5,10 +5,10 @@
 ## Key facts
 
 - Free and open source, without ads; first released in 2019
-- More than 1,900 emojis, with skin tones, in 12 sections
+- More than 1,900 emojis, with skin tones, in 12 sections; light, dark or system theme
 - Search by keyword, by colour (`:red:`, `:blue:`…) and by gender (`:person:`, `:man:`, `:woman:`)
 - Auto-copy, multi-copy and optional auto-insert into the focused text field
-- Emoji styles: Twemoji, Noto Color Emoji, OpenMoji, or the system font
+- Emoji styles: SavEmojis Color (the default since Emoji 4.0: an open-source emoji font made for the add-on, with every emoji of Unicode 18.0), Twemoji, Noto Color Emoji, OpenMoji, or the system font
 - Translated by volunteers on Crowdin
 
 ## Pages
@@ -18,9 +18,14 @@
 - [Emojis by event](https://www.emojiaddon.com/emojis/events/): sets of emojis for holidays and world days
 - [Install](https://www.emojiaddon.com/install/)
 - [Help](https://www.emojiaddon.com/help/)
-- [Release notes](https://www.emojiaddon.com/release-notes/) (also as JSON: https://www.emojiaddon.com/api/releases/)
+- [Release notes](https://www.emojiaddon.com/news/?type=release) (also as JSON: https://www.emojiaddon.com/api/releases/)
 - [News](https://www.emojiaddon.com/news/)
 - [Privacy policy](https://www.emojiaddon.com/privacy/)
+
+## More
+
+- [Full text for AI assistants](https://www.emojiaddon.com/llms-full.txt): facts, frequent questions, help guides, release notes and events in one file
+- [SavEmojis Color font](https://github.com/Sav22999/emoji/releases/tag/savemojis-color-1.0): download (SIL OFL 1.1)
 
 ## Links
 

@@ -7,8 +7,9 @@ declare(strict_types=1);
 
 /** @var array $post */
 $type = $post['type'];
-$menu = ['release' => 'releases', 'news' => 'news', 'help' => 'help'][$type];
-$back = post_types()[$type][2];
+$menu = ['release' => 'news', 'news' => 'news', 'help' => 'help'][$type];
+$back = $type === 'release' ? '/news/?type=release' : post_types()[$type][2];
+$backLabel = $type === 'release' ? t('releases.title') : t('nav.' . $menu);
 [$newer, $older] = post_neighbours($post);
 $url = site_url(post_url($post));
 
@@ -25,16 +26,21 @@ $page = [
         'headline' => $post['title'],
         'datePublished' => str_replace(' ', 'T', $post['published_at']) . 'Z',
         'dateModified' => str_replace(' ', 'T', $post['updated_at']) . 'Z',
-        'author' => ['@type' => 'Person', 'name' => 'Saverio Morelli', 'url' => 'https://www.saveriomorelli.com'],
+        'author' => ['@id' => site_url('/') . '#author'],
+        'publisher' => ['@id' => site_url('/') . '#author'],
+        'description' => post_summary($post, 160),
+        'image' => site_url('/images/opengraph.png'),
+        'inLanguage' => 'en',
         'mainEntityOfPage' => $url,
     ],
+    'breadcrumb' => [[$backLabel, $back], [$post['title'], post_url($post)]],
 ];
 require EA_ROOT . '/include/header.php';
 ?>
 <div class="wrap wrap--narrow section--tight" style="padding-top:clamp(1.5rem,5vw,3rem)">
     <sav-breadcrumb>
         <sav-breadcrumb-item href="/"><sav-icon slot="prefix" name="home"></sav-icon><?= te('nav.home') ?></sav-breadcrumb-item>
-        <sav-breadcrumb-item href="<?= e($back) ?>"><?= te('nav.' . $menu) ?></sav-breadcrumb-item>
+        <sav-breadcrumb-item href="<?= e($back) ?>"><?= e($backLabel) ?></sav-breadcrumb-item>
         <sav-breadcrumb-item><?= e($post['title']) ?></sav-breadcrumb-item>
     </sav-breadcrumb>
 

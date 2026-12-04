@@ -1211,6 +1211,68 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .event-emojis { padding: clamp(1rem, 3vw, 1.6rem); }
 .event-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--sav-color-border-strong); }
 
+/* ---------- Emoji of the week ---------- */
+
+.week-hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 4vw, 2.25rem);
+    margin: 1.5rem 0 1rem;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background-image: linear-gradient(120deg, color-mix(in oklab, var(--ea-yellow) 26%, transparent), transparent 60%), var(--sav-sheen);
+}
+.week-hero-orb { --orb: clamp(6.5rem, 18vw, 10rem); }
+.week-hero-orb .tw { filter: drop-shadow(0 6px 14px rgb(102 71 27 / .22)); }
+.week-hero-text { min-width: 0; }
+.week-hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .88rem; color: var(--sav-color-text-muted); }
+.week-hero h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); margin-top: .45rem; overflow-wrap: anywhere; }
+.week-hero .lead { margin-top: .6rem; font-size: 1.1rem; color: var(--sav-color-text-muted); max-width: 40rem; }
+.week-hero .button-row { margin-top: 1.1rem; }
+
+.week-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.week-story, .week-facts { padding: clamp(1.1rem, 3vw, 1.6rem); }
+.week-story h2, .week-facts h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.3rem; margin-bottom: .8rem; }
+.week-story h2 sav-icon, .week-facts h2 sav-icon { color: var(--ea-accent); }
+.week-facts dl { display: grid; gap: .7rem; margin: 0; }
+.week-facts dl > div { display: grid; gap: .1rem; padding-bottom: .7rem; border-bottom: 1px dashed var(--sav-color-border-strong); }
+.week-facts dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.week-facts dt { font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--sav-color-text-muted); }
+.week-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.week-facts dd code { font-size: .95em; }
+.week-facts .footnote { margin-top: .8rem; }
+
+.week-addon { display: flex; align-items: center; gap: 1rem 1.25rem; margin-top: 1rem; padding: clamp(1rem, 3vw, 1.4rem); }
+.week-addon > div { flex: 1; min-width: 0; }
+.week-addon h2 { font-size: 1.3rem; }
+.week-addon p { margin-top: .3rem; color: var(--sav-color-text-muted); }
+.week-addon kbd { color: var(--sav-color-text); font-weight: 700; }
+
+.week-fonts { margin-top: clamp(2rem, 5vw, 3rem); }
+.week-fonts .section-head { margin-bottom: 1.25rem; }
+.week-fonts .footnote sav-icon { vertical-align: -.15em; color: var(--ea-accent); }
+.font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 1rem; }
+.font-card { display: grid; justify-items: center; align-content: start; gap: .8rem; margin: 0; padding: 1.25rem 1rem 1.1rem; text-align: center; }
+.font-sample { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 22px; background: var(--sav-color-surface-2); border: 1px solid var(--sav-color-border); font-size: 4.5rem; line-height: 1; }
+.font-sample img { display: block; width: 4.5rem; height: 4.5rem; }
+/* the visitor's own emoji font: never SavEmojis Color, which the rest of the site uses */
+.font-sample--system { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', 'Twemoji Mozilla', 'EmojiOne Color', 'Android Emoji', sans-serif; font-size: 4rem; }
+.font-card figcaption { display: grid; gap: .25rem; }
+.font-card b { font-family: var(--ea-display); font-weight: 600; font-size: 1.1rem; }
+.font-card b a { text-decoration: none; }
+.font-card b a:hover { color: var(--ea-accent); text-decoration: underline; }
+.font-card figcaption span { font-size: .9rem; color: var(--sav-color-text-muted); }
+.font-card small { font-size: .78rem; color: var(--sav-color-text-muted); }
+.font-card small a { color: inherit; }
+
+.week-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; margin-top: 1.75rem; }
+
+/* the card on the home page */
+.week-banner { display: flex; align-items: center; gap: 1rem 1.4rem; padding: clamp(1rem, 3vw, 1.4rem); background-image: linear-gradient(120deg, color-mix(in oklab, var(--ea-yellow) 24%, transparent), transparent 55%), var(--sav-sheen); }
+.week-banner > .orb { --orb: 4.2rem; }
+.week-banner-text { flex: 1; min-width: 0; }
+.week-banner-text h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); margin-top: .3rem; }
+.week-banner-text p { color: var(--sav-color-text-muted); margin-top: .15rem; }
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -1294,6 +1356,16 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
     .popup-tab { min-width: 2.2rem; flex: 0 0 auto; }
     .event-head { align-items: flex-start; }
     .event-head .orb { --orb: 3.8rem; }
+    .week-hero { flex-direction: column; align-items: flex-start; }
+    .week-columns { grid-template-columns: 1fr; }
+    .week-addon, .week-banner { flex-wrap: wrap; }
+    .week-addon > sav-button, .week-banner > sav-button { flex-basis: 100%; }
+    .week-nav sav-button { flex: 1 1 100%; }
+    .font-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .font-card { padding: 1rem .75rem; }
+    .font-sample { width: 5rem; height: 5rem; }
+    .font-sample img { width: 3.75rem; height: 3.75rem; }
+    .font-sample--system { font-size: 3.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1305,3 +1377,10 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
     .backdrop, .site-header, .site-footer, .announcement, .hero-float { display: none; }
     body { background: #fff; color: #000; }
 }
+
+/* ---------- News: infinite scrolling, release notes timeline ---------- */
+
+.news-more { display: flex; justify-content: center; padding: 2rem 0 1rem; min-height: 3rem; }
+.news-more sav-spinner { visibility: hidden; }
+.news-more.is-loading sav-spinner { visibility: visible; }
+.releases-lead { margin: 1.4rem 0 .4rem; color: var(--sav-color-text-muted); font-weight: 600; }
