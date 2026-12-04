@@ -13,7 +13,8 @@
     const counter = document.querySelector('[data-font-count]');
     const dialog = document.querySelector('[data-font-dialog]');
     const detail = document.querySelector('[data-font-detail]');
-    const file = (cps) => cps.toLowerCase().split(' ').filter((c) => c !== 'fe0f').join('-');
+    // the file names have no leading zeros: "00A9 FE0F" is a9.svg, "0030 FE0F 20E3" is 30-20e3.svg
+    const file = (cps) => cps.split(' ').map((c) => parseInt(c, 16).toString(16)).filter((c) => c !== 'fe0f').join('-');
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
     let items = [];
 
