@@ -19,6 +19,7 @@ function settings_schema(): array
         'emojis_count' => ['1,900+', 'addon', 'text', 'Number of emojis', ''],
         // not shown in the portal: the updates of setup/seed/posts.json already applied (posts_sync_seed)
         'seed_synced' => ['', 'internal', 'textarea', 'Seed updates applied', ''],
+        'emoji_week_seeded' => ['', 'internal', 'text', 'Emoji of the week: candidates file applied', ''],
         'languages_count' => ['31', 'addon', 'text', 'Languages', 'How many languages the add-on is translated into.'],
         'users_total' => ['40,000+', 'addon', 'text', 'Users (all stores)', 'The sum of the installs in every store.'],
         'rating_avg' => ['4.8', 'addon', 'text', 'Average rating', 'Out of 5, with a dot: 4.8'],

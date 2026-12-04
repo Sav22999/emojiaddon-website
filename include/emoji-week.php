@@ -322,25 +322,39 @@ function emoji_week_pool_delete(int $id): void
     db_run('DELETE FROM ' . tbl('emoji_week_pool') . ' WHERE id = ?', [$id]);
 }
 
-/** Fills an empty pool with the candidates of setup/seed/emoji-week.json. Returns how many were added. */
+/**
+ * Brings the candidates of setup/seed/emoji-week.json into the pool: all of them in an empty pool, and when the file
+ * changes (a new version uploaded with the site) the emojis the pool does not have yet. The candidates already there
+ * (and the curiosities edited in the portal) are never touched. Returns how many were added.
+ */
 function emoji_week_seed(): int
 {
     $file = EA_ROOT . '/setup/seed/emoji-week.json';
-    if (!is_file($file) || (int)db_value('SELECT COUNT(*) FROM ' . tbl('emoji_week_pool')) > 0) {
+    if (!is_file($file)) {
+        return 0;
+    }
+    $hash = substr(hash_file('sha256', $file), 0, 16);
+    $empty = (int)db_value('SELECT COUNT(*) FROM ' . tbl('emoji_week_pool')) === 0;
+    if (!$empty && setting('emoji_week_seeded') === $hash) {
         return 0;
     }
     $candidates = json_decode((string)file_get_contents($file), true);
     if (!is_array($candidates)) {
         return 0;
     }
+    $known = array_flip(array_map(static fn($e) => emoji_key((string)$e), array_column(db_all('SELECT emoji FROM ' . tbl('emoji_week_pool')), 'emoji')));
     $added = 0;
     foreach ($candidates as $candidate) {
+        if (isset($known[emoji_key((string)($candidate['emoji'] ?? ''))])) {
+            continue;
+        }
         [, $errors] = emoji_week_pool_save([
             'emoji' => $candidate['emoji'] ?? '', 'curiosity' => $candidate['curiosity'] ?? '',
             'months' => $candidate['months'] ?? [], 'events' => $candidate['events'] ?? [], 'enabled' => 1,
         ], null, false);
         $added += $errors ? 0 : 1;
     }
+    settings_save(['emoji_week_seeded' => $hash]);
     return $added;
 }
 
