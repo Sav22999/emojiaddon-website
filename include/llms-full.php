@@ -77,7 +77,7 @@ if ($week) {
         . '### This week: ' . $week['emoji'] . ' ' . $week['title'] . "\n\n" . $text((string)$week['curiosity']) . "\n\n" . implode("\n", $lines);
 }
 $out[] = "## Pages\n\n- Home: " . site_url('/') . "\n- All the emojis (names and keywords): " . site_url('/emojis/')
-    . "\n- Emojis by event: " . site_url('/emojis/events/') . "\n- Emoji of the week: " . site_url('/emojis/week/') . "\n- Install: " . site_url('/install/') . "\n- Help: " . site_url('/help/')
+    . "\n- SavEmojis Color, the emoji font (downloads, every emoji): " . site_url('/emojis/savemojis-color/') . "\n- Emojis by event: " . site_url('/emojis/events/') . "\n- Emoji of the week: " . site_url('/emojis/week/') . "\n- Install: " . site_url('/install/') . "\n- Help: " . site_url('/help/')
     . "\n- Release notes: " . site_url('/news/?type=release') . " (JSON: " . site_url('/api/releases/') . ")\n- News: " . site_url('/news/')
     . "\n- Privacy: " . site_url('/privacy/');
 echo implode("\n\n", $out) . "\n";

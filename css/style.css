@@ -1384,3 +1384,45 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .news-more sav-spinner { visibility: hidden; }
 .news-more.is-loading sav-spinner { visibility: visible; }
 .releases-lead { margin: 1.4rem 0 .4rem; color: var(--sav-color-text-muted); font-weight: 600; }
+
+/* ---------- SavEmojis Color page ---------- */
+
+.font-hero { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 26px; }
+.font-samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: .6rem; justify-items: center; }
+.font-samples img.tw { width: clamp(2.8rem, 7vw, 4.2rem); height: auto; filter: drop-shadow(0 6px 10px rgb(90 50 0 / .18)); transition: transform .2s; }
+.font-samples span:hover img.tw { transform: scale(1.12) rotate(-4deg); }
+.font-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; }
+.font-facts div { padding: .8rem 1rem; border-radius: 16px; background: var(--sav-color-surface-2); }
+.font-facts b { display: block; font-family: var(--ea-display); font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--ea-ink, var(--sav-color-text)); }
+.font-facts span { color: var(--sav-color-text-muted); font-weight: 600; font-size: .92rem; }
+.font-downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+.font-download { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border-radius: 18px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; }
+.font-download:hover { transform: translateY(-2px); }
+.font-download > sav-icon:first-child { font-size: 1.5rem; color: var(--ea-accent, var(--sav-color-primary)); }
+.font-download span { flex: 1; display: grid; }
+.font-download small { color: var(--sav-color-text-muted); }
+.font-download--main { grid-column: 1 / -1; background: rgb(242 176 30 / .18); box-shadow: inset 0 0 0 2px var(--ea-yellow); }
+.font-note { margin-top: 1rem; color: var(--sav-color-text-muted); }
+.font-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.font-card { padding: 1.25rem 1.35rem; border-radius: 20px; }
+.font-card--wide { grid-column: span 2; }
+@media (max-width: 720px) { .font-card--wide { grid-column: auto; } }
+.font-card h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; margin-bottom: .6rem; }
+.font-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
+.font-card sav-code-block { margin-top: .4rem; }
+.font-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin-bottom: 1rem; position: sticky; top: 4.6rem; z-index: 5; padding: .6rem; border-radius: 18px;
+                background: var(--sav-color-panel, var(--sav-color-surface)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.font-toolbar sav-input { flex: 1 1 16rem; min-width: 0; }
+.font-size { display: inline-flex; align-items: center; gap: .4rem; color: var(--sav-color-text-muted); }
+.font-count { color: var(--sav-color-text-muted); font-weight: 700; font-size: .92rem; }
+.font-gallery { --cell: 44px; }
+.font-group h3 { margin: 1.6rem 0 .6rem; font-size: 1.2rem; display: flex; align-items: center; gap: .5rem; }
+.font-group h3 small { padding: .05rem .5rem; border-radius: 999px; background: var(--sav-color-surface-2); font-size: .8rem; color: var(--sav-color-text-muted); }
+.font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--cell) + 14px), 1fr)); gap: 4px; }
+.font-cell { display: grid; place-items: center; aspect-ratio: 1; padding: 6px; border: 0; border-radius: 14px; background: none; cursor: pointer; transition: background .12s, transform .12s; }
+.font-cell:hover, .font-cell:focus-visible { background: rgb(242 176 30 / .18); transform: scale(1.08); }
+.font-cell img { width: var(--cell); height: var(--cell); }
+.font-none { padding: 2rem; text-align: center; color: var(--sav-color-text-muted); }
+.font-detail { display: grid; justify-items: center; text-align: center; gap: .5rem; }
+.font-detail img { width: 160px; height: 160px; filter: drop-shadow(0 10px 18px rgb(90 50 0 / .2)); }
+.font-detail-meta { color: var(--sav-color-text-muted); font-size: .92rem; }

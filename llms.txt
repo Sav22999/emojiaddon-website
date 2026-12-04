@@ -25,7 +25,7 @@
 ## More
 
 - [Full text for AI assistants](https://www.emojiaddon.com/llms-full.txt): facts, frequent questions, help guides, release notes and events in one file
-- [SavEmojis Color font](https://github.com/Sav22999/emoji/releases/tag/savemojis-color-1.0): download (SIL OFL 1.1)
+- [SavEmojis Color](https://www.emojiaddon.com/emojis/savemojis-color/): the emoji font of the add-on, downloads (SIL OFL 1.1) and every emoji
 
 ## Links
 

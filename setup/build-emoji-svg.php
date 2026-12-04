@@ -33,10 +33,9 @@ $target = dirname(__DIR__) . '/emojis/svg';
 if (!is_dir($target)) {
     mkdir($target, 0755, true);
 }
-// start clean: an emoji removed from the set must not stay behind
-foreach (glob($target . '/*.svg') ?: [] as $old) {
-    unlink($old);
-}
+// only what changed is written, and only what the set no longer has is removed: rewriting thousands of files at once
+// makes iCloud Drive (a folder inside Documents) leave conflict copies such as "1f600 2.svg"
+$stale = array_flip(array_map(static fn($f) => basename($f), glob($target . '/*.svg') ?: []));
 
 $copied = 0;
 $fe0f = [];
@@ -51,13 +50,19 @@ foreach (glob($svgDir . '/*.svg') ?: [] as $file) {
         fwrite(STDERR, "skipped $name.svg: unexpected content\n");
         continue;
     }
-    file_put_contents("$target/$name.svg", $svg);
+    unset($stale["$name.svg"]);
+    if (!is_file("$target/$name.svg") || file_get_contents("$target/$name.svg") !== $svg) {
+        file_put_contents("$target/$name.svg", $svg);
+    }
     $copied++;
     // the files of some sequences keep the variation selector (fe0f): remember them by the name without it
     if (str_contains($name, 'fe0f')) {
         $plain = implode('-', array_filter(explode('-', $name), static fn($part) => $part !== 'fe0f'));
         $fe0f[$plain] = $name;
     }
+}
+foreach (array_keys($stale) as $old) {
+    unlink("$target/$old");
 }
 ksort($fe0f);
 file_put_contents("$target/index.json", json_encode(['set' => $set, 'version' => $version, 'count' => $copied, 'fe0f' => $fe0f ?: new stdClass()], JSON_UNESCAPED_SLASHES));

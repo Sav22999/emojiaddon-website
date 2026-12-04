@@ -10,7 +10,7 @@ header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=3600');
 $x = static fn(string $s): string => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 $urls = [];
-foreach (['/', '/emojis/', '/emojis/events/', '/emojis/week/', '/install/', '/help/', '/news/', '/news/?type=release', '/donate/', '/newsletter/', '/privacy/'] as $path) {
+foreach (['/', '/emojis/', '/emojis/events/', '/emojis/savemojis-color/', '/emojis/week/', '/install/', '/help/', '/news/', '/news/?type=release', '/donate/', '/newsletter/', '/privacy/'] as $path) {
     $file = EA_ROOT . $path . 'index.php';
     $urls[] = [$path, is_file($file) ? gmdate('Y-m-d', (int)filemtime($file)) : null];
 }

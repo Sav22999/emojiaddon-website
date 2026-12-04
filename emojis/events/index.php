@@ -26,6 +26,7 @@ require EA_ROOT . '/include/header.php';
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/" icon="search"><?= te('emojis.tab_all') ?></sav-button>
         <sav-button size="sm" pill aria-current="page" href="/emojis/events/"><?= te('emojis.tab_events') ?></sav-button>
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/week/" icon="star"><?= te('emojis.tab_week') ?></sav-button>
+        <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/savemojis-color/" icon="palette"><?= te('emojis.tab_font') ?></sav-button>
     </nav>
 </header>
 
