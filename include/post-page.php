@@ -53,7 +53,7 @@ require EA_ROOT . '/include/header.php';
             </div>
             <div class="post-banner-art" aria-hidden="true">
 <?php if ($type === 'release'): ?>
-                <span class="post-banner-version<?= mb_strlen((string)$post['version']) > 6 ? ' is-long' : '' ?>"><small>v</small><?= e((string)$post['version']) ?></span>
+                <span class="orb"><span class="post-banner-version<?= mb_strlen((string)$post['version']) > 4 ? ' is-long' : '' ?>"><small>v</small><?= e((string)$post['version']) ?></span></span>
 <?php else: ?>
                 <span class="orb"><?= emoji_img(post_emoji($post), '', false) ?></span>
 <?php endif; ?>
