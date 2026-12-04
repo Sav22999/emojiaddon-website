@@ -66,10 +66,24 @@ function savaccount_issuer(): string
     return config('savaccount_issuer');
 }
 
-/** Exactly the address registered in SavAccount. */
+/**
+ * Exactly the address registered in SavAccount: on the site the person is using. $site_url decides, unless it names
+ * another host (a configuration left from development, e.g. localhost on the live site): then the address of this
+ * request, so SavAccount sends the person back where they started. SavAccount accepts only the registered addresses,
+ * so a forged Host cannot send anyone elsewhere.
+ */
 function savaccount_redirect_uri(): string
 {
-    return site_url(EA_SAVACCOUNT_PATH);
+    $configured = site_url(EA_SAVACCOUNT_PATH);
+    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    if ($host === '' || !preg_match('/^[a-z0-9.-]+(:\d{1,5})?$/', $host)) {
+        return $configured;
+    }
+    $configuredHost = strtolower((string)parse_url($configured, PHP_URL_HOST)) . (parse_url($configured, PHP_URL_PORT) ? ':' . parse_url($configured, PHP_URL_PORT) : '');
+    if ($configuredHost === $host) {
+        return $configured;
+    }
+    return (is_https() ? 'https' : 'http') . '://' . $host . EA_SAVACCOUNT_PATH;
 }
 
 /** The ?savaccount=… message to show, or ''. */
