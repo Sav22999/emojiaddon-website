@@ -822,6 +822,8 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .post-banner--release .post-banner-art { width: auto; aspect-ratio: auto; padding-inline: 1rem .5rem; }
 /* the box around a version number is not square: the orbs get a fixed size (34% of the other banners' art), or they become ellipses */
 .post-banner--release .post-banner-art > .orb--a, .post-banner--release .post-banner-art > .orb--b { width: clamp(1.87rem, 5.78vw, 3.06rem); height: auto; aspect-ratio: 1; }
+/* yellow emojis on the yellow banner: the drops take the red of the version number */
+.post-banner--release .post-banner-art > .orb { background: radial-gradient(circle at 30% 24%, #ef7086, #c93450 58%, #a92741); border-color: rgb(255 255 255 / .35); box-shadow: 0 8px 20px rgb(169 39 65 / .3), inset 0 1px 0 rgb(255 255 255 / .45); }
 
 .article--banner { padding: 0; overflow: hidden; }
 .article-body { padding: clamp(1.4rem, 4vw, 2.75rem); }
