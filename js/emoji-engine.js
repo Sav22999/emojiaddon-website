@@ -11,6 +11,9 @@
     const TONES = ['', '🏻', '🏼', '🏽', '🏾', '🏿'];
 
     const SVG_BASE = '/emojis/svg/';
+    // "?v=1.3": the version of the set, so a new one is not hidden by the cache (see twemoji_query() in include/twemoji.php)
+    let SVG_QUERY = '';
+    try { SVG_QUERY = JSON.parse(document.getElementById('ea-data')?.textContent || '{}').svgQuery || ''; } catch (e) { /* no data */ }
     let loading = null;
     let dataset = null;
     let fe0f = {};   // files that keep the variation selector (Twemoji; SavEmojis Color has none), by their name without it
@@ -22,7 +25,7 @@
 
     function load(url) {
         if (loading) return loading;
-        const svgIndex = fetch(SVG_BASE + 'index.json', {credentials: 'omit'})
+        const svgIndex = fetch(SVG_BASE + 'index.json' + SVG_QUERY, {credentials: 'omit'})
             .then((response) => (response.ok ? response.json() : {}))
             .then((index) => { fe0f = index.fe0f || {}; })
             .catch(() => {});
@@ -138,13 +141,16 @@
         picture.draggable = false;
         picture.decoding = 'async';
         if (lazy) picture.loading = 'lazy';
-        picture.addEventListener('error', () => {
+        picture.addEventListener('error', function failed() {
+            // script.js asks for the picture again twice, then marks it data-failed: only then it is left as text
+            if (picture.isConnected && !picture.dataset.failed) return;
+            picture.removeEventListener('error', failed);
             const text = document.createElement('span');
             text.className = 'emoji' + (className ? ' ' + className : '');
             text.textContent = emoji;
             picture.replaceWith(text);
-        }, {once: true});
-        picture.src = SVG_BASE + svgName(emoji) + '.svg';
+        });
+        picture.src = SVG_BASE + svgName(emoji) + '.svg' + SVG_QUERY;
         return picture;
     }
 

@@ -18,7 +18,17 @@ function twemoji_index(): array
     return $index;
 }
 
-/** The SVG of an emoji (/emojis/svg/1f600.svg), or '' when the set does not have it. */
+/**
+ * "?v=1.3": the version of the set (from index.json), added to the address of every SVG so a new version is downloaded
+ * at once instead of waiting for the cache (30 days, see .htaccess) to run out. '' when the version is unknown.
+ */
+function twemoji_query(): string
+{
+    $version = (string)(twemoji_index()['version'] ?? '');
+    return $version !== '' ? '?v=' . rawurlencode($version) : '';
+}
+
+/** The SVG of an emoji (/emojis/svg/1f600.svg?v=1.3), or '' when the set does not have it. */
 function twemoji_url(string $emoji): string
 {
     static $cache = [];
@@ -34,7 +44,7 @@ function twemoji_url(string $emoji): string
     }
     $name = implode('-', $points);
     $name = twemoji_index()['fe0f'][$name] ?? $name;
-    return $cache[$emoji] = ($name !== '' && is_file(EA_ROOT . '/emojis/svg/' . $name . '.svg')) ? '/emojis/svg/' . $name . '.svg' : '';
+    return $cache[$emoji] = ($name !== '' && is_file(EA_ROOT . '/emojis/svg/' . $name . '.svg')) ? '/emojis/svg/' . $name . '.svg' . twemoji_query() : '';
 }
 
 /** An emoji as a picture (the emoji itself is its text alternative, so it is copied and read aloud as usual). */

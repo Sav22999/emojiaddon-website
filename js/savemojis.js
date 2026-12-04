@@ -15,11 +15,12 @@
     const detail = document.querySelector('[data-font-detail]');
     // the file names have no leading zeros: "00A9 FE0F" is a9.svg, "0030 FE0F 20E3" is 30-20e3.svg
     const file = (cps) => cps.split(' ').map((c) => parseInt(c, 16).toString(16)).filter((c) => c !== 'fe0f').join('-');
+    const Q = S.svgQuery || ''; // "?v=1.3", so a new version of the set is not hidden by the cache
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
     let items = [];
 
     const cell = (it) => `<button type="button" class="font-cell" data-i="${it.i}" title="${esc(it.name)}">`
-        + `<img src="/emojis/svg/${file(it.cps)}.svg" alt="${esc(it.emoji)}" loading="lazy" decoding="async" width="44" height="44"></button>`;
+        + `<img src="/emojis/svg/${file(it.cps)}.svg${Q}" alt="${esc(it.emoji)}" loading="lazy" decoding="async" width="44" height="44"></button>`;
 
     function render(list) {
         const groups = new Map();
@@ -65,12 +66,12 @@
     function open(it) {
         const name = file(it.cps);
         const codes = it.cps.split(' ').map((c) => 'U+' + c).join(' ');
-        detail.innerHTML = `<img src="/emojis/svg/${name}.svg" alt="${esc(it.emoji)}" width="160" height="160">
+        detail.innerHTML = `<img src="/emojis/svg/${name}.svg${Q}" alt="${esc(it.emoji)}" width="160" height="160">
             <h3>${esc(it.name.replace(/^./, (c) => c.toUpperCase()))}</h3>
             <p class="font-detail-meta"><code>${esc(codes)}</code> · ${esc(it.group)} › ${esc(it.sub.replace(/-/g, ' '))} · ${esc((S.fontSince || 'Emoji {version}').replace('{version}', it.version))}</p>
             <p class="button-row">
                 <sav-button size="sm" icon="copy" data-font-copy>${esc(it.emoji)}</sav-button>
-                <sav-button size="sm" appearance="outline" variant="neutral" icon="download" href="/emojis/svg/${name}.svg" download="${name}.svg">${esc(S.fontSvg || 'SVG')}</sav-button>
+                <sav-button size="sm" appearance="outline" variant="neutral" icon="download" href="/emojis/svg/${name}.svg${Q}" download="${name}.svg">${esc(S.fontSvg || 'SVG')}</sav-button>
             </p>`;
         detail.querySelector('[data-font-copy]').addEventListener('click', async () => {
             try { await navigator.clipboard.writeText(it.emoji); } catch (e) { /* the browser said no */ }

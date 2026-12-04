@@ -14,6 +14,24 @@
     }
     window.EA = {data};
 
+    /* ---------- Emoji pictures: one that did not load is asked again, twice ---------- */
+    // many pictures at once (the SavEmojis Color gallery, the emoji list) can lose one to a dropped or refused request:
+    // without this its cell keeps only the small text of the emoji. js/emoji-engine.js turns it into text when it is marked data-failed.
+    document.addEventListener('error', (event) => {
+        const img = event.target;
+        if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')?.startsWith('/emojis/svg/')) return;
+        const tries = Number(img.dataset.tries || 0);
+        if (tries >= 2) {
+            img.dataset.failed = '1'; // for js/emoji-engine.js, which then shows the emoji as text
+            return;
+        }
+        img.dataset.tries = String(tries + 1);
+        const src = img.getAttribute('src').replace(/[?&]r=\d+$/, '');
+        setTimeout(() => {
+            img.src = src + (src.includes('?') ? '&' : '?') + 'r=' + (tries + 1);
+        }, 400 * (tries + 1));
+    }, true);
+
     /* ---------- Theme: light, dark or the system's (kept in this browser only) ---------- */
 
     const currentMode = () => root.classList.contains('sav-theme-light') ? 'light' : root.classList.contains('sav-theme-dark') ? 'dark' : 'auto';

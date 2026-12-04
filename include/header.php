@@ -62,6 +62,7 @@ $clientData = [
     'copied' => t('demo.copied'),
     'copyFailed' => t('demo.copy_failed'),
     'linkCopied' => t('common.link_copied'),
+    'svgQuery' => twemoji_query(), // "?v=1.3" for the SVGs of the emojis drawn by the scripts
 ] + ($page['client'] ?? []);
 ?>
 <!DOCTYPE html>
