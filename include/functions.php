@@ -48,6 +48,11 @@ function request_path(): string
 
 function redirect(string $url, int $code = 302): never
 {
+    // a temporary redirect depends on who asks (signed in or not, the session, a form): never kept by a cache. The
+    // proxy of the hosting kept "/admin/login/ → /admin/" of a signed-in visit and served it to everyone (a loop).
+    if ($code !== 301 && $code !== 308) {
+        header('Cache-Control: no-store, private');
+    }
     header('Location: ' . $url, true, $code);
     exit;
 }
