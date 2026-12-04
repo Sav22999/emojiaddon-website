@@ -41,7 +41,7 @@
             section.className = 'font-group';
             section.innerHTML = `<h3>${esc(group)} <small>${its.length}</small></h3>`;
             const box = document.createElement('div');
-            box.className = 'font-grid';
+            box.className = 'sem-grid';
             box._items = its;
             // room for the cells before they are drawn, so the page does not jump
             box.style.minHeight = `${Math.ceil(its.length / 12) * 3.2}rem`;

@@ -99,11 +99,11 @@ require EA_ROOT . '/include/header.php';
 
 <section class="wrap section--tight">
     <div class="font-columns">
-        <article class="glass font-card">
+        <article class="glass sem-card">
             <h3><sav-icon name="sparkles"></sav-icon><?= te('font.style_title') ?></h3>
             <p><?= te('font.style_text') ?></p>
         </article>
-        <article class="glass font-card">
+        <article class="glass sem-card">
             <h3><sav-icon name="monitor-smartphone"></sav-icon><?= te('font.works_title') ?></h3>
             <ul>
                 <li><?= t('font.works_colr0') ?></li>
@@ -111,7 +111,7 @@ require EA_ROOT . '/include/header.php';
                 <li><?= t('font.works_svg') ?></li>
             </ul>
         </article>
-        <article class="glass font-card">
+        <article class="glass sem-card">
             <h3><sav-icon name="scale"></sav-icon><?= te('font.licence_title') ?></h3>
             <p><?= t('font.licence_text') ?></p>
         </article>
@@ -121,7 +121,7 @@ require EA_ROOT . '/include/header.php';
 <section class="wrap section--tight" id="use">
     <header class="section-head"><h2><?= te('font.use_title') ?></h2></header>
     <div class="font-columns">
-        <article class="glass font-card">
+        <article class="glass sem-card">
             <h3><sav-icon name="laptop"></sav-icon><?= te('font.use_computer') ?></h3>
             <ul>
                 <li><?= t('font.use_windows') ?></li>
@@ -129,7 +129,7 @@ require EA_ROOT . '/include/header.php';
                 <li><?= t('font.use_linux') ?></li>
             </ul>
         </article>
-        <article class="glass font-card font-card--wide">
+        <article class="glass sem-card sem-card--wide">
             <h3><sav-icon name="code"></sav-icon><?= te('font.use_web') ?></h3>
             <sav-code-block language="css" filename="style.css">@font-face {
     font-family: 'SavEmojis Color';
@@ -140,7 +140,7 @@ require EA_ROOT . '/include/header.php';
                  'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }</sav-code-block>
         </article>
-        <article class="glass font-card">
+        <article class="glass sem-card">
             <h3><sav-icon name="puzzle"></sav-icon><?= te('font.use_addon') ?></h3>
             <p><?= t('font.use_addon_text') ?></p>
         </article>

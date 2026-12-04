@@ -22,6 +22,9 @@ require_once EA_ROOT . '/include/emoji-fonts.php';
 const EA_WEEK_GAP = 26;  // an emoji does not come back within this many weeks
 const EA_WEEK_SEC = 7 * EA_DAY;
 
+/** How many weeks after this one are elected ahead. */
+const EA_WEEK_AHEAD = 4;
+
 /** The filters of the add-on's search (:red:, :woman:…): never shown as the shortcut of an emoji. */
 const EA_SEARCH_FILTERS = [':red:', ':orange:', ':yellow:', ':green:', ':blue:', ':purple:', ':pink:', ':brown:', ':black:', ':white:',
     ':gray:', ':grey:', ':gold:', ':silver:', ':transparent:', ':person:', ':man:', ':woman:'];
@@ -353,14 +356,62 @@ function emoji_week_ready(): bool
     if (!db_ready()) {
         return $ready = false;
     }
-    try {
-        db()->query('SELECT 1 FROM ' . tbl('emoji_week') . ' LIMIT 1');
-        db()->query('SELECT 1 FROM ' . tbl('emoji_week_pool') . ' LIMIT 1');
-        $ready = true;
-    } catch (Throwable $e) {
-        $ready = false;
+    $check = static function (): bool {
+        try {
+            db()->query('SELECT 1 FROM ' . tbl('emoji_week') . ' LIMIT 1');
+            db()->query('SELECT 1 FROM ' . tbl('emoji_week_pool') . ' LIMIT 1');
+            return true;
+        } catch (Throwable $e) {
+            return false;
+        }
+    };
+    $ready = $check();
+    if (!$ready) {
+        // a site installed before this feature: its tables are created now (db_install only adds what is missing)
+        try {
+            db_install();
+            $ready = $check();
+        } catch (Throwable $e) {
+            $ready = false;
+        }
+    }
+    if ($ready) {
+        try {
+            emoji_week_seed();       // only fills an empty pool
+        } catch (Throwable $e) {
+            // the candidates can still be added in the portal
+        }
     }
     return $ready;
+}
+
+/**
+ * A short description made from the official data and the add-on, for an emoji without a curiosity of its own (one
+ * chosen in the portal outside the candidates): when it joined Unicode, its family, how to find it in the add-on.
+ */
+function emoji_week_auto_curiosity(string $emoji): string
+{
+    $info = unicode_info($emoji);
+    if (!$info) {
+        return '';
+    }
+    [$year, $label] = unicode_since((string)$info['version']);
+    $name = emoji_title((string)$info['name']);
+    $family = mb_strtolower(str_replace('-', ' ', (string)$info['subgroup']));
+    $text = '<p>' . e($name) . ' joined Unicode in ' . e((string)$year) . ' (' . e($label) . '), among the emojis of '
+        . e(mb_strtolower((string)$info['group'])) . ', in the family “' . e($family) . '”.';
+    $others = array_values(array_filter(array_map(static fn($full) => unicode_info((string)$full),
+        array_keys(unicode_data())), static fn($i) => $i && $i['subgroup'] === $info['subgroup'] && $i['emoji'] !== $info['emoji']));
+    if (count($others) > 0) {
+        $text .= ' It shares that family with ' . count($others) . ' other ' . (count($others) === 1 ? 'emoji' : 'emojis') . ', such as '
+            . implode(' ', array_map(static fn($i) => e($i['emoji']), array_slice($others, 0, 4))) . '.';
+    }
+    $shortcut = emoji_shortcut($emoji);
+    if ($shortcut['alias'] !== '' || $shortcut['keywords']) {
+        $words = array_filter(array_merge([$shortcut['alias']], $shortcut['keywords']));
+        $text .= ' In the add-on, type ' . implode(' or ', array_map(static fn($w) => '<code>' . e($w) . '</code>', array_slice($words, 0, 3))) . ' to find it.';
+    }
+    return $text . '</p>';
 }
 
 /** Adds to a row what pages need: title, official data, dates, address. */
@@ -374,6 +425,9 @@ function emoji_week_prepare(array $row): array
     $row['monday'] = emoji_week_monday((string)$row['week']);
     $row['dates'] = emoji_week_dates((string)$row['week']);
     $row['url'] = emoji_week_url((string)$row['week']);
+    if (trim(strip_tags((string)($row['curiosity'] ?? ''))) === '') {
+        $row['curiosity'] = emoji_week_auto_curiosity((string)$row['emoji']);   // never a page without a description
+    }
     return $row;
 }
 
@@ -466,7 +520,7 @@ function emoji_week_draw(array $candidates, string $seed): array
  * The emoji of a week, elected and stored now if it has none. Two requests may elect at the same time: the second
  * insert hits the unique key and simply reads what the first one stored (they chose the same emoji anyway).
  */
-function emoji_week_ensure(string $week): ?array
+function emoji_week_ensure(string $week, bool $fetch = true): ?array
 {
     $existing = emoji_week_get($week);
     if ($existing || !emoji_week_valid($week) || !emoji_week_ready()) {
@@ -476,10 +530,13 @@ function emoji_week_ensure(string $week): ?array
     if (!$choice) {
         return null;
     }
+    $curiosity = trim((string)($choice['curiosity'] ?? '')) !== '' ? $choice['curiosity'] : emoji_week_auto_curiosity($choice['emoji']);
     try {
         db_run('INSERT INTO ' . tbl('emoji_week') . ' (week, emoji, curiosity, chosen_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-            [$week, $choice['emoji'], $choice['curiosity'], 'auto', now_utc(), now_utc()]);
-        emoji_fonts_fetch($choice['emoji']);
+            [$week, $choice['emoji'], $curiosity, 'auto', now_utc(), now_utc()]);
+        if ($fetch) {
+            emoji_fonts_fetch($choice['emoji']);
+        }
     } catch (PDOException $e) {
         if ((string)$e->getCode() !== '23000') {
             throw $e;
@@ -492,7 +549,13 @@ function emoji_week_ensure(string $week): ?array
 function emoji_week_current(): ?array
 {
     try {
-        return emoji_week_ensure(emoji_week_id());
+        $current = emoji_week_ensure(emoji_week_id());
+        // the next weeks are elected ahead (their pictures of the other fonts come when their week starts), so the
+        // portal shows them ready to be checked or changed
+        for ($i = 1; $i <= EA_WEEK_AHEAD; $i++) {
+            emoji_week_ensure(emoji_week_shift(emoji_week_id(), $i), false);
+        }
+        return $current;
     } catch (Throwable $e) {
         return null;
     }
@@ -518,7 +581,8 @@ function emoji_week_set(string $week, string $emoji, string $curiosity, string $
         $curiosity = (string)(emoji_week_pool_find($emoji)['curiosity'] ?? '');
     }
     if ($curiosity === '') {
-        $warnings[] = 'This emoji has no curiosity: its page shows only the official data.';
+        $curiosity = emoji_week_auto_curiosity($emoji);
+        $warnings[] = 'This emoji has no curiosity in the candidates: a description was written from its official data (you can edit it).';
     }
     $monday = emoji_week_monday($week);
     foreach (db_all('SELECT week FROM ' . tbl('emoji_week') . ' WHERE emoji = ? AND week <> ?', [$emoji, $week]) as $row) {
