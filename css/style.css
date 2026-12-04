@@ -820,6 +820,9 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .post-banner-version { font-family: var(--ea-display); font-weight: 600; font-size: clamp(1.5rem, 4.6vw, 2.6rem); line-height: 1; letter-spacing: -.02em; color: var(--pb-accent); white-space: nowrap; }
 .post-banner-version small { font-size: .5em; font-weight: 500; margin-inline-end: .06em; opacity: .85; }
 .post-banner-version.is-long { font-size: clamp(.95rem, 2.7vw, 1.5rem); }
+/* yellow emojis on the yellow banner: the drops take the red of the news banners, the number the cream of their text */
+.post-banner--release { --pb-accent: #fff6de; }
+.post-banner--release .post-banner-art > .orb { background: radial-gradient(circle at 30% 24%, #ef7086, #d43f58 55%, #b52c47); border-color: rgb(255 255 255 / .35); box-shadow: 0 10px 24px rgb(169 39 65 / .28), inset 0 -6px 14px rgb(0 0 0 / .08), inset 0 1px 0 rgb(255 255 255 / .45); }
 
 .article--banner { padding: 0; overflow: hidden; }
 .article-body { padding: clamp(1.4rem, 4vw, 2.75rem); }
