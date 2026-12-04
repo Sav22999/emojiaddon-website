@@ -80,31 +80,52 @@
         box-shadow: 0 30px 70px rgb(102 71 27 / .22), inset 0 1px 0 rgb(255 255 255 / .7);
         transform: rotate(2.5deg);
     }
-    .popup { border-radius: 20px; background: #fff; border: 1px solid #d4d4d4; overflow: hidden; font-family: 'Open Sans', 'Nunito', sans-serif; }
-    .bar { display: flex; gap: 10px; padding: 14px 14px 10px; }
+    /* the popup of Emoji 4.0 (css/popup.css of the add-on), a little bigger */
+    .popup {
+        border-radius: 20px;
+        overflow: hidden;
+        color: #33230a;
+        border: 1px solid rgb(102 71 27 / .14);
+        background:
+            radial-gradient(320px 240px at 0% -10%, rgb(255 204 77 / .75), transparent 70%),
+            radial-gradient(300px 260px at 105% 0%, rgb(232 89 110 / .28), transparent 70%),
+            radial-gradient(320px 280px at 90% 110%, rgb(255 160 70 / .3), transparent 70%),
+            #fff6de;
+    }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; }
     .search {
         flex: 1;
         display: flex;
         align-items: center;
         gap: 10px;
-        height: 44px;
-        padding: 0 14px;
-        border-radius: 10px;
-        background: #f3f3f3;
-        box-shadow: 0 0 0 3px #3399ff;
+        height: 46px;
+        padding: 0 16px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / .72);
+        border: 1px solid #f2b01e;
+        box-shadow: 0 0 0 4px rgb(255 204 77 / .35);
         font-size: 20px;
-        color: #1c1c1c;
     }
-    .search svg { width: 20px; height: 20px; }
-    .caret { display: inline-block; width: 2px; height: 22px; background: #3399ff; margin-left: -6px; }
-    .btn { width: 44px; height: 44px; border-radius: 10px; background: #f3f3f3; display: grid; place-items: center; }
-    .btn img { width: 24px; height: 24px; }
-    .tabs { display: flex; padding: 0 8px; border-bottom: 2px solid #d4d4d4; }
-    .tabs span { flex: 1; display: grid; place-items: center; padding: 9px 0 10px; border-radius: 8px 8px 0 0; }
-    .tabs span.on { background: #cfe5ff; }
-    .tabs img { width: 24px; height: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 12px; }
-    .grid img { width: 46px; height: 46px; margin: 6px auto; display: block; }
+    .search svg { flex: none; width: 20px; height: 20px; color: #6c5736; }
+    .search .x { margin-left: auto; width: 17px; height: 17px; }
+    .caret { display: inline-block; width: 2px; height: 22px; background: #33230a; margin-left: -8px; }
+    .btn, .tabs, .grid, .status {
+        border: 1px solid rgb(102 71 27 / .14);
+        background: rgb(255 255 255 / .62);
+        box-shadow: 0 8px 24px rgb(102 71 27 / .14), inset 0 1px 0 rgb(255 255 255 / .7);
+    }
+    .btn { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+    .btn svg { width: 22px; height: 22px; }
+    .tabs { display: flex; gap: 2px; margin: 0 12px; padding: 5px; border-radius: 999px; }
+    .tabs span { flex: 1; display: grid; place-items: center; height: 38px; border-radius: 999px; }
+    .tabs span.on { background: rgb(242 176 30 / .18); box-shadow: inset 0 0 0 2px #ffcc4d, 0 2px 8px rgb(242 176 30 / .22); }
+    .tabs img { width: 23px; height: 23px; }
+    .grid { display: grid; grid-template-columns: repeat(6, 1fr); margin: 10px 12px 0; padding: 6px; border-radius: 16px; }
+    .grid img { width: 42px; height: 42px; margin: 6px auto; display: block; }
+    .status { display: flex; align-items: center; gap: 10px; margin: 10px 12px 12px; padding: 8px 14px 8px 18px; border-radius: 999px; font-size: 17px; }
+    .status b { flex: 1; font-weight: 700; }
+    .status span { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #6c5736; }
+    .status span img { width: 19px; height: 19px; }
 
     .orb {
         position: absolute;
@@ -132,10 +153,11 @@
         <div class="popup">
             <div class="bar">
                 <div class="search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6b6b6b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     <span>:yellow:</span><span class="caret"></span>
+                    <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </div>
-                <div class="btn"><img src="../emojis/svg/2699.svg" alt=""></div>
+                <div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
             </div>
             <div class="tabs">
                 <span class="on"><img src="../emojis/svg/1f50d.svg" alt=""></span>
@@ -155,6 +177,7 @@
                 <img src="../emojis/svg/1f601.svg" alt=""><img src="../emojis/svg/1f34c.svg" alt=""><img src="../emojis/svg/1f31d.svg" alt="">
                 <img src="../emojis/svg/1f41d.svg" alt=""><img src="../emojis/svg/1f60e.svg" alt=""><img src="../emojis/svg/1f3c6.svg" alt="">
             </div>
+            <div class="status"><b>Results</b><span><img src="../images/icon.svg" alt="">Emoji 4.0</span></div>
         </div>
     </div>
 

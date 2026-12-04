@@ -84,11 +84,13 @@ require EA_ROOT . '/include/header.php';
         <div class="popup-frame glass" role="img" aria-label="<?= te('demo.label') ?>">
         <div class="popup" data-demo="readonly" inert>
             <div class="popup-bar">
-                <sav-input type="search" placeholder="<?= te('demo.placeholder') ?>" readonly tabindex="-1">
-                    <sav-icon slot="prefix" name="search"></sav-icon>
-                </sav-input>
-                <sav-button square appearance="soft" variant="neutral" icon="trash" tabindex="-1"></sav-button>
-                <sav-button square appearance="soft" variant="neutral" icon="settings" tabindex="-1"></sav-button>
+                <label class="popup-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" placeholder="<?= te('demo.placeholder') ?>" readonly tabindex="-1">
+                    <svg class="popup-clear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" hidden><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </label>
+                <span class="popup-icon" data-demo-trash><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></span>
+                <span class="popup-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
             </div>
             <div class="popup-tabs">
                 <span class="popup-tab" aria-selected="true">🕒</span>
@@ -98,7 +100,7 @@ require EA_ROOT . '/include/header.php';
                 <span class="popup-emoji"><?= $emoji ?></span>
 <?php endforeach; ?>
             </div>
-            <p class="popup-status"><strong><?= te('demo.hint') ?></strong><span>Emoji <?= e($facts['version']) ?></span></p>
+            <p class="popup-status"><span class="popup-preview"></span><strong><?= te('demo.hint') ?></strong><span class="popup-brand"><img src="/images/icon.svg" alt="" width="16" height="16">Emoji <?= e($facts['version']) ?></span></p>
         </div>
         </div>
         </div>

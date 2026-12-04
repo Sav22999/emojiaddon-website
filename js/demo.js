@@ -14,7 +14,9 @@
 
     const strings = window.EA.data || {};
     const readonly = popup.dataset.demo === 'readonly';
-    const input = popup.querySelector('sav-input');
+    const input = popup.querySelector('.popup-search input');
+    const clear = popup.querySelector('.popup-clear');           // the × of the field, shown when it has text
+    const trash = popup.querySelector('[data-demo-trash]');     // like the add-on: only in "Most used emojis"
     const tabs = popup.querySelector('.popup-tabs');
     const grid = popup.querySelector('.popup-grid');
     const status = popup.querySelector('.popup-status strong');
@@ -144,6 +146,17 @@
 
     function setValue(value) {
         input.value = value;
+        clear?.toggleAttribute('hidden', !value);   // an <svg>: the attribute, not the property
+    }
+
+    /** The status bar of the add-on names what the grid shows: the section, "Most used emojis" or "Results". */
+    function showTitle(id) {
+        if (trash) trash.hidden = id !== 'recent';
+        if (!readonly) return;
+        const data = engine.data || {};
+        status.textContent = id === 'recent' ? data.recent_title || ''
+            : id === 'results' ? data.results_title || ''
+                : (data.sections || []).find((item) => item.id === id)?.title || '';
     }
 
     function select(id) {
@@ -153,7 +166,7 @@
             tab.setAttribute('aria-selected', on ? 'true' : 'false');
             if (tab.dataset.tab === 'results') tab.hidden = id !== 'results';
         });
-        if (readonly) status.textContent = strings.demoHint || '';
+        showTitle(id);
         if (id === 'recent') {
             const list = recent.map((emoji) => engine.find(emoji)).filter(Boolean).map((entry) => ({entry}));
             draw(list, '🕒');
@@ -174,9 +187,8 @@
             tab.setAttribute('aria-selected', tab.dataset.tab === 'results' ? 'true' : 'false');
             if (tab.dataset.tab === 'results') tab.hidden = false;
         });
-        const count = draw(found, '🤷');
-        if (readonly) status.textContent = ((count === 1 ? strings.demoCountOne : strings.demoCount) || '').replace('{count}', count);
-        return count;
+        showTitle('results');
+        return draw(found, '🤷');
     }
 
     let drawn = null;   // what the grid shows now, so typing one more letter that finds the same emojis does not redraw them
