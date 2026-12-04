@@ -15,7 +15,7 @@ require EA_ROOT . '/include/header.php';
 ?>
 <section class="wrap error-page">
     <div>
-        <img src="/images/not-found.png" alt="" width="144" height="144">
+        <span class="error-emoji" aria-hidden="true"><?= emoji_img('🚧', '', false) ?></span>
         <p class="code">503</p>
         <h1><?= te('errors.503_title') ?></h1>
         <p><?= te('errors.503_text') ?></p>

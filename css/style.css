@@ -1426,3 +1426,7 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .font-detail { display: grid; justify-items: center; text-align: center; gap: .5rem; }
 .font-detail img { width: 160px; height: 160px; filter: drop-shadow(0 10px 18px rgb(90 50 0 / .2)); }
 .font-detail-meta { color: var(--sav-color-text-muted); font-size: .92rem; }
+
+/* error pages: a SavEmojis Color emoji instead of a picture */
+.error-emoji { display: inline-block; font-size: 144px; line-height: 1; filter: drop-shadow(0 14px 24px rgb(90 50 0 / .22)); }
+.error-emoji img.tw { width: 1em; height: 1em; vertical-align: top; }
