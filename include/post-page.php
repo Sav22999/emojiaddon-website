@@ -29,7 +29,7 @@ $page = [
         'author' => ['@id' => site_url('/') . '#author'],
         'publisher' => ['@id' => site_url('/') . '#author'],
         'description' => post_summary($post, 160),
-        'image' => site_url('/images/opengraph.png'),
+        'image' => site_url('/images/opengraph.jpg'),
         'inLanguage' => 'en',
         'mainEntityOfPage' => $url,
     ],

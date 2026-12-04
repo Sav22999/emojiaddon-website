@@ -13,7 +13,7 @@ $page = ($page ?? []) + [
     'canonical' => request_path(),
     'menu' => '',
     'noindex' => false,
-    'og_image' => '/images/opengraph.png',
+    'og_image' => '/images/opengraph.jpg',
     'og_type' => 'website',
     'scripts' => [],
     'english_only' => false,
@@ -28,7 +28,7 @@ $lang = current_lang();
 $fullTitle = $page['title'] !== '' ? $page['title'] . ' — ' . t('meta.suffix') : t('meta.title');
 $canonical = site_url($page['canonical']);
 $ogImage = preg_match('#^https?://#', $page['og_image']) ? $page['og_image'] : site_url($page['og_image']);
-$ogDefault = $page['og_image'] === '/images/opengraph.png';
+$ogDefault = $page['og_image'] === '/images/opengraph.jpg';
 $ogAlt = $page['og_image_alt'] !== '' ? $page['og_image_alt'] : t('meta.og_alt');
 // structured data shared by every page: the site (with its emoji search) and its author, plus the page's own and its path
 $jsonLd = [
@@ -88,7 +88,7 @@ $clientData = [
     <meta property="og:url" content="<?= e($canonical) ?>">
     <meta property="og:image" content="<?= e($ogImage) ?>">
 <?php if ($ogDefault): ?>
-    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 <?php endif; ?>
