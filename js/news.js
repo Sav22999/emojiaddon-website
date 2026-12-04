@@ -22,7 +22,12 @@
             const html = (await response.text()).trim();
             const page = Number(new URL(next, location.href).searchParams.get('page'));
             if (html) {
+                const before = list.children.length;
                 list.insertAdjacentHTML('beforeend', html);
+                // the new cards fade in like the first ones (script.js); not watched, they would stay transparent
+                const added = Array.from(list.children).slice(before);
+                if (window.EA?.reveal) window.EA.reveal(added);
+                else added.forEach((card) => card.classList.add('is-visible'));
                 const total = Number(pages?.querySelector('sav-pagination')?.getAttribute('pages') || page);
                 const url = new URL(next, location.href);
                 url.searchParams.set('page', String(page + 1));

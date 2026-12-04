@@ -83,11 +83,11 @@
         button.addEventListener('sav-copy', () => window.Sav?.toast?.(data.linkCopied || 'Copied', {variant: 'success', duration: 2200}));
     });
 
-    /* ---------- Emojis that copy themselves when clicked (event pages, the banner of the home page) ---------- */
+    /* ---------- Emojis that copy themselves when clicked (event pages, the banner of the home page, the animated emojis) ---------- */
 
     document.querySelectorAll('[data-copy-emojis]').forEach((box) => {
         box.addEventListener('click', (event) => {
-            const button = event.target.closest('.chip-emoji, .emoji-cell');
+            const button = event.target.closest('.chip-emoji, .emoji-cell, .anim-picture');
             if (!button || !navigator.clipboard) return;
             const emoji = button.dataset.emoji || button.textContent.trim();
             navigator.clipboard.writeText(emoji).then(() => {
@@ -102,24 +102,35 @@
     /* ---------- Sections that fade in while scrolling ---------- */
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const targets = document.querySelectorAll('[data-reveal]');
-    if (targets.length && !still && 'IntersectionObserver' in window) {
+    const revealing = !still && 'IntersectionObserver' in window;
+    const observer = revealing ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08}) : null;
+
+    /**
+     * Fades in the [data-reveal] elements given (or found inside them) when they come into view. Also for the cards
+     * added later by a script (window.EA.reveal(list), e.g. the next page of News): those not watched would stay hidden.
+     */
+    function reveal(scope) {
+        const targets = Array.from(scope.querySelectorAll ? scope.querySelectorAll('[data-reveal]:not(.is-visible)') : scope)
+            .filter((target) => target.hasAttribute('data-reveal') && !target.classList.contains('is-visible'));
+        if (!targets.length || !observer) return;
         root.classList.add('js-reveal');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            });
-        }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
-        targets.forEach((target, index) => {
-            // cards of the same row arrive one after the other
-            const siblings = target.parentElement ? Array.from(target.parentElement.children).filter((el) => el.hasAttribute('data-reveal')) : [];
-            const position = siblings.indexOf(target);
+        const rows = new Map();
+        targets.forEach((target) => {
+            // cards of the same row arrive one after the other (among the ones revealed together)
+            const position = rows.get(target.parentElement) || 0;
+            rows.set(target.parentElement, position + 1);
             if (position > 0) target.style.setProperty('--reveal-delay', Math.min(position, 6) * 60 + 'ms');
             observer.observe(target);
         });
         // never leave content hidden if something goes wrong
         setTimeout(() => targets.forEach((target) => target.classList.add('is-visible')), 4000);
     }
+    window.EA.reveal = reveal;
+    reveal(document);
 })();
