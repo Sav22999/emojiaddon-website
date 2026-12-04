@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/include/app.php';
 
-const SAVEMOJIS_VERSION = '1.3.1';
+const SAVEMOJIS_VERSION = '1.3.2';
 const SAVEMOJIS_RELEASE = 'https://github.com/Sav22999/emoji/releases/tag/savemojis-color-' . SAVEMOJIS_VERSION;
 const SAVEMOJIS_FILES = 'https://github.com/Sav22999/emoji/releases/download/savemojis-color-' . SAVEMOJIS_VERSION . '/';
 const SAVEMOJIS_SOURCE = 'https://github.com/Sav22999/emoji/tree/savemojis-color/savemojis';
