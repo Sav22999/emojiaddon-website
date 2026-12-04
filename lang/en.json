@@ -24,6 +24,28 @@
     "theme": "Theme",
     "skip": "Skip to content"
   },
+  "search": {
+    "open": "Search",
+    "shortcut_mac": "⌘K",
+    "shortcut": "Ctrl K",
+    "label": "Search the site and the emojis",
+    "placeholder": "Search emojis, guides, questions, news…",
+    "hint": "Type a word: an emoji (heart, :red:, :woman:), a question, a guide, a release…",
+    "emojis": "Emojis",
+    "pages": "On the site",
+    "all_emojis": "All the {count} emojis for “{query}”",
+    "all_emojis_one": "The emoji for “{query}” on the Emojis page",
+    "none": "Nothing found for “{query}”.",
+    "copied": "Copied {emoji} to the clipboard",
+    "kinds": {
+      "page": "Page",
+      "guide": "Guide",
+      "faq": "Question",
+      "release": "Release notes",
+      "news": "News",
+      "event": "Event"
+    }
+  },
   "common": {
     "add_to": "Add to {browser}",
     "all_browsers": "All browsers",

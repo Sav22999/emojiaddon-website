@@ -14,6 +14,21 @@
     }
     window.EA = {data};
 
+    /* ---------- /help/#faq-2: the question opens (a result of the search box) ---------- */
+
+    const openFaq = () => {
+        const match = /^#faq-\d+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+        if (!match) return;
+        // in an accordion with one question open at a time, the others close
+        if (match.parentElement?.hasAttribute('exclusive')) {
+            match.parentElement.querySelectorAll(':scope > sav-details[open]').forEach((other) => { if (other !== match) other.removeAttribute('open'); });
+        }
+        match.setAttribute('open', '');
+        requestAnimationFrame(() => match.scrollIntoView({block: 'center'}));
+    };
+    addEventListener('hashchange', openFaq);
+    openFaq();
+
     /* ---------- Emoji pictures: one that did not load is asked again, twice ---------- */
     // many pictures at once (the SavEmojis Color gallery, the emoji list) can lose one to a dropped or refused request:
     // without this its cell keeps only the small text of the emoji. js/emoji-engine.js turns it into text when it is marked data-failed.

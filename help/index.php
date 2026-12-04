@@ -46,7 +46,7 @@ require EA_ROOT . '/include/header.php';
     <header class="section-head"><h2><?= te('help.faq_title') ?></h2></header>
     <sav-accordion exclusive class="faq">
 <?php foreach ($faq as $index => $item): ?>
-        <sav-details summary="<?= e($item['q']) ?>"<?= $index === 0 ? ' open' : '' ?>><div class="prose prose--compact"><p><?= $item['a'] ?></p></div></sav-details>
+        <sav-details id="faq-<?= $index + 1 ?>" summary="<?= e($item['q']) ?>"<?= $index === 0 ? ' open' : '' ?>><div class="prose prose--compact"><p><?= $item['a'] ?></p></div></sav-details>
 <?php endforeach; ?>
     </sav-accordion>
 </section>

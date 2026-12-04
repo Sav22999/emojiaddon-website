@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+require_once EA_ROOT . '/include/emoji-data.php';
+
 $page = ($page ?? []) + [
     'title' => '',
     'description' => t('meta.description'),
@@ -63,7 +65,23 @@ $clientData = [
     'copyFailed' => t('demo.copy_failed'),
     'linkCopied' => t('common.link_copied'),
     'svgQuery' => twemoji_query(), // "?v=1.3" for the SVGs of the emojis drawn by the scripts
+    // the search box of the header (js/search.js): the emojis of the add-on and the pages of the site
+    'search' => [
+        'emojiData' => asset('/emojis/data/' . emoji_data_lang() . '.json'),
+        'index' => '/api/search/?hl=' . rawurlencode($lang),
+        'hint' => t('search.hint'),
+        'emojis' => t('search.emojis'),
+        'pages' => t('search.pages'),
+        'allEmojis' => t('search.all_emojis'),
+        'allEmojisOne' => t('search.all_emojis_one'),
+        'none' => t('search.none'),
+        'copied' => t('search.copied'),
+        'shortcutMac' => t('search.shortcut_mac'),
+        'kinds' => t_list('search.kinds'),
+    ],
 ] + ($page['client'] ?? []);
+// every page has the search box, so the emoji engine too (before the scripts of the page that use it)
+$pageScripts = array_values(array_unique(array_merge(['/js/emoji-engine.js'], $page['scripts'], ['/js/search.js'])));
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($lang) ?>" dir="<?= e(t('dir')) ?>" class="sav-style-glass sav-theme-auto">
@@ -117,7 +135,7 @@ $clientData = [
     <link rel="stylesheet" href="<?= e(asset('/css/style.css')) ?>">
     <script src="<?= e(SAV_BASE) ?>sav.js" defer integrity="<?= e(SAV_JS_SRI) ?>" crossorigin="anonymous"></script>
     <script src="<?= e(asset('/js/script.js')) ?>" defer></script>
-<?php foreach ($page['scripts'] as $navScript): ?>
+<?php foreach ($pageScripts as $navScript): ?>
     <script src="<?= e(asset($navScript)) ?>" defer></script>
 <?php endforeach; ?>
     <script type="application/json" id="ea-data"><?= json_encode($clientData, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
@@ -135,6 +153,7 @@ $clientData = [
 <?php foreach ($navItems as $navId => [$navHref, $navLabel]): ?>
         <a href="<?= e($navHref) ?>"<?= $page['menu'] === $navId ? ' aria-current="page"' : '' ?>><?= e($navLabel) ?></a>
 <?php endforeach; ?>
+        <sav-button slot="actions" size="sm" appearance="outline" variant="neutral" icon="search" class="header-search" data-search-open label="<?= te('search.label') ?>"><span class="header-search-text"><?= te('search.open') ?></span><kbd class="header-search-key" data-search-key><?= te('search.shortcut') ?></kbd></sav-button>
 <?php if (i18n_multilingual()): ?>
         <sav-dropdown slot="actions" placement="bottom-end" class="lang-menu" label="<?= te('nav.language') ?>">
             <sav-button slot="trigger" size="sm" appearance="ghost" variant="neutral" icon="globe" caret label="<?= te('nav.language') ?>"><?= e(strtoupper($lang)) ?></sav-button>
@@ -147,6 +166,12 @@ $clientData = [
         <sav-button slot="actions" size="sm" href="/install/" icon="download" class="header-cta"><?= te('nav.get') ?></sav-button>
     </sav-header>
 </div>
+<sav-dialog class="search-dialog" data-search label="<?= te('search.label') ?>" style="--width: 40rem">
+    <sav-input type="search" data-search-input placeholder="<?= te('search.placeholder') ?>" enterkeyhint="search" autocomplete="off" spellcheck="false">
+        <sav-icon slot="prefix" name="search"></sav-icon>
+    </sav-input>
+    <div class="search-results" data-search-results aria-live="polite"><p class="search-hint"><?= te('search.hint') ?></p></div>
+</sav-dialog>
 <?php if (setting_on('announcement_enabled') && setting('announcement_text') !== ''): ?>
 <div class="announcement">
     <p>
