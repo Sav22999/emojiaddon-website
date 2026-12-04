@@ -41,6 +41,15 @@ if (is_file($credentials)) {
     require $credentials;
 }
 unset($credentials);
+// a local address in a credentials.php copied to the server would put localhost in the canonical links, the sitemap and
+// the Open Graph tags: when the visitor is not on a local host, the public address is used instead
+$localHost = '#^https?://(localhost|127\.0\.0\.1|\[::1\]|[^/]+\.(localhost|test))(:\d+)?(/|$)#i';
+$requestHost = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+if (preg_match($localHost, (string)$site_url) && $requestHost !== ''
+    && !preg_match('/^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost|.+\.test)$/', $requestHost)) {
+    $site_url = 'https://www.emojiaddon.com';
+}
+unset($localHost, $requestHost);
 $GLOBALS['ea_config'] = [
     'site_url' => rtrim((string)$site_url, '/'),
     'db_driver' => (string)$db_driver,

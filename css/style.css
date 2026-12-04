@@ -820,6 +820,8 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.18); 
 .post-banner-version small { font-size: .5em; font-weight: 500; margin-inline-end: .08em; opacity: .85; }
 .post-banner-version.is-long { font-size: clamp(1.6rem, 5vw, 2.6rem); }
 .post-banner--release .post-banner-art { width: auto; aspect-ratio: auto; padding-inline: 1rem .5rem; }
+/* the box around a version number is not square: the orbs get a fixed size (34% of the other banners' art), or they become ellipses */
+.post-banner--release .post-banner-art > .orb--a, .post-banner--release .post-banner-art > .orb--b { width: clamp(1.87rem, 5.78vw, 3.06rem); height: auto; aspect-ratio: 1; }
 
 .article--banner { padding: 0; overflow: hidden; }
 .article-body { padding: clamp(1.4rem, 4vw, 2.75rem); }
