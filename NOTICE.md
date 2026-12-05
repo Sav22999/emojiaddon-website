@@ -12,7 +12,7 @@ The texts of the posts, the screenshots and the pictures in `uploads/` and `imag
 - **Stack Sans Notch** (`css/fonts/stack-sans-notch.ttf`), used only for the author's signature: SIL Open Font
   License 1.1, see `css/fonts/OFL-stack-sans-notch.txt`.
 - **SavEmojis Color** (`emojis/svg/`, the emojis of the whole site, and `css/fonts/savemojis-color.woff2`): by Saverio
-  Morelli, https://github.com/Sav22999/emoji/tree/savemojis-color/savemojis. Drawings: CC BY 4.0
+  Morelli, https://github.com/Sav22999/savemojis-color. Drawings: CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/), see `emojis/svg/LICENSE-GRAPHICS.txt`; font: SIL Open Font License 1.1,
   see `css/fonts/OFL-savemojis-color.txt`.
 - **Twemoji** (the icon of the project, drawn from one of its emojis): graphics by Twitter, Inc. and other contributors,

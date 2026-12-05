@@ -78,6 +78,6 @@ if ($set === 'Twemoji') {
 } else {
     file_put_contents("$target/LICENSE-GRAPHICS.txt", "SavEmojis Color — drawings by Saverio Morelli and the SavEmojis contributors.\n"
         . "Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\n"
-        . "Source: https://github.com/Sav22999/emoji/tree/savemojis-color/savemojis\n");
+        . "Source: https://github.com/Sav22999/savemojis-color\n");
 }
 echo "$set $version: $copied SVG files, " . count($fe0f) . " names with fe0f -> emojis/svg/\n";

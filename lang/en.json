@@ -596,6 +596,7 @@
     "dl_svg": "The {count} drawings, 128 × 128",
     "download_note": "Downloads come from {release}, where every version is kept. The drawings and the tools that make the font are in the {source}.",
     "source": "source code",
+    "repo": "Sav22999/savemojis-color on GitHub",
     "style_title": "The style",
     "style_text": "Soft, rounded shapes without outlines, a darker rim that gives volume and a white glass shine at the top: the look of SavComponents Glass, in the family of flat emoji sets. Every emoji is drawn from its meaning, from scratch.",
     "works_title": "Where it works",

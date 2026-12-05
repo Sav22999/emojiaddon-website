@@ -5,10 +5,10 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 2) . '/include/app.php';
 
-const SAVEMOJIS_VERSION = '1.3.2';
-const SAVEMOJIS_RELEASE = 'https://github.com/Sav22999/emoji/releases/tag/savemojis-color-' . SAVEMOJIS_VERSION;
-const SAVEMOJIS_FILES = 'https://github.com/Sav22999/emoji/releases/download/savemojis-color-' . SAVEMOJIS_VERSION . '/';
-const SAVEMOJIS_SOURCE = 'https://github.com/Sav22999/emoji/tree/savemojis-color/savemojis';
+const SAVEMOJIS_VERSION = '1.3.3';
+const SAVEMOJIS_RELEASE = 'https://github.com/Sav22999/savemojis-color/releases/tag/' . SAVEMOJIS_VERSION;
+const SAVEMOJIS_FILES = 'https://github.com/Sav22999/savemojis-color/releases/download/' . SAVEMOJIS_VERSION . '/';
+const SAVEMOJIS_SOURCE = 'https://github.com/Sav22999/savemojis-color';
 
 // the emojis of Unicode (the gallery shows the same ones; the font also has the skin tone swatches and the 26 flag letters)
 $unicode = json_decode((string)@file_get_contents(EA_ROOT . '/emojis/data/unicode.json'), true) ?: [];
@@ -59,6 +59,7 @@ require EA_ROOT . '/include/header.php';
     <span class="eyebrow"><sav-icon name="palette"></sav-icon><?= te('font.eyebrow', ['version' => SAVEMOJIS_VERSION]) ?></span>
     <h1><?= te('font.title') ?></h1>
     <p class="lead"><?= te('font.lead', ['count' => $count]) ?></p>
+    <p class="button-row page-repo"><sav-button size="sm" appearance="outline" variant="neutral" href="<?= e(SAVEMOJIS_SOURCE) ?>" target="_blank" rel="noopener"><span slot="prefix" class="bi bi-github"></span><?= te('font.repo') ?></sav-button></p>
     <nav class="filter" style="margin:1.5rem 0 0" aria-label="<?= te('emojis.title') ?>">
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/" icon="search"><?= te('emojis.tab_all') ?></sav-button>
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/events/" icon="calendar-days"><?= te('emojis.tab_events') ?></sav-button>

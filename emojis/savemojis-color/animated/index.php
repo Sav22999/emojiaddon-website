@@ -5,7 +5,8 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__, 3) . '/include/app.php';
 
-const SAVEMOJIS_ANIMATED_SOURCE = 'https://github.com/Sav22999/emoji/tree/savemojis-color/savemojis/animated';
+const SAVEMOJIS_REPO = 'https://github.com/Sav22999/savemojis-color';
+const SAVEMOJIS_ANIMATED_SOURCE = 'https://github.com/Sav22999/savemojis-color/tree/main/animated';
 
 $index = emoji_animated_index();
 $unicode = json_decode((string)@file_get_contents(EA_ROOT . '/emojis/data/unicode.json'), true) ?: [];
@@ -54,6 +55,7 @@ require EA_ROOT . '/include/header.php';
     <span class="eyebrow"><sav-icon name="sparkles"></sav-icon><?= te('animated.eyebrow', ['count' => (string)$count]) ?></span>
     <h1><?= te('animated.title') ?></h1>
     <p class="lead"><?= te('animated.lead') ?></p>
+    <p class="button-row page-repo"><sav-button size="sm" appearance="outline" variant="neutral" href="<?= e(SAVEMOJIS_REPO) ?>" target="_blank" rel="noopener"><span slot="prefix" class="bi bi-github"></span><?= te('font.repo') ?></sav-button></p>
     <nav class="filter" style="margin:1.5rem 0 0" aria-label="<?= te('emojis.title') ?>">
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/" icon="search"><?= te('emojis.tab_all') ?></sav-button>
         <sav-button size="sm" pill appearance="outline" variant="neutral" href="/emojis/events/" icon="calendar-days"><?= te('emojis.tab_events') ?></sav-button>
