@@ -123,6 +123,7 @@ require EA_ROOT . '/include/header.php';
         <article class="glass sem-card sem-card--wide">
             <h3><sav-icon name="scale"></sav-icon><?= te('font.licence_title') ?></h3>
             <p><?= t('animated.licence', ['source' => '<a href="' . e(SAVEMOJIS_ANIMATED_SOURCE) . '" target="_blank" rel="noopener">' . te('font.source') . '</a>']) ?></p>
+            <p><?= te('animated.ai_note') ?></p>
         </article>
     </div>
     <p class="button-row" style="margin-top:1.5rem">

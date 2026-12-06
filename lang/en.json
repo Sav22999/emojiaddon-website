@@ -628,6 +628,7 @@
     "svg": "SVG picture",
     "since": "Emoji {version}",
     "noscript": "The list of every emoji needs JavaScript; the downloads above work without it.",
+    "ai_note": "SavEmojis Color is made by Saverio Morelli with the support of AI, which helped write the code that draws the emojis and builds the font.",
     "animated_title": "Some of them move, too",
     "animated_text": "SavEmojis Color Animated: {count} of the most used emojis in a short loop, as animated SVG, WebP and GIF. The same drawings, now laughing, blinking and beating.",
     "animated_cta": "See the animated emojis"
@@ -656,6 +657,7 @@
     "use_text_text": "A font cannot move: when you copy an emoji you copy a character, and every app draws it still. The animated emojis are pictures, to put in a page or send as images.",
     "licence": "The animated emojis are under <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, like the drawings of SavEmojis Color: use them anywhere, also in your projects, with a credit to “SavEmojis by Saverio Morelli”. They are made from the still drawings by a script in the {source}.",
     "more": "More emojis will move in the next versions.",
+    "ai_note": "Like the font, the animated emojis are made with the support of AI, which helped write the script that animates them.",
     "back": "Every emoji of SavEmojis Color"
   }
 }

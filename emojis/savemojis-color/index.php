@@ -130,6 +130,7 @@ require EA_ROOT . '/include/header.php';
         <article class="glass sem-card">
             <h3><sav-icon name="scale"></sav-icon><?= te('font.licence_title') ?></h3>
             <p><?= t('font.licence_text') ?></p>
+            <p><?= te('font.ai_note') ?></p>
         </article>
     </div>
 </section>
