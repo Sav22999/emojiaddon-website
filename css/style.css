@@ -1685,3 +1685,7 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.14); 
 .bk .bk-state { min-height: 7em; }
 .bk .bk-v-icon .bk-state img, .bk .bk-state img { height: 3.2em; }
 .bk .bk-pair + p, .bk .bk-states + p { margin-top: .9em; }
+.bk .bk-zip { display: flex; flex-wrap: wrap; align-items: center; gap: .35em .6em; margin: 1em 0 0; padding: .8em 1em; border: 1px solid var(--bk-border, rgba(127, 127, 127, .3)); border-radius: 12px; }
+.bk .bk-zip-i { flex: none; width: 1.2em; height: 1.2em; }
+.bk .bk-zip-a { font-weight: 700; }
+.bk .bk-zip span { font-size: .9em; opacity: .85; }
