@@ -415,6 +415,10 @@
     "title": "Privacy policy",
     "description": "How the Emoji add-on and its website treat your data: no tracking, no cookies, no personal data collected."
   },
+  "logos": {
+    "title": "Using the name and logo",
+    "description": "How to use the name and logo of the Emoji add-on: what you can do without asking, what you cannot, and the files to download."
+  },
   "errors": {
     "404_title": "Page not found",
     "404_text": "This page took a wrong turn. It may have moved with the new website, or it never existed.",
@@ -434,6 +438,7 @@
     "project": "Project",
     "translate": "Translate",
     "privacy": "Privacy policy",
+    "logos": "Name and logo",
     "feed": "RSS feed",
     "developed_with": "Developed with",
     "love": "love",

@@ -53,6 +53,7 @@ $social = [
             <ul>
                 <li><a href="/donate/"><?= te('nav.donate') ?></a></li>
                 <li><a href="/privacy/"><?= te('footer.privacy') ?></a></li>
+                <li><a href="/logos/"><?= te('footer.logos') ?></a></li>
                 <li><a href="/feed/"><?= te('footer.feed') ?></a></li>
             </ul>
         </nav>
