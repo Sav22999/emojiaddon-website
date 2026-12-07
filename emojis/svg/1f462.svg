@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <path d="M66 6H106V100L104 122H94L92 106H20Q8 106 8 96Q8 86 24 82L58 74Q66 72 66 62Z" fill="#6436a8" transform="translate(3.5 3.5)"/>
-  <path d="M66 6H106V100L104 122H94L92 106H20Q8 106 8 96Q8 86 24 82L58 74Q66 72 66 62Z" fill="#8a4fd0"/>
-  <rect x="64" y="4" width="44" height="12" rx="6" fill="#b48ef0"/>
-  <rect x="6" y="100" width="90" height="7" rx="3.5" fill="#4a2a80"/>
-  <rect x="84.5" y="18.5" width="79" height="3" rx="1.5" fill="#ffd84d" transform="rotate(90 86 20)"/>
-  <ellipse cx="76" cy="40" rx="4" ry="16" fill="#ffffff" fill-opacity="0.4"/>
+  <path d="M84 100L104 100L101 122L91 122Z" fill="#3a1c0c" transform="translate(3 3)"/>
+  <path d="M84 100L104 100L101 122L91 122Z" fill="#5a2e14"/>
+  <path d="M10 96Q8 110 20 110L66 110Q74 104 70 100L14 100Z" fill="#3a1c0c" transform="translate(3 3)"/>
+  <path d="M10 96Q8 110 20 110L66 110Q74 104 70 100L14 100Z" fill="#5a2e14"/>
+  <path d="M60 12L100 12C103 44 99 74 102 102L86 102Q74 96 66 104L18 104C6 104 6 90 18 86C34 80 52 76 57 66C60 50 57 30 60 12Z" fill="#7e4220" transform="translate(3.5 3.5)"/>
+  <path d="M60 12L100 12C103 44 99 74 102 102L86 102Q74 96 66 104L18 104C6 104 6 90 18 86C34 80 52 76 57 66C60 50 57 30 60 12Z" fill="#b5682f"/>
+  <path d="M18 88C30 84 44 81 52 76C50 84 40 92 18 96C12 96 12 90 18 88Z" fill="#c97a3e"/>
+  <path d="M57 66C60 50 57 30 60 12L68 12C66 32 68 52 64 70Z" fill="#c97a3e"/>
+  <rect x="59.5" y="9.5" width="50" height="14" rx="7" fill="#9c5626"/>
+  <rect x="56" y="6" width="50" height="14" rx="7" fill="#d6914e"/>
+  <rect x="92.5" y="22.5" width="71.03" height="3" rx="1.5" fill="#7e4220" transform="rotate(88.32 94 24)"/>
+  <rect x="91" y="26" width="8" height="12" rx="3" fill="#e8c060"/>
+  <ellipse cx="78" cy="46" rx="5" ry="18" fill="#ffffff" fill-opacity="0.35"/>
+  <ellipse cx="30" cy="90" rx="8" ry="3" fill="#ffffff" fill-opacity="0.45" transform="rotate(-14 30 90)"/>
+  <ellipse cx="72" cy="11" rx="10" ry="2.5" fill="#ffffff" fill-opacity="0.45"/>
 </svg>
