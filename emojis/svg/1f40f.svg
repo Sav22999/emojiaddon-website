@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="58" y="80" width="8" height="32" rx="4" fill="#3e312a"/>
-  <rect x="98" y="80" width="8" height="32" rx="4" fill="#3e312a"/>
-  <rect x="48" y="80" width="8" height="32" rx="4" fill="#5c4a40"/>
-  <rect x="88" y="80" width="8" height="32" rx="4" fill="#5c4a40"/>
+  <rect x="57.98" y="79.97" width="18.7" height="8.05" rx="4.02" fill="#3e312a" transform="rotate(78.63 62 84)"/>
+  <rect x="60.6" y="90.94" width="15.39" height="7" rx="3.5" fill="#3e312a" transform="rotate(104.5 64.1 94.44)"/>
+  <rect x="59.76" y="100.32" width="9.43" height="4.48" rx="2.24" fill="#3e312a" transform="rotate(85.95 62 102.56)"/>
+  <rect x="90.4" y="76.4" width="23.01" height="11.2" rx="5.6" fill="#3e312a" transform="rotate(109.03 96 82)"/>
+  <rect x="88.83" y="89.83" width="18.95" height="6.65" rx="3.32" fill="#3e312a" transform="rotate(49.12 92.15 93.16)"/>
+  <rect x="97.96" y="100.22" width="10.25" height="4.48" rx="2.24" fill="#3e312a" transform="rotate(119.05 100.2 102.46)"/>
+  <path d="M56.82 111.79Q56.12 113 57.52 113L62.88 113Q64.28 113 63.95 111.64L63.52 109.86Q63.19 108.5 61.79 108.5L60.11 108.5Q58.71 108.5 58.01 109.71Z" fill="#140f0c" transform="translate(1.5 1.5)"/>
+  <path d="M56.82 111.79Q56.12 113 57.52 113L62.88 113Q64.28 113 63.95 111.64L63.52 109.86Q63.19 108.5 61.79 108.5L60.11 108.5Q58.71 108.5 58.01 109.71Z" fill="#1e1712"/>
+  <rect x="59.75" y="109.62" width="1.4" height="3.38" rx="0.7" fill="#625d59"/>
+  <path d="M91.87 111.79Q91.17 113 92.58 113L97.92 113Q99.33 113 99 111.64L98.57 109.86Q98.24 108.5 96.84 108.5L95.16 108.5Q93.76 108.5 93.06 109.71Z" fill="#140f0c" transform="translate(1.5 1.5)"/>
+  <path d="M91.87 111.79Q91.17 113 92.58 113L97.92 113Q99.33 113 99 111.64L98.57 109.86Q98.24 108.5 96.84 108.5L95.16 108.5Q93.76 108.5 93.06 109.71Z" fill="#1e1712"/>
+  <rect x="94.8" y="109.62" width="1.4" height="3.38" rx="0.7" fill="#625d59"/>
+  <rect x="45.69" y="79.69" width="19.66" height="8.62" rx="4.31" fill="#5c4a40" transform="rotate(78.23 50 84)"/>
+  <rect x="48.5" y="91.05" width="16.2" height="7.5" rx="3.75" fill="#5c4a40" transform="rotate(105 52.25 94.8)"/>
+  <rect x="47.6" y="100.8" width="10.11" height="4.8" rx="2.4" fill="#5c4a40" transform="rotate(85.95 50 103.2)"/>
+  <rect x="98" y="76" width="24.24" height="12" rx="6" fill="#5c4a40" transform="rotate(109.7 104 82)"/>
+  <rect x="96.31" y="89.96" width="20.03" height="7.12" rx="3.56" fill="#5c4a40" transform="rotate(48.06 99.88 93.52)"/>
+  <rect x="106.1" y="100.72" width="10.96" height="4.8" rx="2.4" fill="#5c4a40" transform="rotate(119.14 108.5 103.12)"/>
+  <path d="M44.53 112.8Q43.81 114 45.21 114L51.04 114Q52.44 114 52.09 112.64L51.63 110.86Q51.27 109.5 49.88 109.5L47.88 109.5Q46.48 109.5 45.76 110.7Z" fill="#1b1511" transform="translate(1.5 1.5)"/>
+  <path d="M44.53 112.8Q43.81 114 45.21 114L51.04 114Q52.44 114 52.09 112.64L51.63 110.86Q51.27 109.5 49.88 109.5L47.88 109.5Q46.48 109.5 45.76 110.7Z" fill="#2a201a"/>
+  <rect x="47.59" y="110.62" width="1.4" height="3.38" rx="0.7" fill="#6a635f"/>
+  <path d="M99.65 112.8Q98.94 114 100.34 114L106.16 114Q107.56 114 107.21 112.64L106.75 110.86Q106.4 109.5 105 109.5L103 109.5Q101.6 109.5 100.89 110.7Z" fill="#1b1511" transform="translate(1.5 1.5)"/>
+  <path d="M99.65 112.8Q98.94 114 100.34 114L106.16 114Q107.56 114 107.21 112.64L106.75 110.86Q106.4 109.5 105 109.5L103 109.5Q101.6 109.5 100.89 110.7Z" fill="#2a201a"/>
+  <rect x="102.72" y="110.62" width="1.4" height="3.38" rx="0.7" fill="#6a635f"/>
   <g transform="translate(3 3.5)"><ellipse cx="76" cy="62" rx="34" ry="20" fill="#d8cbb2"/><circle cx="46" cy="58" r="12" fill="#d8cbb2"/><circle cx="58" cy="48" r="12" fill="#d8cbb2"/><circle cx="76" cy="44" r="12" fill="#d8cbb2"/><circle cx="94" cy="48" r="12" fill="#d8cbb2"/><circle cx="106" cy="58" r="12" fill="#d8cbb2"/><circle cx="104" cy="74" r="12" fill="#d8cbb2"/><circle cx="88" cy="80" r="12" fill="#d8cbb2"/><circle cx="68" cy="80" r="12" fill="#d8cbb2"/><circle cx="52" cy="74" r="12" fill="#d8cbb2"/></g>
   <ellipse cx="76" cy="62" rx="34" ry="20" fill="#f6efe1"/>
   <circle cx="46" cy="58" r="12" fill="#f6efe1"/>

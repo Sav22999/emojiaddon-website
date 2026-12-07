@@ -2,14 +2,19 @@
   <path d="M90 84C112 82 124 62 120 40C116 18 96 10 82 18C96 22 104 34 100 48C96 60 86 66 78 72Z" fill="#1c1b22" transform="translate(3 3.5)"/>
   <path d="M90 84C112 82 124 62 120 40C116 18 96 10 82 18C96 22 104 34 100 48C96 60 86 66 78 72Z" fill="#2f2d38"/>
   <path d="M86 22C98 26 106 38 104 52C102 62 94 70 86 74C92 64 96 56 94 46C92 36 86 28 80 24Z" fill="#f6f6f8"/>
-  <rect x="46" y="84" width="9" height="24" rx="4.5" fill="#1c1b22"/>
-  <rect x="86" y="84" width="9" height="24" rx="4.5" fill="#1c1b22"/>
-  <g transform="translate(3 3.5)"><ellipse cx="66" cy="76" rx="34" ry="20" fill="#1c1b22"/><circle cx="30" cy="72" r="18" fill="#1c1b22"/><ellipse cx="14" cy="80" rx="10" ry="7" fill="#1c1b22"/><rect x="36" y="86" width="10" height="24" rx="5" fill="#1c1b22"/><rect x="76" y="86" width="10" height="24" rx="5" fill="#1c1b22"/><circle cx="34" cy="56" r="6" fill="#1c1b22"/></g>
+  <g transform="translate(0 0)"><rect x="48.83" y="80.83" width="19.86" height="10.35" rx="5.17" fill="#1c1b22" transform="rotate(73.51 54 86)"/><rect x="52.2" y="90.62" width="19.44" height="9" rx="4.5" fill="#1c1b22" transform="rotate(105 56.7 95.12)"/><rect x="49.95" y="101.15" width="10.38" height="8.1" rx="4.05" fill="#1c1b22" transform="rotate(113.2 54 105.2)"/><ellipse cx="50.85" cy="107.3" rx="6.48" ry="3.06" fill="#1c1b22"/><rect x="72.8" y="76.8" width="24.79" height="14.4" rx="7.2" fill="#1c1b22" transform="rotate(115.68 80 84)"/><rect x="70.78" y="88.64" width="23.41" height="9.45" rx="4.73" fill="#1c1b22" transform="rotate(39.3 75.5 93.36)"/><rect x="82.47" y="98.38" width="15.08" height="7.65" rx="3.82" fill="#1c1b22" transform="rotate(136.64 86.3 102.2)"/><ellipse cx="76.85" cy="107.3" rx="6.48" ry="3.06" fill="#1c1b22"/></g>
+  <g transform="translate(3 3.5)"><ellipse cx="66" cy="76" rx="34" ry="20" fill="#1c1b22"/><circle cx="30" cy="72" r="18" fill="#1c1b22"/><ellipse cx="14" cy="80" rx="10" ry="7" fill="#1c1b22"/><rect x="36.25" y="82.25" width="20.74" height="11.5" rx="5.75" fill="#1c1b22" transform="rotate(71.06 42 88)"/><rect x="40" y="91.74" width="20.12" height="10" rx="5" fill="#1c1b22" transform="rotate(107.25 45 96.74)"/><rect x="37.5" y="101.9" width="10.89" height="9" rx="4.5" fill="#1c1b22" transform="rotate(122.01 42 106.4)"/><ellipse cx="38.5" cy="108" rx="7.2" ry="3.4" fill="#1c1b22"/><rect x="80" y="78" width="26.3" height="16" rx="8" fill="#1c1b22" transform="rotate(119.05 88 86)"/><rect x="77.75" y="89.75" width="25.21" height="10.5" rx="5.25" fill="#1c1b22" transform="rotate(35.31 83 95)"/><rect x="90.75" y="99.25" width="16" height="8.5" rx="4.25" fill="#1c1b22" transform="rotate(143.13 95 103.5)"/><ellipse cx="84.5" cy="108" rx="7.2" ry="3.4" fill="#1c1b22"/><circle cx="34" cy="56" r="6" fill="#1c1b22"/></g>
   <ellipse cx="66" cy="76" rx="34" ry="20" fill="#2f2d38"/>
   <circle cx="30" cy="72" r="18" fill="#2f2d38"/>
   <ellipse cx="14" cy="80" rx="10" ry="7" fill="#2f2d38"/>
-  <rect x="36" y="86" width="10" height="24" rx="5" fill="#2f2d38"/>
-  <rect x="76" y="86" width="10" height="24" rx="5" fill="#2f2d38"/>
+  <rect x="36.25" y="82.25" width="20.74" height="11.5" rx="5.75" fill="#2f2d38" transform="rotate(71.06 42 88)"/>
+  <rect x="40" y="91.74" width="20.12" height="10" rx="5" fill="#2f2d38" transform="rotate(107.25 45 96.74)"/>
+  <rect x="37.5" y="101.9" width="10.89" height="9" rx="4.5" fill="#2f2d38" transform="rotate(122.01 42 106.4)"/>
+  <ellipse cx="38.5" cy="108" rx="7.2" ry="3.4" fill="#2f2d38"/>
+  <rect x="80" y="78" width="26.3" height="16" rx="8" fill="#2f2d38" transform="rotate(119.05 88 86)"/>
+  <rect x="77.75" y="89.75" width="25.21" height="10.5" rx="5.25" fill="#2f2d38" transform="rotate(35.31 83 95)"/>
+  <rect x="90.75" y="99.25" width="16" height="8.5" rx="4.25" fill="#2f2d38" transform="rotate(143.13 95 103.5)"/>
+  <ellipse cx="84.5" cy="108" rx="7.2" ry="3.4" fill="#2f2d38"/>
   <circle cx="34" cy="56" r="6" fill="#2f2d38"/>
   <path d="M26 58C36 52 70 52 94 62C70 60 40 62 30 66Z" fill="#f6f6f8"/>
   <rect x="24" y="56" width="6" height="16" rx="3" fill="#f6f6f8" transform="rotate(-20 27 64)"/>

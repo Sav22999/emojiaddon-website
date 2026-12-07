@@ -20,6 +20,9 @@
   <g transform="translate(3.5 3.5)"><path d="M28 68C23 34 40 13 66 13C90 13 105 32 100 68L95 68C94 56 91 47 85 42C72 48 50 47 40 38C37 47 35 57 34 68Z" fill="#4a2c16"/></g>
   <path d="M28 68C23 34 40 13 66 13C90 13 105 32 100 68L95 68C94 56 91 47 85 42C72 48 50 47 40 38C37 47 35 57 34 68Z" fill="#6b4226"/>
   <ellipse cx="47" cy="30" rx="9" ry="4.5" fill="#ffffff" fill-opacity="0.45" transform="rotate(-35 47 30)"/>
+  <rect x="18" y="96" width="56.5" height="16" rx="8" fill="#22856f" transform="rotate(-110.22 26 104)"/>
+  <rect x="4" y="58" width="48.98" height="16" rx="8" fill="#22856f" transform="rotate(-75.96 12 66)"/>
+  <rect x="12" y="26" width="39.43" height="16" rx="8" fill="#22856f" transform="rotate(-39.81 20 34)"/>
   <g transform="translate(3.5 3.5)"><rect x="19.5" y="97.5" width="53.5" height="13" rx="6.5" fill="#22856f" transform="rotate(-110.22 26 104)"/><rect x="5.5" y="59.5" width="45.98" height="13" rx="6.5" fill="#22856f" transform="rotate(-75.96 12 66)"/><rect x="13.5" y="27.5" width="36.43" height="13" rx="6.5" fill="#22856f" transform="rotate(-39.81 20 34)"/></g>
   <rect x="19.5" y="97.5" width="53.5" height="13" rx="6.5" fill="#33b39a" transform="rotate(-110.22 26 104)"/>
   <rect x="5.5" y="59.5" width="45.98" height="13" rx="6.5" fill="#33b39a" transform="rotate(-75.96 12 66)"/>
@@ -34,7 +37,10 @@
   <path d="M59.7 7.2C60.3 7 60.8 7.1 61 7.5C61.2 7.9 60.9 8.5 60.4 8.7C59.9 9 59.3 8.8 59.1 8.4C58.9 8 59.2 7.4 59.7 7.2Z" fill="#f6dec6"/>
   <path d="M52.5 9.4C52.6 9.6 52.5 9.7 52.4 9.8C52.2 10 51.9 10.1 51.6 10.3C51.4 10.4 51.1 10.5 50.9 10.6C50.6 10.8 50.4 10.9 50.1 11C49.7 11.1 49.4 11.1 49 11.2C49 11.2 48.9 11.2 48.9 11.2C48.9 11.1 48.9 11.1 48.9 11.1C49.2 10.9 49.5 10.6 49.9 10.4C50.1 10.3 50.3 10.2 50.6 10.1C50.8 9.9 51.1 9.8 51.3 9.7C51.6 9.6 51.9 9.4 52.2 9.3C52.3 9.3 52.5 9.3 52.5 9.4Z" fill="#c4956a"/>
   <path d="M54.6 5.4C55.1 5.1 55.6 5.2 55.8 5.5C56 5.9 55.8 6.3 55.3 6.6C54.9 6.8 54.4 6.8 54.2 6.4C54 6.1 54.2 5.6 54.6 5.4Z" fill="#f6dec6"/>
-  <ellipse cx="44.61" cy="14.38" rx="2.55" ry="1.2" fill="#ffffff" fill-opacity="0.45" transform="rotate(-35 44.61 14.38)"/>
+  <ellipse cx="40.28" cy="16.74" rx="2.55" ry="1.2" fill="#ffffff" fill-opacity="0.45" transform="rotate(-35 40.28 16.74)"/>
+  <rect x="94" y="96" width="56.5" height="16" rx="8" fill="#22856f" transform="rotate(-69.78 102 104)"/>
+  <rect x="108" y="58" width="48.98" height="16" rx="8" fill="#22856f" transform="rotate(-104.04 116 66)"/>
+  <rect x="100" y="26" width="39.43" height="16" rx="8" fill="#22856f" transform="rotate(-140.19 108 34)"/>
   <g transform="translate(3.5 3.5)"><rect x="95.5" y="97.5" width="53.5" height="13" rx="6.5" fill="#22856f" transform="rotate(-69.78 102 104)"/><rect x="109.5" y="59.5" width="45.98" height="13" rx="6.5" fill="#22856f" transform="rotate(-104.04 116 66)"/><rect x="101.5" y="27.5" width="36.43" height="13" rx="6.5" fill="#22856f" transform="rotate(-140.19 108 34)"/></g>
   <rect x="95.5" y="97.5" width="53.5" height="13" rx="6.5" fill="#33b39a" transform="rotate(-69.78 102 104)"/>
   <rect x="109.5" y="59.5" width="45.98" height="13" rx="6.5" fill="#33b39a" transform="rotate(-104.04 116 66)"/>
@@ -49,5 +55,5 @@
   <path d="M68.3 7.2C68.8 7.4 69.1 8 68.9 8.4C68.7 8.8 68.1 9 67.6 8.7C67.1 8.5 66.8 7.9 67 7.5C67.2 7.1 67.7 7 68.3 7.2Z" fill="#f6dec6"/>
   <path d="M75.5 9.4C75.5 9.3 75.7 9.3 75.8 9.3C76.1 9.4 76.4 9.6 76.7 9.7C76.9 9.8 77.2 9.9 77.4 10.1C77.7 10.2 77.9 10.3 78.1 10.4C78.5 10.6 78.8 10.9 79.1 11.1C79.1 11.1 79.1 11.1 79.1 11.2C79.1 11.2 79 11.2 79 11.2C78.6 11.1 78.3 11.1 77.9 11C77.6 10.9 77.4 10.8 77.1 10.6C76.9 10.5 76.6 10.4 76.4 10.3C76.1 10.1 75.8 10 75.6 9.8C75.5 9.7 75.4 9.6 75.5 9.4Z" fill="#c4956a"/>
   <path d="M73.4 5.4C73.8 5.6 74 6.1 73.8 6.4C73.6 6.8 73.1 6.8 72.7 6.6C72.2 6.3 72 5.9 72.2 5.5C72.4 5.2 72.9 5.1 73.4 5.4Z" fill="#f6dec6"/>
-  <ellipse cx="79.7" cy="12.97" rx="2.55" ry="1.2" fill="#ffffff" fill-opacity="0.45" transform="rotate(-35 79.7 12.97)"/>
+  <ellipse cx="76.35" cy="12.74" rx="2.55" ry="1.2" fill="#ffffff" fill-opacity="0.45" transform="rotate(-35 76.35 12.74)"/>
 </svg>
