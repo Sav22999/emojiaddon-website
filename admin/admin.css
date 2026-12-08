@@ -49,6 +49,8 @@
 .admin-side a:not(.brand) > span, .admin-link > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-side a:not(.brand):hover, .admin-link:hover { background: var(--sav-color-surface-2); }
 .admin-side a[aria-current="page"] { background: var(--ea-yellow); color: #3a2707; box-shadow: 0 4px 14px rgb(242 176 30 / .32); }
+/* the current page keeps its colours on hover (the generic hover above made dark text on a dark background) */
+.admin-side a[aria-current="page"]:not(.brand):hover { background: var(--ea-yellow); color: #3a2707; filter: brightness(1.04); }
 .admin-side-foot { display: grid; gap: .15rem; margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--sav-color-border-strong); }
 .admin-side-foot sav-theme-choice { margin: 0 .4rem .5rem; }
 .admin-side-foot form { margin: 0; }
