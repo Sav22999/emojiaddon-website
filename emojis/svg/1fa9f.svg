@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="15.5" y="11.5" width="104" height="112" rx="8" fill="#c9d2de"/>
-  <rect x="12" y="8" width="104" height="112" rx="8" fill="#f4f7fb"/>
-  <rect x="20" y="16" width="88" height="96" rx="3" fill="#7cc2f5"/>
-  <rect x="20" y="16" width="88" height="40" rx="3" fill="#a6d9fa"/>
-  <circle cx="84" cy="36" r="10" fill="#fff6c0"/>
-  <path d="M20 112V96Q40 80 60 94Q80 82 108 98V112Z" fill="#9be07a"/>
-  <rect x="60" y="16" width="8" height="96" rx="2" fill="#f4f7fb"/>
-  <rect x="20" y="60" width="88" height="8" rx="2" fill="#f4f7fb"/>
-  <path d="M28 24L44 24L28 48Z" fill="#ffffff" fill-opacity="0.5"/>
-  <rect x="8" y="108" width="112" height="10" rx="4" fill="#c9d2de"/>
+  <defs><radialGradient id="g1fa9f_1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a2a1a" stop-opacity="0.2"/><stop offset="0.55" stop-color="#3a2a1a" stop-opacity="0.11"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></radialGradient><linearGradient id="g1fa9f_2" x1="8" y1="8" x2="120" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d7dce4"/><stop offset="1" stop-color="#b1b8c3"/></linearGradient><linearGradient id="g1fa9f_3" x1="8" y1="8" x2="120" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f9fafb"/><stop offset="0.6" stop-color="#eef1f5"/><stop offset="1" stop-color="#d7dce4"/></linearGradient><linearGradient id="g1fa9f_4" x1="0" y1="16" x2="0" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#bfe8ff"/><stop offset="0.7" stop-color="#6ab8f0"/><stop offset="1" stop-color="#4a98e0"/></linearGradient><linearGradient id="g1fa9f_5" x1="0" y1="80" x2="0" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8ad45a"/><stop offset="1" stop-color="#4a9a2e"/></linearGradient><linearGradient id="g1fa9f_6" x1="60" y1="0" x2="68" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d0dc"/></linearGradient><linearGradient id="g1fa9f_7" x1="0" y1="56" x2="0" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d0dc"/></linearGradient><linearGradient id="g1fa9f_8" x1="0" y1="110" x2="0" y2="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c0cc"/></linearGradient></defs>
+  <ellipse cx="64" cy="120" rx="54" ry="4" fill="url(#g1fa9f_1)"/>
+  <path d="M8 13L8.2 11.2L8.8 9.8L9.8 8.8L11.2 8.2L13 8L115 8L116.8 8.2L118.2 8.8L119.2 9.8L119.8 11.2L120 13L120 107L119.8 108.8L119.2 110.2L118.2 111.2L116.8 111.8L115 112L13 112L11.2 111.8L9.8 111.2L8.8 110.2L8.2 108.8L8 107Z" fill="url(#g1fa9f_2)"/>
+  <path d="M8 13L8.2 11.2L8.8 9.8L9.8 8.8L11.2 8.2L13 8L115 8L116.8 8.2L118.2 8.8L119.2 9.8L119.8 11.2L120 13L120 107L119.8 108.8L119.2 110.2L118.2 111.2L116.8 111.8L115 112L13 112L11.2 111.8L9.8 111.2L8.8 110.2L8.2 108.8L8 107Z" fill="url(#g1fa9f_3)"/>
+  <rect x="16" y="16" width="44" height="40" rx="2" fill="url(#g1fa9f_4)"/>
+  <rect x="68" y="16" width="44" height="40" rx="2" fill="url(#g1fa9f_4)"/>
+  <rect x="16" y="62" width="44" height="40" rx="2" fill="url(#g1fa9f_4)"/>
+  <rect x="68" y="62" width="44" height="40" rx="2" fill="url(#g1fa9f_4)"/>
+  <path d="M16 104L16 92L40 84L64 90L90 80L112 88L112 104Z" fill="url(#g1fa9f_5)"/>
+  <path d="M16 42L38 16L48 16L16 54Z" fill="#ffffff" fill-opacity="0.3"/>
+  <path d="M68 42L90 16L100 16L68 54Z" fill="#ffffff" fill-opacity="0.3"/>
+  <path d="M16 88L38 62L48 62L16 100Z" fill="#ffffff" fill-opacity="0.3"/>
+  <path d="M68 88L90 62L100 62L68 100Z" fill="#ffffff" fill-opacity="0.3"/>
+  <circle cx="98" cy="32" r="7" fill="#fff6c8"/>
+  <path d="M28 40C25.4 39.1 30.6 33.2 32 32C33.4 30.8 38.4 29.8 40 30C41.6 30.2 44.6 33.5 46 34C47.4 34.5 51.1 33.3 52 34C52.9 34.7 56.8 39.3 54 40C51.2 40.7 30.6 40.9 28 40Z" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="60" y="16" width="8" height="88" rx="1" fill="url(#g1fa9f_6)"/>
+  <rect x="16" y="56" width="96" height="6" rx="1" fill="url(#g1fa9f_7)"/>
+  <rect x="2" y="110" width="124" height="10" rx="3" fill="url(#g1fa9f_8)"/>
 </svg>

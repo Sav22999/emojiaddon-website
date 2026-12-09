@@ -1,11 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <circle cx="64" cy="64" r="57" fill="#383d56"/>
-  <circle cx="61" cy="60.5" r="53" fill="#4d5370"/>
-  <circle cx="46" cy="44" r="8" fill="#000000" fill-opacity="0.12"/>
-  <circle cx="76" cy="82" r="10" fill="#000000" fill-opacity="0.12"/>
-  <circle cx="82" cy="38" r="5" fill="#000000" fill-opacity="0.12"/>
-  <circle cx="40" cy="84" r="5" fill="#000000" fill-opacity="0.12"/>
-  <circle cx="62" cy="64" r="4" fill="#000000" fill-opacity="0.12"/>
-  <ellipse cx="40" cy="30" rx="16" ry="8" fill="#ffffff" fill-opacity="0.4" transform="rotate(-32 40 30)"/>
-  <circle cx="24" cy="50" r="3.5" fill="#ffffff" fill-opacity="0.35"/>
+  <defs><radialGradient id="g1f311_1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0e1830" stop-opacity="0.2"/><stop offset="0.85" stop-color="#0e1830" stop-opacity="0.12"/><stop offset="1" stop-color="#0e1830" stop-opacity="0"/></radialGradient><radialGradient id="g1f311_2" cx="0.4" cy="0.34" r="0.75"><stop offset="0" stop-color="#626c81"/><stop offset="0.25" stop-color="#545d73"/><stop offset="0.55" stop-color="#454e63"/><stop offset="0.85" stop-color="#394053"/><stop offset="0.97" stop-color="#2b3241"/><stop offset="1" stop-color="#3c4557"/></radialGradient><radialGradient id="g1f311_3" cx="0.42" cy="0.4" r="0.6"><stop offset="0" stop-color="#1a1f2c" stop-opacity="0.36"/><stop offset="0.7" stop-color="#1a1f2c" stop-opacity="0.2"/><stop offset="1" stop-color="#1a1f2c" stop-opacity="0"/></radialGradient><radialGradient id="g1f311_4" cx="0.5" cy="0.5" r="0.5"><stop offset="0.6" stop-color="#8a94aa" stop-opacity="0"/><stop offset="0.9" stop-color="#8a94aa" stop-opacity="0.32"/><stop offset="1" stop-color="#8a94aa" stop-opacity="0"/></radialGradient><radialGradient id="g1f311_15" cx="0.42" cy="0.4" r="0.66"><stop offset="0" stop-color="#fff2c0" stop-opacity="0"/><stop offset="0.74" stop-color="#fff2c0" stop-opacity="0"/><stop offset="0.93" stop-color="#fff2c0" stop-opacity="0.1"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0.12"/></radialGradient><radialGradient id="g1f311_16" cx="0.57" cy="0.57" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.88" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.97" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.07"/></radialGradient><linearGradient id="g1f311_17" x1="0.15" y1="0.15" x2="0.71" y2="0.71"><stop offset="0" stop-color="#ffffff" stop-opacity="0.21"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+  <circle cx="66" cy="67" r="56" fill="url(#g1f311_1)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#g1f311_2)"/>
+  <ellipse cx="44.96" cy="47.2" rx="9.52" ry="8.76" fill="url(#g1f311_3)"/>
+  <ellipse cx="47.05" cy="49.68" rx="7.62" ry="6.85" fill="url(#g1f311_4)"/>
+  <ellipse cx="80.8" cy="42.72" rx="6.16" ry="5.67" fill="url(#g1f311_3)"/>
+  <ellipse cx="82.16" cy="44.32" rx="4.93" ry="4.44" fill="url(#g1f311_4)"/>
+  <ellipse cx="74.08" cy="70.72" rx="11.2" ry="10.3" fill="url(#g1f311_3)"/>
+  <ellipse cx="76.54" cy="73.63" rx="8.96" ry="8.06" fill="url(#g1f311_4)"/>
+  <ellipse cx="47.2" cy="81.92" rx="7.28" ry="6.7" fill="url(#g1f311_3)"/>
+  <ellipse cx="48.8" cy="83.81" rx="5.82" ry="5.24" fill="url(#g1f311_4)"/>
+  <ellipse cx="88.64" cy="88.64" rx="4.48" ry="4.12" fill="url(#g1f311_3)"/>
+  <ellipse cx="89.63" cy="89.8" rx="3.58" ry="3.23" fill="url(#g1f311_4)"/>
+  <ellipse cx="60.64" cy="62.88" rx="3.92" ry="3.61" fill="url(#g1f311_3)"/>
+  <ellipse cx="61.5" cy="63.9" rx="3.14" ry="2.82" fill="url(#g1f311_4)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#g1f311_15)"/>
+  <circle cx="64" cy="64" r="56" fill="url(#g1f311_16)"/>
+  <path d="M72.9 26.2L74.2 29.2L74.8 32.6L74.8 36.3L74.1 40.3L72.8 44.5L70.9 48.6L68.5 52.8L65.5 56.8L62.1 60.5L58.4 63.9L54.4 66.9L50.2 69.3L46 71.3L41.9 72.6L37.9 73.2L34.2 73.2L30.8 72.6L27.8 71.3L25.4 69.4L23.4 66.9L22.2 64L21.5 60.6L21.5 56.8L22.2 52.9L23.5 48.7L25.4 44.5L27.9 40.4L30.8 36.4L34.2 32.6L38 29.2L42 26.3L46.1 23.8L50.3 21.9L54.4 20.6L58.4 19.9L62.2 19.9L65.5 20.6L68.5 21.9L71 23.8Z" fill="url(#g1f311_17)"/>
 </svg>

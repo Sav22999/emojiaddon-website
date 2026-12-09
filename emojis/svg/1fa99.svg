@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <circle cx="67.5" cy="67.5" r="54" fill="#ef9a1c"/>
-  <circle cx="64" cy="64" r="54" fill="#ffc83a"/>
-  <circle cx="64" cy="64" r="42" fill="#f5b92a"/>
-  <circle cx="62" cy="62" r="41" fill="#ffd84d"/>
-  <path d="M61.94 39.81Q63 37 64.06 39.81L68.4 51.29Q69.47 54.1 72.46 54.24L84.73 54.82Q87.73 54.97 85.39 56.84L75.8 64.52Q73.46 66.4 74.25 69.29L77.49 81.14Q78.28 84.03 75.77 82.39L65.51 75.65Q63 74 60.49 75.65L50.23 82.39Q47.72 84.03 48.51 81.14L51.75 69.29Q52.54 66.4 50.2 64.52L40.61 56.84Q38.27 54.97 41.27 54.82L53.54 54.24Q56.53 54.1 57.6 51.29Z" fill="#f0a91c"/>
-  <ellipse cx="40" cy="38" rx="12" ry="6" fill="#ffffff" fill-opacity="0.55" transform="rotate(-35 40 38)"/>
+  <defs><radialGradient id="g1fa99_1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a2a1a" stop-opacity="0.25"/><stop offset="0.55" stop-color="#3a2a1a" stop-opacity="0.14"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></radialGradient><linearGradient id="g1fa99_2" x1="18" y1="16" x2="118" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e09a0a"/><stop offset="1" stop-color="#8a5206"/></linearGradient><radialGradient id="g1fa99_3" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffdf76"/><stop offset="0.25" stop-color="#ffd643"/><stop offset="0.55" stop-color="#ffc21a"/><stop offset="0.85" stop-color="#f5a710"/><stop offset="0.97" stop-color="#d7850b"/><stop offset="1" stop-color="#f5ae33"/></radialGradient><linearGradient id="g1fa99_4" x1="22" y1="22" x2="102" y2="102" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c87a06"/><stop offset="1" stop-color="#fff2a0"/></linearGradient><radialGradient id="g1fa99_5" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#ffdf76"/><stop offset="0.25" stop-color="#ffd643"/><stop offset="0.55" stop-color="#ffc21a"/><stop offset="0.85" stop-color="#f5a710"/><stop offset="0.97" stop-color="#d7850b"/><stop offset="1" stop-color="#f5ae33"/></radialGradient><linearGradient id="g1fa99_6" x1="40" y1="40" x2="84" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff6c0"/><stop offset="1" stop-color="#f0a40c"/></linearGradient><radialGradient id="g1fa99_7" cx="0.42" cy="0.4" r="0.66"><stop offset="0" stop-color="#fff2a0" stop-opacity="0"/><stop offset="0.74" stop-color="#fff2a0" stop-opacity="0"/><stop offset="0.93" stop-color="#fff2a0" stop-opacity="0.22"/><stop offset="1" stop-color="#fff2a0" stop-opacity="0.28"/></radialGradient><radialGradient id="g1fa99_8" cx="0.57" cy="0.57" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.88" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.97" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.07"/></radialGradient><linearGradient id="g1fa99_9" x1="0.15" y1="0.15" x2="0.71" y2="0.71"><stop offset="0" stop-color="#ffffff" stop-opacity="0.33"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0.12"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+  <ellipse cx="66" cy="114" rx="46" ry="7" fill="url(#g1fa99_1)"/>
+  <ellipse cx="68" cy="66" rx="50" ry="50" fill="url(#g1fa99_2)"/>
+  <path d="M116.8 74.6A49.6 49.6 0 0 1 115.7 79.7A0.6 0.6 0 0 1 114.5 79.3A48.4 48.4 0 0 0 115.7 74.4A0.6 0.6 0 0 1 116.8 74.6Z" fill="#5a3404" fill-opacity="0.4"/>
+  <path d="M111.7 89.2A49.5 49.5 0 0 1 109 93.7A0.6 0.6 0 0 1 108 93A48.3 48.3 0 0 0 110.7 88.7A0.6 0.6 0 0 1 111.7 89.2Z" fill="#5a3404" fill-opacity="0.4"/>
+  <path d="M102.3 101.5A49.4 49.4 0 0 1 98.4 104.9A0.6 0.6 0 0 1 97.7 104A48.2 48.2 0 0 0 101.5 100.7A0.6 0.6 0 0 1 102.3 101.5Z" fill="#5a3404" fill-opacity="0.4"/>
+  <path d="M89.6 110.3A49.3 49.3 0 0 1 84.9 112.3A0.6 0.6 0 0 1 84.5 111.2A48.1 48.1 0 0 0 89.1 109.2A0.6 0.6 0 0 1 89.6 110.3Z" fill="#5a3404" fill-opacity="0.4"/>
+  <path d="M74.8 114.7A49.2 49.2 0 0 1 69.7 115.2A0.6 0.6 0 0 1 69.7 114A48 48 0 0 0 74.7 113.5A0.6 0.6 0 0 1 74.8 114.7Z" fill="#5a3404" fill-opacity="0.4"/>
+  <circle cx="62" cy="62" r="50" fill="url(#g1fa99_3)"/>
+  <circle cx="62" cy="62" r="40" fill="url(#g1fa99_4)"/>
+  <circle cx="62" cy="62" r="38" fill="url(#g1fa99_5)"/>
+  <path d="M63.4 42L68.7 56.7L84.3 57.2L72 66.8L76.3 81.8L63.4 73L50.5 81.8L54.8 66.8L42.5 57.2L58.1 56.7Z" fill="#a86206" fill-opacity="0.55"/>
+  <path d="M62 40L67.3 54.7L82.9 55.2L70.6 64.8L74.9 79.8L62 71L49.1 79.8L53.4 64.8L41.1 55.2L56.7 54.7Z" fill="url(#g1fa99_6)"/>
+  <circle cx="62" cy="62" r="50" fill="url(#g1fa99_7)"/>
+  <circle cx="62" cy="62" r="50" fill="url(#g1fa99_8)"/>
+  <path d="M69.9 28.3L71.1 30.9L71.7 34L71.7 37.3L71.1 40.8L69.9 44.5L68.2 48.3L66 52L63.3 55.5L60.3 58.9L57 61.9L53.4 64.6L49.7 66.8L46 68.5L42.3 69.6L38.7 70.2L35.4 70.2L32.3 69.7L29.7 68.5L27.5 66.8L25.8 64.6L24.6 62L24.1 58.9L24.1 55.6L24.7 52L25.8 48.4L27.5 44.6L29.7 40.9L32.4 37.3L35.4 34L38.8 31L42.3 28.3L46 26.1L49.8 24.4L53.5 23.2L57 22.6L60.4 22.6L63.4 23.2L66 24.4L68.2 26.1Z" fill="url(#g1fa99_9)"/>
+  <circle cx="38.67" cy="36.54" r="3" fill="#ffffff" fill-opacity="0.9"/>
 </svg>

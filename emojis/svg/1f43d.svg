@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <g transform="translate(3 3.5)"><ellipse cx="64" cy="66" rx="54" ry="42" fill="#dd7a91"/></g>
-  <ellipse cx="64" cy="66" rx="54" ry="42" fill="#f6a0b2"/>
-  <ellipse cx="62" cy="58" rx="44" ry="28" fill="#fab6c4"/>
-  <ellipse cx="44" cy="66" rx="10" ry="15" fill="#a8445c"/>
-  <ellipse cx="82" cy="66" rx="10" ry="15" fill="#a8445c"/>
-  <ellipse cx="36" cy="42" rx="13" ry="6" fill="#ffffff" fill-opacity="0.55" transform="rotate(-25 36 42)"/>
+  <defs><radialGradient id="g1f43d_1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a2a1a" stop-opacity="0.2"/><stop offset="0.55" stop-color="#3a2a1a" stop-opacity="0.11"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></radialGradient><radialGradient id="g1f43d_2" cx="0.42" cy="0.25" r="0.8"><stop offset="0" stop-color="#efa4b7"/><stop offset="0.25" stop-color="#ee90a6"/><stop offset="0.55" stop-color="#dc6884"/><stop offset="0.85" stop-color="#c35272"/><stop offset="0.97" stop-color="#aa4e63"/><stop offset="1" stop-color="#d9637e"/></radialGradient><radialGradient id="g1f43d_3" cx="0.42" cy="0.3" r="0.8"><stop offset="0" stop-color="#fab4c4"/><stop offset="0.25" stop-color="#f79db1"/><stop offset="0.55" stop-color="#f58aa2"/><stop offset="0.85" stop-color="#d76a82"/><stop offset="0.97" stop-color="#b1586b"/><stop offset="1" stop-color="#df6b85"/></radialGradient><radialGradient id="g1f43d_4" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="g1f43d_5" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="g1f43d_6" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#360614"/><stop offset="0.6" stop-color="#6a1a30"/><stop offset="1" stop-color="#b84868"/></radialGradient><radialGradient id="g1f43d_7" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="g1f43d_8" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#360614"/><stop offset="0.6" stop-color="#6a1a30"/><stop offset="1" stop-color="#b84868"/></radialGradient></defs>
+  <ellipse cx="64" cy="108" rx="42" ry="6" fill="url(#g1f43d_1)"/>
+  <ellipse cx="64" cy="70" rx="50" ry="38" fill="url(#g1f43d_2)"/>
+  <ellipse cx="64" cy="63" rx="47" ry="33" fill="url(#g1f43d_3)"/>
+  <ellipse cx="56" cy="52" rx="30" ry="14" fill="url(#g1f43d_4)"/>
+  <ellipse cx="48" cy="66" rx="9.5" ry="15" fill="url(#g1f43d_5)" transform="rotate(10 48 66)"/>
+  <ellipse cx="47" cy="64" rx="9" ry="15" fill="url(#g1f43d_6)" transform="rotate(10 47 64)"/>
+  <ellipse cx="82" cy="66" rx="9.5" ry="15" fill="url(#g1f43d_7)" transform="rotate(-10 82 66)"/>
+  <ellipse cx="81" cy="64" rx="9" ry="15" fill="url(#g1f43d_8)" transform="rotate(-10 81 64)"/>
 </svg>

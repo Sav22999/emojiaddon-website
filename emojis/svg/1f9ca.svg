@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="38" y="58" width="40" height="40" rx="10" fill="#7cc0ec" transform="rotate(-12 58 78)"/>
-  <rect x="34" y="54" width="40" height="40" rx="10" fill="#bfe6ff" transform="rotate(-12 54 74)"/>
-  <rect x="40" y="60" width="16" height="7.2" rx="4" fill="#ffffff" fill-opacity="0.7" transform="rotate(-12 54 74)"/>
-  <rect x="68" y="44" width="44" height="44" rx="10" fill="#7cc0ec" transform="rotate(8 90 66)"/>
-  <rect x="64" y="40" width="44" height="44" rx="10" fill="#bfe6ff" transform="rotate(8 86 62)"/>
-  <rect x="70" y="46" width="17.6" height="7.92" rx="4" fill="#ffffff" fill-opacity="0.7" transform="rotate(8 86 62)"/>
-  <path d="M104 20Q105.76 26.24 112 28Q105.76 29.76 104 36Q102.24 29.76 96 28Q102.24 26.24 104 20Z" fill="#ffffff"/>
-  <path d="M22 35Q23.1 38.9 27 40Q23.1 41.1 22 45Q20.9 41.1 17 40Q20.9 38.9 22 35Z" fill="#4fb3f0"/>
+  <defs><radialGradient id="g1f9ca_1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3a2a1a" stop-opacity="0.25"/><stop offset="0.55" stop-color="#3a2a1a" stop-opacity="0.14"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></radialGradient><linearGradient id="g1f9ca_2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdeafc" stop-opacity="0.95"/><stop offset="1" stop-color="#6ab4ea" stop-opacity="0.95"/></linearGradient><linearGradient id="g1f9ca_3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc0f0" stop-opacity="0.95"/><stop offset="1" stop-color="#2a80cc" stop-opacity="0.95"/></linearGradient><linearGradient id="g1f9ca_4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c4e6fa"/></linearGradient></defs>
+  <ellipse cx="64" cy="114" rx="52" ry="6" fill="url(#g1f9ca_1)"/>
+  <path d="M17 75L17.9 72.4L20.7 72.4L40.3 80.1L43.1 82.1L44 85.5L44 107.5L43.1 110.1L40.3 110.1L20.7 102.4L17.9 100.4L17 97Z" fill="url(#g1f9ca_2)"/>
+  <path d="M44 85.5L44.9 82.1L47.7 79.9L67.3 71.1L70.1 70.9L71 73.5L71 95.5L70.1 98.9L67.3 101.1L47.7 109.9L44.9 110.1L44 107.5Z" fill="url(#g1f9ca_3)"/>
+  <path d="M20.7 72.4L18.8 71L20.7 69.4L40.3 60.6L44 59.8L47.7 60.4L67.3 68.1L69.2 69.5L67.3 71.1L47.7 79.9L44 80.7L40.3 80.1Z" fill="url(#g1f9ca_4)"/>
+  <path d="M31.9 86.9L33.2 81.8L37.3 78.5L38.5 77.9L44 76.7L49.6 77.7L50.6 78.1L54.8 81.2L56.1 86.2L56.1 87.7L54.8 92.8L50.7 96.2L49.5 96.7L44 98L38.4 97L37.4 96.6L33.2 93.4L31.9 88.4Z" fill="#ffffff" fill-opacity="0.4"/>
+  <path d="M20 75L42 84.5L42 88.5L20 79Z" fill="#ffffff" fill-opacity="0.7"/>
+  <path d="M46 85.5L48 85.5L48 107.5L46 107.5Z" fill="#ffffff" fill-opacity="0.6"/>
+  <path d="M51.4 49.8L52.3 47.2L55.1 47.2L78.3 56.3L81.1 58.3L82 61.7L82 87.7L81.1 90.3L78.3 90.3L55.1 81.2L52.3 79.2L51.4 75.8Z" fill="url(#g1f9ca_2)"/>
+  <path d="M82 61.7L82.9 58.3L85.7 56.1L108.9 45.7L111.7 45.5L112.6 48.1L112.6 74.1L111.7 77.5L108.9 79.7L85.7 90.1L82.9 90.3L82 87.7Z" fill="url(#g1f9ca_3)"/>
+  <path d="M55.1 47.2L53.2 45.8L55.1 44.2L78.3 33.8L82 33L85.7 33.6L108.9 42.7L110.8 44.1L108.9 45.7L85.7 56.1L82 56.9L78.3 56.3Z" fill="url(#g1f9ca_4)"/>
+  <path d="M68.2 63L69.6 57.9L73.7 54.6L76.5 53.3L82 52.1L87.6 53.1L90.2 54.1L94.4 57.2L95.8 62.3L95.8 65.6L94.4 70.7L90.3 74L87.5 75.2L82 76.5L76.4 75.5L73.8 74.5L69.6 71.4L68.2 66.3Z" fill="#ffffff" fill-opacity="0.4"/>
+  <path d="M54.4 49.8L80 60.7L80 64.7L54.4 53.8Z" fill="#ffffff" fill-opacity="0.7"/>
+  <path d="M84 61.7L86 61.7L86 87.7L84 87.7Z" fill="#ffffff" fill-opacity="0.6"/>
 </svg>

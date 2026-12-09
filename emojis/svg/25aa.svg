@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="42" y="42" width="42" height="42" rx="9.24" fill="#20242d"/>
-  <rect x="42.36" y="42.36" width="39.1" height="39.1" rx="8.15" fill="#3b404c"/>
-  <ellipse cx="52.86" cy="48.52" rx="7.6" ry="2.9" fill="#ffffff" fill-opacity="0.45" transform="rotate(-24 52.86 48.52)"/>
-  <circle cx="46.34" cy="55.03" r="1.16" fill="#ffffff" fill-opacity="0.35"/>
+  <defs><linearGradient id="g25aa_1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24272f"/><stop offset="1" stop-color="#101217"/></linearGradient><linearGradient id="g25aa_2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#596070"/><stop offset="0.5" stop-color="#383d4a"/><stop offset="1" stop-color="#272b35"/></linearGradient><radialGradient id="g25aa_3" cx="0.42" cy="0.4" r="0.66"><stop offset="0" stop-color="#9aa3b8" stop-opacity="0"/><stop offset="0.74" stop-color="#9aa3b8" stop-opacity="0"/><stop offset="0.93" stop-color="#9aa3b8" stop-opacity="0.22"/><stop offset="1" stop-color="#9aa3b8" stop-opacity="0.28"/></radialGradient><radialGradient id="g25aa_4" cx="0.57" cy="0.57" r="0.6"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.88" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.97" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.07"/></radialGradient><linearGradient id="g25aa_5" x1="0.15" y1="0.15" x2="0.71" y2="0.71"><stop offset="0" stop-color="#ffffff" stop-opacity="0.36"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0.13"/><stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+  <rect x="44" y="46.36" width="40" height="40.87" rx="9.44" fill="url(#g25aa_1)"/>
+  <rect x="44" y="42.36" width="40" height="39.27" rx="9.44" fill="url(#g25aa_2)"/>
+  <rect x="44" y="42.36" width="40" height="39.27" rx="9.44" fill="url(#g25aa_3)"/>
+  <rect x="44" y="42.36" width="40" height="39.27" rx="9.44" fill="url(#g25aa_4)"/>
+  <path d="M57.5 64.6L56 65.1L54.6 65.3L53.3 65.4L52.1 65.2L51.1 64.7L50.2 64L49.5 63.2L49.1 62.1L48.9 60.9L48.9 59.6L49.1 58.2L49.6 56.7L50.3 55.2L51.2 53.8L52.2 52.3L53.5 51L54.8 49.8L56.2 48.7L57.7 47.8L59.2 47.1L60.6 46.7L62.1 46.4L63.4 46.4L64.6 46.6L65.6 47.1L66.5 47.7L67.2 48.6L67.6 49.6L67.8 50.9L67.8 52.2L67.6 53.6L67.1 55.1L66.4 56.5L65.5 58L64.4 59.4L63.2 60.8L61.9 62L60.5 63.1L59 63.9Z" fill="url(#g25aa_5)"/>
+  <circle cx="54.67" cy="52" r="1.18" fill="#ffffff" fill-opacity="0.9"/>
 </svg>
