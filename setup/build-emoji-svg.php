@@ -46,7 +46,7 @@ foreach (glob($svgDir . '/*.svg') ?: [] as $file) {
     }
     $svg = (string)file_get_contents($file);
     // they are drawings: anything that could run or load something else is not welcome
-    if (preg_match('/<script|\son[a-z]+\s*=|href\s*=\s*["\']?(?!#)/i', $svg)) {
+    if (preg_match('/<script|\son[a-z]+\s*=|href\s*=\s*(?!["\']?#)/i', $svg)) {
         fwrite(STDERR, "skipped $name.svg: unexpected content\n");
         continue;
     }

@@ -17,7 +17,7 @@ $page = [
 require EA_ROOT . '/include/header.php';
 ?>
 <header class="page-head wrap wrap--narrow">
-    <span class="eyebrow"><sav-icon name="image"></sav-icon>Last updated: 6 December 2026</span>
+    <span class="eyebrow"><sav-icon name="image"></sav-icon>Last updated: 9 December 2026</span>
     <h1><?= te('logos.title') ?></h1>
     <p class="lead">You can use the name and logo of Emoji to talk about the add-on and to lead people to it, as they are. Here is what else to know.</p>
 </header>
