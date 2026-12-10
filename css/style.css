@@ -53,7 +53,7 @@
 /* SavEmojis Color: the emoji font of the add-on, for emojis written as text (fields, titles): pictures are used elsewhere */
 @font-face {
     font-family: 'SavEmojis Color';
-    src: url('fonts/savemojis-color.woff2?v=2.0') format('woff2');
+    src: url('fonts/savemojis-color.woff2?v=2.0.1') format('woff2');
     font-display: swap;
     unicode-range: U+0023, U+002A, U+0030-0039, U+00A9, U+00AE, U+200D, U+203C, U+2049, U+20E3, U+2122, U+2139, U+2194-21AA,
                    U+231A-23FF, U+24C2, U+25AA-27BF, U+2934-2935, U+2B05-2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F,
@@ -1590,11 +1590,17 @@ button.popup-emoji:hover { background: var(--pp-hover); transform: scale(1.14); 
 .anim-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .anim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .9rem; }
 .anim-card { display: grid; justify-items: center; gap: .55rem; margin: 0; padding: 1.1rem .6rem 1rem; border-radius: 20px; text-align: center; scroll-margin-top: 6rem; }
+/* 3,972 cards with a blurred glass: the browser draws only those near the screen (it remembers the size of those it drew) */
+.anim-card { content-visibility: auto; contain-intrinsic-size: auto 14rem auto 15rem; }
 .anim-card:target { box-shadow: inset 0 0 0 2px var(--ea-yellow); }
 .anim-picture { display: grid; place-items: center; padding: .35rem; border: 0; border-radius: 18px; background: none; cursor: pointer; transition: background .15s, transform .15s; }
 .anim-picture:hover, .anim-picture:focus-visible { background: rgb(242 176 30 / .16); transform: scale(1.05); }
 .anim-picture img { width: 96px; height: 96px; filter: drop-shadow(0 8px 14px rgb(90 50 0 / .18)); }
 .anim-card figcaption { display: grid; gap: .15rem; }
+/* the long sequences (🏴󠁧󠁢󠁥󠁮󠁧󠁿 England: seven code points) wrap inside the card instead of widening it off centre */
+.anim-card { min-width: 0; }
+.anim-card > * { min-width: 0; max-width: 100%; }
+.anim-card figcaption code { white-space: normal; overflow-wrap: anywhere; }
 .anim-card figcaption b { font-size: .98rem; line-height: 1.25; }
 .anim-card figcaption code { font-size: .78rem; color: var(--sav-color-text-muted); background: none; border: 0; padding: 0; }
 .anim-files { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: center; }

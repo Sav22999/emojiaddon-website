@@ -75,7 +75,7 @@ function emoji_file_name(string $emoji): string
     return implode('-', $points);
 }
 
-/** The animated picture of an emoji (/emojis/animated/svg/1f602.svg?v=…; kind svg, webp or gif), or '' when it has none. */
+/** The animated picture of an emoji (/emojis/animated/svg/1f602.svg?v=…; kind svg, or webp / gif on GitHub), or '' when it has none. */
 function emoji_animated_url(string $emoji, string $kind = 'svg'): string
 {
     $index = emoji_animated_index();
@@ -83,8 +83,19 @@ function emoji_animated_url(string $emoji, string $kind = 'svg'): string
     if ($name === '' || !in_array($name, $index['names'], true)) {
         return '';
     }
-    return '/emojis/animated/' . $kind . '/' . $name . '.' . $kind
-        . ((string)$index['version'] !== '' ? '?v=' . rawurlencode((string)$index['version']) : '');
+    return emoji_animated_file($kind, $name, (string)$index['version']);
+}
+
+/**
+ * Where an animated file is: the SVG on this site, the WebP and GIF in the repository of SavEmojis Color (the site
+ * does not carry them).
+ */
+function emoji_animated_file(string $kind, string $name, string $version = ''): string
+{
+    if ($kind !== 'svg') {
+        return 'https://github.com/Sav22999/savemojis-color/raw/main/animated/' . $kind . '/' . $name . '.' . $kind;
+    }
+    return '/emojis/animated/svg/' . $name . '.svg' . ($version !== '' ? '?v=' . rawurlencode($version) : '');
 }
 
 /** An emoji as a picture that moves (SavEmojis Color Animated), or the still picture when it has no animated one. */

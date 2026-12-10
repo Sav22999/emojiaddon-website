@@ -1,5 +1,5 @@
 <?php
-/** SavEmojis Color Animated: the emojis of SavEmojis Color that move — every one, its downloads, how to use them. */
+/** SavEmojis Color Animated: the smileys, animals, hands, food, flags, symbols and objects of SavEmojis Color, moving — its downloads, how to use them. */
 
 declare(strict_types=1);
 
@@ -12,10 +12,15 @@ $index = emoji_animated_index();
 $unicode = json_decode((string)@file_get_contents(EA_ROOT . '/emojis/data/unicode.json'), true) ?: [];
 // file name -> the emoji and its name, in the order of Unicode
 $order = array_flip(array_keys($unicode));
+// the files are named without the variation selectors (30-20e3 is 0️⃣, U+0030 U+FE0F U+20E3): found by the emoji without them
+$bare = [];
+foreach (array_keys($unicode) as $k) {
+    $bare[str_replace("\u{FE0F}", '', (string)$k)] ??= (string)$k;
+}
 $items = [];
 foreach ($index['names'] as $name) {
     $emoji = implode('', array_map(static fn($hex) => mb_chr((int)hexdec($hex)), explode('-', $name)));
-    $key = isset($unicode[$emoji]) ? $emoji : (isset($unicode[$emoji . "\u{FE0F}"]) ? $emoji . "\u{FE0F}" : null);
+    $key = isset($unicode[$emoji]) ? $emoji : ($bare[str_replace("\u{FE0F}", '', $emoji)] ?? null);
     $items[] = [
         'file' => $name,
         'emoji' => $key ?? $emoji,
@@ -27,7 +32,7 @@ foreach ($index['names'] as $name) {
 usort($items, static fn($a, $b) => $a['order'] <=> $b['order']);
 $count = count($items);
 $version = (string)$index['version'];
-$file = static fn(string $kind, string $name): string => '/emojis/animated/' . $kind . '/' . $name . '.' . $kind . ($version !== '' ? '?v=' . rawurlencode($version) : '');
+$file = static fn(string $kind, string $name): string => emoji_animated_file($kind, $name, $version);
 
 $page = [
     'title' => t('animated.title'),
@@ -75,7 +80,7 @@ require EA_ROOT . '/include/header.php';
         <div class="font-facts">
             <div><b><?= e((string)$count) ?></b><span><?= te('animated.fact_emojis') ?></span></div>
             <div><b>3</b><span><?= te('animated.fact_formats') ?></span></div>
-            <div><b>3</b><span><?= te('animated.fact_loop') ?></span></div>
+            <div><b>4.8</b><span><?= te('animated.fact_loop') ?></span></div>
             <div><b>CC BY</b><span><?= te('animated.fact_free') ?></span></div>
         </div>
     </div>

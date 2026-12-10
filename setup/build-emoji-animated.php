@@ -1,13 +1,12 @@
 <?php
 /**
- * Copies SavEmojis Color Animated into emojis/animated/ (svg/, webp/, gif/) and writes emojis/animated/index.json:
+ * Copies SavEmojis Color Animated into emojis/animated/ (svg/; WebP and GIF come from the repository) and writes emojis/animated/index.json:
  * the emojis that have an animated picture and a version (from the files themselves), so a new drawing is not hidden by
  * the cache. Used by include/twemoji.php (emoji_animated_url()) and js/emoji-engine.js.
  *
  *   php setup/build-emoji-animated.php <folder>
  *
- * <folder> is the animated/ folder of SavEmojis Color (../emoji, branch savemojis-color, savemojis/animated/), made by
- * savemojis/tools/animate.py --export.
+ * <folder> is the animated/ folder of SavEmojis Color (../savemojis-color/animated/), made by tools/animate3d.py.
  */
 
 declare(strict_types=1);
@@ -33,21 +32,26 @@ foreach (glob($source . '/svg/*.svg') ?: [] as $file) {
     }
     $svg = (string)file_get_contents($file);
     // drawings with a <style> of CSS animations: anything that could run or load something else is not welcome
-    if (preg_match('/<script|\son[a-z]+\s*=|href\s*=|url\(\s*["\']?(?!#)|@import/i', $svg)) {
+    // links only inside the file (href="#…", url(#…)): the gleam of the animated emojis uses <use href="#…">
+    if (preg_match('/<script|\son[a-z]+\s*=|href\s*=\s*(?!["\']?#)|url\(\s*(?!["\']?#)|@import/i', $svg)) {
         fwrite(STDERR, "skipped $name.svg: unexpected content\n");
         continue;
-    }
-    foreach (['webp', 'gif'] as $kind) {
-        if (!is_file("$source/$kind/$name.$kind")) {
-            fwrite(STDERR, "skipped $name: $kind/$name.$kind is missing (run animate.py --export)\n");
-            continue 2;
-        }
     }
     $names[] = $name;
 }
 sort($names);
 
-foreach (['svg', 'webp', 'gif'] as $kind) {
+// only the animated SVG files are on the site; the WebP and GIF files are downloaded from the repository of
+// SavEmojis Color (emoji_animated_url()), so the site does not carry their ~850 MB
+foreach (['webp', 'gif'] as $kind) {
+    foreach (glob("$target/$kind/*.$kind") ?: [] as $old) {
+        unlink($old);
+    }
+    if (is_dir("$target/$kind")) {
+        @rmdir("$target/$kind");
+    }
+}
+foreach (['svg'] as $kind) {
     if (!is_dir("$target/$kind")) {
         mkdir("$target/$kind", 0755, true);
     }
@@ -72,4 +76,4 @@ foreach (['svg', 'webp', 'gif'] as $kind) {
 
 $index = ['version' => substr(hash_final($hash), 0, 10), 'names' => $names];
 file_put_contents("$target/index.json", json_encode($index, JSON_UNESCAPED_SLASHES) . "\n");
-echo 'SavEmojis Color Animated: ' . count($names) . " emojis (SVG, WebP, GIF) -> emojis/animated/\n";
+echo 'SavEmojis Color Animated: ' . count($names) . " emojis (SVG) -> emojis/animated/\n";
