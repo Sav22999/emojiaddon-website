@@ -683,8 +683,8 @@
   "version": "4.1.0.1",
   "published_at": "2026-12-14 07:00:00",
   "cover": null,
-  "content": "<ul>\n<li><strong>Twemoji</strong> is the default emoji style again</li>\n<li>Prefer <strong>SavEmojis Color</strong>? It is still there: choose it in the settings, under “Emoji style”. <a href=\"/help/change-the-emoji-style/\">Read the guide</a></li>\n</ul>",
-  "sync": "4.1.0.1"
+  "content": "<ul>\n<li><strong>Twemoji</strong> is the default emoji style again</li>\n<li>Prefer <strong>SavEmojis Color</strong>? It is still there: choose it in the settings, under “Emoji style”. <a href=\"/help/change-the-emoji-style/\">Read the guide</a></li>\n<li><strong>SavEmojis Color 2.0.2</strong>: the hands and 😼 🤧 😰 🤡 🇿🇦 🦁 🐮 fixed</li>\n</ul>",
+  "sync": "4.1.0.1b"
  },
  {
   "type": "help",
