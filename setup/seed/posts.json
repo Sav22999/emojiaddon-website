@@ -666,6 +666,17 @@
  },
  {
   "type": "release",
+  "slug": "emoji-4-1",
+  "legacy_slug": null,
+  "title": "Emoji 4.1",
+  "version": "4.1",
+  "published_at": "2026-12-09 21:00:00",
+  "cover": null,
+  "content": "<p><strong>Every emoji in 3D</strong> — and what arrived with the small updates after 4.0.</p>\n<ul>\n<li><strong>SavEmojis Color 2.0</strong>: every emoji of <a href=\"/emojis/savemojis-color/\">the style made for the add-on</a> is drawn again in 3D</li>\n<li>The icons of Emoji drawn again from the 3D 😛 (choose yours in the settings)</li>\n<li>A <strong>Black</strong> theme, next to Light, Dark and System</li>\n<li>Firefox: Emoji in the <strong>sidebar</strong> too — turn on “Open Emoji in the sidebar” in the settings, and the toolbar button and the keyboard shortcut open it there</li>\n</ul>",
+  "sync": "4.1"
+ },
+ {
+  "type": "release",
   "slug": "emoji-4-1-0-1",
   "legacy_slug": null,
   "title": "Emoji 4.1.0.1",
