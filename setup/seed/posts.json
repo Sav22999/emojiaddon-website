@@ -665,6 +665,17 @@
   "sync": "4.0.1"
  },
  {
+  "type": "release",
+  "slug": "emoji-4-1-0-1",
+  "legacy_slug": null,
+  "title": "Emoji 4.1.0.1",
+  "version": "4.1.0.1",
+  "published_at": "2026-12-14 07:00:00",
+  "cover": null,
+  "content": "<ul>\n<li><strong>Twemoji</strong> is the default emoji style again</li>\n<li>Prefer <strong>SavEmojis Color</strong>? It is still there: choose it in the settings, under “Emoji style”. <a href=\"/help/change-the-emoji-style/\">Read the guide</a></li>\n</ul>",
+  "sync": "4.1.0.1"
+ },
+ {
   "type": "help",
   "slug": "choose-the-skin-tone",
   "legacy_slug": null,
