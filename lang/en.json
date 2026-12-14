@@ -98,7 +98,7 @@
         "id": "custom",
         "emoji": "🎨",
         "title": "Make it yours",
-        "text": "Change the <strong>emoji style</strong>, the size, the theme and more: SavEmojis Color (made for the add-on), Twemoji, Noto Color Emoji, OpenMoji or the emojis of your system."
+        "text": "Change the <strong>emoji style</strong>, the size, the theme and more: Twemoji, SavEmojis Color (made for the add-on), Noto Color Emoji, OpenMoji or the emojis of your system."
       },
       {
         "id": "safe",
@@ -279,7 +279,7 @@
       },
       {
         "q": "Can I change how the emojis look?",
-        "a": "Yes: in the settings, under “Emoji style”, choose between SavEmojis Color (the default, made for the add-on), Twemoji, Noto Color Emoji, OpenMoji (colour or black) and the emoji font of your operating system. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>."
+        "a": "Yes: in the settings, under “Emoji style”, choose between Twemoji (the default), SavEmojis Color (made for the add-on), Noto Color Emoji, OpenMoji (colour or black) and the emoji font of your operating system. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>."
       },
       {
         "q": "How do I search by colour or by gender?",
@@ -299,7 +299,7 @@
       },
       {
         "q": "What is SavEmojis Color?",
-        "a": "It is the emoji style of Emoji since version 4.0: an open-source emoji font made for the add-on, with every emoji of Unicode 18.0. It is free to use on your computer and on your website too. <a href=\"/help/install-savemojis-color/\">Read how to use it everywhere</a>."
+        "a": "It is an open-source emoji font made for the add-on, with every emoji of Unicode 18.0: choose it in the settings, under “Emoji style”. It is free to use on your computer and on your website too. <a href=\"/help/install-savemojis-color/\">Read how to use it everywhere</a>."
       },
       {
         "q": "How do I choose the skin tone of an emoji?",
@@ -617,7 +617,7 @@
     "use_linux": "<strong>Linux</strong>: copy it to <code>~/.local/share/fonts</code>.",
     "use_web": "On a website",
     "use_addon": "In the add-on",
-    "use_addon_text": "It is the default style of Emoji 4.0: nothing to do. To change style, open the settings of the add-on and choose another one under “Emoji style”. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>.",
+    "use_addon_text": "It comes with Emoji since version 4.0: open the settings of the add-on and choose SavEmojis Color under “Emoji style”. <a href=\"/help/change-the-emoji-style/\">Read the guide</a>.",
     "all_title": "All the {count} emojis",
     "all_lead": "Search by name, by code point (1F600) or paste an emoji; click one to see its data and download its picture.",
     "search": "Search the emojis",

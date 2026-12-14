@@ -8,7 +8,7 @@
 - More than 1,900 emojis, with skin tones, in 12 sections; light, dark or system theme
 - Search by keyword, by colour (`:red:`, `:blue:`…) and by gender (`:person:`, `:man:`, `:woman:`)
 - Auto-copy, multi-copy and optional auto-insert into the focused text field
-- Emoji styles: SavEmojis Color (the default since Emoji 4.0: an open-source emoji font made for the add-on, with every emoji of Unicode 18.0), Twemoji, Noto Color Emoji, OpenMoji, or the system font
+- Emoji styles: Twemoji (the default), SavEmojis Color (an open-source emoji font made for the add-on, with every emoji of Unicode 18.0), Noto Color Emoji, OpenMoji, or the system font
 - Translated by volunteers on Crowdin
 
 ## Pages
@@ -25,7 +25,7 @@
 ## More
 
 - [Full text for AI assistants](https://www.emojiaddon.com/llms-full.txt): facts, frequent questions, help guides, release notes and events in one file
-- [SavEmojis Color](https://www.emojiaddon.com/emojis/savemojis-color/): the emoji font of the add-on, downloads (SIL OFL 1.1) and every emoji
+- [SavEmojis Color](https://www.emojiaddon.com/emojis/savemojis-color/): the emoji font made for the add-on, downloads (SIL OFL 1.1) and every emoji
 - [SavEmojis Color Animated](https://www.emojiaddon.com/emojis/savemojis-color/animated/): some of the most used emojis in SavEmojis Color, moving: animated SVG, WebP and GIF (CC BY 4.0)
 
 ## Links

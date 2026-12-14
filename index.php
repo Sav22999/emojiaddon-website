@@ -50,7 +50,7 @@ $page = [
         'screenshot' => array_map(static fn($i) => site_url("/images/screenshots/$i.png"), [1, 2, 3, 4]),
         'installUrl' => array_values(array_filter([setting('firefox_url'), setting('chrome_url'), setting('edge_url')])),
         'featureList' => ['Search every emoji by keyword, colour or gender', 'Copy or insert an emoji with one click',
-                          'Skin tones', 'Most used emojis', 'Emoji styles: SavEmojis Color, Twemoji, Noto Color Emoji, OpenMoji',
+                          'Skin tones', 'Most used emojis', 'Emoji styles: Twemoji, SavEmojis Color, Noto Color Emoji, OpenMoji',
                           'Light and dark theme', 'Translated into 30+ languages', 'No data collected'],
         'isAccessibleForFree' => true,
         'license' => 'https://www.mozilla.org/MPL/2.0/',

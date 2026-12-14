@@ -1,7 +1,7 @@
 <?php
 /**
  * Emojis are drawn with SavEmojis Color (SVG files in emojis/svg/, see setup/build-emoji-svg.php), so they look the same on every
- * system and match the default style of the add-on. When a file is missing the emoji stays as text.
+ * system. When a file is missing the emoji stays as text.
  */
 
 declare(strict_types=1);
