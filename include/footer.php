@@ -59,7 +59,7 @@ $social = [
         </nav>
     </div>
     <div class="wrap footer-bottom">
-        <p class="footer-credit"><?= te('footer.developed_with') ?> <sav-icon name="heart" label="<?= te('footer.love') ?>" class="footer-heart"></sav-icon> <?= te('footer.by') ?> <a href="https://www.saveriomorelli.com" target="_blank" rel="noopener" class="footer-author">Saverio Morelli</a></p>
+        <p class="footer-credit"><a class="sm-credit" href="https://www.saveriomorelli.com/" target="_blank" rel="noopener"><?= te('footer.developed_by') ?> Saverio Morelli</a></p>
 <?php if (i18n_multilingual()): ?>
         <p class="footer-langs">
 <?php foreach (EA_LANGS as $code => $name): ?>

@@ -1,0 +1,46 @@
+/*
+ * "Developed by Saverio Morelli": the official file of https://www.saveriomorelli.com/logos/ (words and name in a row), in
+ * Italian or English (from the lang of the page) and for light or dark backgrounds (from the theme). The text of the link
+ * stays for who does not see the picture:
+ *   <a class="sm-credit" href="https://www.saveriomorelli.com/">Developed by Saverio Morelli</a>
+ * Never the name typed by hand, never other words or colours. At least 16px tall: the name must not be smaller than 12px.
+ * .on-light: on a background that is always light, whatever the theme; .on-dark: always dark.
+ */
+.sm-credit.sm-credit {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    height: 18px;
+    width: auto;
+    aspect-ratio: 12.53;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    vertical-align: middle;
+    text-indent: 100%;
+    white-space: nowrap;
+    border-radius: 0;
+    background: url("saveriomorelli-credit-row-en.svg") 0 50% / contain no-repeat;
+}
+
+.sm-credit.sm-credit:lang(it) {
+    background-image: url("saveriomorelli-credit-row-it.svg");
+}
+
+:root[data-theme="dark"] .sm-credit:not(.on-light), .sav-theme-dark .sm-credit:not(.on-light), .sm-credit.sm-credit.on-dark {
+    background-image: url("saveriomorelli-credit-row-en-dark.svg");
+}
+
+:root[data-theme="dark"] .sm-credit:not(.on-light):lang(it), .sav-theme-dark .sm-credit:not(.on-light):lang(it), .sm-credit.sm-credit.on-dark:lang(it) {
+    background-image: url("saveriomorelli-credit-row-it-dark.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"], .sav-theme-light) .sm-credit:not(.on-light) {
+        background-image: url("saveriomorelli-credit-row-en-dark.svg");
+    }
+
+    :root:not([data-theme="light"], .sav-theme-light) .sm-credit:not(.on-light):lang(it) {
+        background-image: url("saveriomorelli-credit-row-it-dark.svg");
+    }
+}

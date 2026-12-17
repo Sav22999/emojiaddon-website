@@ -135,6 +135,7 @@ $pageScripts = array_values(array_unique(array_merge(['/js/emoji-engine.js'], $p
     <script src="<?= e(asset('/js/theme.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(SAV_BASE) ?>sav.css" integrity="<?= e(SAV_CSS_SRI) ?>" crossorigin="anonymous">
     <link rel="stylesheet" href="<?= e(asset('/css/style.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('/images/brand/credit.css')) ?>">
     <script src="<?= e(SAV_BASE) ?>sav.js" defer integrity="<?= e(SAV_JS_SRI) ?>" crossorigin="anonymous"></script>
     <script src="<?= e(asset('/js/script.js')) ?>" defer></script>
 <?php foreach ($pageScripts as $navScript): ?>
