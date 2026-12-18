@@ -62,7 +62,7 @@ function settings_schema(): array
 
         // Newsletter (SavNewsletters)
         'newsletter_slug' => ['', 'newsletter', 'slug', 'Group slug', 'The slug of the group in SavNewsletters (Share tab). Empty: the newsletter is shown as “coming soon”.'],
-        'newsletter_widget_url' => ['https://www.illerom.eu/savnewsletters/widget.js', 'newsletter', 'url', 'Widget script', 'Change it only if SavNewsletters moves.'],
+        'newsletter_widget_url' => ['https://www.savoffice.eu/savnewsletters/widget.js', 'newsletter', 'url', 'Widget script', 'Change it only if SavNewsletters moves.'],
         'newsletter_style' => ['card', 'newsletter', 'select:card|minimal|outline|bold|compact', 'Widget style', 'How the form looks inside its frame.'],
         'newsletter_max_width' => ['520', 'newsletter', 'text', 'Maximum width (px)', ''],
     ];
@@ -101,6 +101,10 @@ function settings_all(bool $reload = false): array
         } catch (Throwable $e) {
             // defaults are fine
         }
+    }
+    // SavNewsletters moved from illerom.eu to savoffice.eu: a widget address saved before the move follows it
+    if (preg_match('#^https?://(www\.)?illerom\.eu/savnewsletters/(widget\.js)?$#i', $values['newsletter_widget_url'])) {
+        $values['newsletter_widget_url'] = settings_schema()['newsletter_widget_url'][0];
     }
     return $cache = $values;
 }
